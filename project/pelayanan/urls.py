@@ -1,12 +1,11 @@
-from django.contrib import admin
-from django.urls import path, include
+from django.urls import path
 from . import views
 
 urlpatterns = [
-    path("izin-amatir-radio/", views.amatirRadio),
-    path("izin-stasiun-radio/", views.stasiunRadio),
-    path("ujian-negara-amatir/", views.ujianNegara),
-    path("layanan-pengaduan/", views.layananPengaduan),
-    path('SERENA/', views.serena),
-    path('SIRANI/', views.sirani)
+    path("izin-amatir-radio/", views.amatirRadio, name="layanan-izin-amatir-radio"),
+    path("izin-stasiun-radio/", views.stasiunRadio, name="layanan-izin-stasiun-radio"),
+    path("ujian-negara-amatir/", views.ujianNegara, name="layanan-ujian-negara-amatir"),
+    path("layanan-pengaduan/", views.layananPengaduan, name="layanan-pengaduan"),
+    path("SERENA/", views.serena, name="layanan-serena"),
+    path("SIRANI/", views.sirani, name="layanan-sirani"),
 ]

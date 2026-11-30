@@ -48,6 +48,7 @@
     max-width: 420px;
     margin: 0 auto;
     isolation: isolate;
+    cursor: pointer;
   }
 
   .kabalmon-wrapper::before {
@@ -75,6 +76,102 @@
     animation-delay: 1.5s;
     z-index: 0;
     pointer-events: none;
+  }
+
+  /* ================= ANIMASI FREKUENSI BARU DI BELAKANG KEPALA BALMON ================= */
+  .freq-layer {
+    position: absolute; inset: 0; z-index: 0;
+    display: flex; align-items: center; justify-content: center;
+    pointer-events: none;
+    transition: transform 0.25s ease-out;
+  }
+  .freq-box {
+    position: relative; width: 100%; aspect-ratio: 1 / 1;
+    container-type: inline-size;        /* ukuran batang mengikuti lebar kotak (satuan cqw) */
+    --R: 41;                            /* jari-jari batang equalizer (dalam cqw) */
+  }
+
+  /* Sapuan radar berputar */
+  .freq-radar {
+    position: absolute; inset: 6%; border-radius: 50%;
+    background: conic-gradient(from 0deg,
+      rgba(0, 181, 241, 0) 0deg, rgba(0, 181, 241, 0) 250deg,
+      rgba(0, 181, 241, 0.35) 335deg, rgba(255, 255, 255, 0.6) 360deg);
+    animation: freqSpin 6s linear infinite;
+  }
+  .kabalmon-wrapper:hover .freq-radar { animation-duration: 2.6s; }
+
+  /* Cakram kaca di belakang foto */
+  .freq-disc {
+    position: absolute; inset: 15%; border-radius: 50%;
+    background:
+      radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0.07) 52%, rgba(0, 181, 241, 0.14));
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    box-shadow: inset 0 3px 10px rgba(255, 255, 255, 0.45), inset 0 -10px 30px rgba(0, 181, 241, 0.18), 0 24px 60px rgba(0, 12, 30, 0.45);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  }
+
+  /* Cincin putus-putus berputar pelan */
+  .freq-circle {
+    position: absolute; inset: 11%; border-radius: 50%;
+    border: 1px dashed rgba(255, 255, 255, 0.30);
+    animation: freqSpin 45s linear infinite reverse;
+  }
+  .freq-circle.c2 { inset: 21%; border-color: rgba(0, 181, 241, 0.35); animation-duration: 30s; animation-direction: normal; }
+
+  /* Gelombang sinus bergerak di dalam lingkaran */
+  .freq-waves {
+    position: absolute; inset: 16%; border-radius: 50%; overflow: hidden; opacity: 0.65;
+    -webkit-mask: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
+    mask: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
+  }
+  .freq-waves svg {
+    position: absolute; left: 0; top: 50%; width: 200%; height: 30%;
+    transform: translate(0, -50%);
+    animation: freqWave 5s linear infinite;
+  }
+  .freq-waves svg.w2 { height: 22%; animation-duration: 8s; animation-direction: reverse; opacity: 0.8; }
+  @keyframes freqWave { from { transform: translate(0, -50%); } to { transform: translate(-50%, -50%); } }
+
+  /* Equalizer melingkar (batang dibuat otomatis oleh script) */
+  .freq-bars { position: absolute; inset: 0; }
+  .freq-bar {
+    position: absolute; left: 50%; top: 50%;
+    width: 0.9cqw; height: 0; margin-left: -0.45cqw;
+    transform: rotate(var(--a)) translateY(calc(var(--R) * 1cqw));
+  }
+  .freq-bar::after {
+    content: ""; position: absolute; left: 0; top: 0;
+    width: 100%; height: calc(var(--h) * 1cqw); border-radius: 999px;
+    background: linear-gradient(180deg, #00b5f1, #ffffff);
+    transform-origin: 50% 0; opacity: 0.9;
+    animation: freqBar var(--d) ease-in-out infinite alternate;
+    animation-delay: var(--dl);
+  }
+  @keyframes freqBar { from { transform: scaleY(0.22); } to { transform: scaleY(1); } }
+
+  /* Titik cahaya mengorbit */
+  .freq-orbit { position: absolute; inset: 3%; animation: freqSpin 12s linear infinite; }
+  .freq-orbit i {
+    position: absolute; top: 0; left: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px;
+    border-radius: 50%; background: #ffffff; box-shadow: 0 0 12px 3px rgba(0, 181, 241, 0.9);
+  }
+  .freq-orbit.o2 { inset: 9%; animation-duration: 19s; animation-direction: reverse; }
+  .freq-orbit.o2 i { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: #00d4ff; }
+
+  /* Gelombang kejut saat foto diklik */
+  .freq-burst {
+    position: absolute; inset: 14%; border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 0 22px rgba(0, 181, 241, 0.9), inset 0 0 18px rgba(0, 181, 241, 0.5);
+    animation: freqBurst 1.1s ease-out forwards;
+  }
+  @keyframes freqBurst { from { transform: scale(0.6); opacity: 0.95; } to { transform: scale(1.6); opacity: 0; } }
+
+  @keyframes freqSpin { to { transform: rotate(360deg); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .freq-radar, .freq-circle, .freq-waves svg, .freq-bar::after, .freq-orbit, .freq-burst { animation: none; }
   }
 
   @media (max-width: 640px) {
@@ -423,6 +520,217 @@
   @media (max-width: 640px) { .ig-post-card { padding: 6px; max-width: 100%; } .igPostSwiper { padding: 10px 0 18px; } }
   @media (prefers-reduced-motion: reduce) { .ig-post-card { animation: none; } }
 
+  /* ================================================================ */
+  /* TEMA KACA (GLASS) GLOSSY + LAYOUT NYAMAN                          */
+  /* Semua aturan di bawah hanya menambah gaya, struktur tidak berubah */
+  /* ================================================================ */
+  html { scroll-behavior: smooth; }
+
+  /* Bilah progres scroll (dibuat oleh script) */
+  #scrollProgress {
+    position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 10000; pointer-events: none;
+    background: linear-gradient(90deg, #00b5f1, #ffffff, #00b5f1);
+    box-shadow: 0 0 10px rgba(0, 181, 241, 0.8);
+  }
+
+  /* ---- Efek muncul saat di-scroll (kelas ditambahkan oleh script) ---- */
+  .reveal { opacity: 0; }
+  .reveal.in { animation: revealUp 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: var(--rd, 0s); }
+  @keyframes revealUp { from { opacity: 0; translate: 0 26px; } to { opacity: 1; translate: 0 0; } }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; } .reveal.in { animation: none; } }
+
+  /* ---- Banner utama ---- */
+  .swiper2 { position: relative; --swiper-navigation-size: 18px; }
+  .swiper2::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 110px; z-index: 5; pointer-events: none;
+    background: linear-gradient(0deg, rgba(0, 60, 105, 0.6), transparent);
+  }
+  .swiper2 .swiper-button-next, .swiper2 .swiper-button-prev {
+    width: 46px; height: 46px; margin-top: -23px; border-radius: 50%; color: #fff;
+    background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.45);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 8px 20px rgba(0, 20, 45, 0.3);
+    transition: background 0.3s ease, transform 0.3s ease;
+  }
+  .swiper2 .swiper-button-next:hover, .swiper2 .swiper-button-prev:hover { background: rgba(0, 181, 241, 0.55); transform: scale(1.08); }
+  .swiper2 .swiper-button-next::after, .swiper2 .swiper-button-prev::after { font-size: 16px; font-weight: 800; }
+  .swiper2 .swiper-pagination-bullet { background: #fff; opacity: 0.6; transition: all 0.3s ease; }
+  .swiper2 .swiper-pagination-bullet-active { background: #00b5f1; opacity: 1; width: 22px; border-radius: 6px; box-shadow: 0 0 10px rgba(0, 181, 241, 0.9); }
+
+  /* ---- Ticker mengkilap ---- */
+  .ticker-wrap {
+    background: linear-gradient(90deg, #00b5f1, #2d8fd6 50%, #00b5f1);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -1px 0 rgba(0, 60, 105, 0.25);
+  }
+  .ticker-label {
+    background: linear-gradient(180deg, #00508c, #003c69);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 10px rgba(0, 30, 60, 0.35);
+  }
+
+  /* ---- Lebar konten dibatasi agar nyaman di layar lebar ---- */
+  #tentang-kami > * { position: relative; z-index: 1; max-width: 1240px; margin-left: auto; margin-right: auto; }
+  #infrastruktur > .infrastruktur-headline,
+  #infrastruktur > .swiper,
+  #infrastruktur > .text-center,
+  #link-terkait > *,
+  #publikasi > * { max-width: 1152px; margin-left: auto; margin-right: auto; }
+
+  /* ---- Section 3: latar biru berkilau + kaca ---- */
+  #tentang-kami {
+    position: relative;
+    background:
+      radial-gradient(900px 520px at 8% 0%, rgba(0, 181, 241, 0.30), transparent 60%),
+      radial-gradient(800px 520px at 100% 100%, rgba(37, 119, 180, 0.38), transparent 60%),
+      linear-gradient(160deg, #00508c, #003c69 55%, #002846);
+  }
+  #tentang-kami::before, #tentang-kami::after {
+    content: ""; position: absolute; z-index: 0; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle, rgba(0, 181, 241, 0.30), transparent 65%);
+    animation: orbDrift 14s ease-in-out infinite alternate;
+  }
+  #tentang-kami::before { width: 420px; height: 420px; top: -140px; right: -100px; }
+  #tentang-kami::after  { width: 360px; height: 360px; bottom: -120px; left: -100px; animation-delay: -6s; }
+  @keyframes orbDrift { from { transform: translate(0, 0) scale(1); } to { transform: translate(-40px, 30px) scale(1.15); } }
+  @media (prefers-reduced-motion: reduce) { #tentang-kami::before, #tentang-kami::after { animation: none; } }
+
+  /* Panel sambutan: kaca bening */
+  .sambutan-text {
+    position: relative; overflow: hidden;
+    padding: 28px 30px;
+    border-radius: 26px;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow: 0 24px 60px -24px rgba(0, 10, 30, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  }
+  .sambutan-text > * { position: relative; z-index: 1; }
+  .sambutan-text::before {
+    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 0.35s ease;
+    background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.22), transparent 60%);
+  }
+  .sambutan-text:hover::before { opacity: 1; }
+  .sambutan-text::after {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 46%; z-index: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), transparent);
+  }
+  @media (max-width: 640px) { .sambutan-text { padding: 20px 18px; border-radius: 20px; } }
+
+  /* ---- Layanan Cepat: kartu kaca mengkilap ---- */
+  #layanan-cepat {
+    background:
+      radial-gradient(700px 360px at 12% 0%, rgba(0, 181, 241, 0.16), transparent 60%),
+      radial-gradient(700px 360px at 100% 100%, rgba(0, 80, 140, 0.10), transparent 60%),
+      linear-gradient(180deg, #f0f7fc, #e2f0fa);
+  }
+  .layanan-card {
+    position: relative; overflow: hidden; display: block;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(222, 240, 252, 0.8));
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 14px 34px -16px rgba(0, 60, 105, 0.4), inset 0 1px 0 #ffffff, inset 0 -1px 0 rgba(0, 181, 241, 0.18);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  }
+  .layanan-card > * { position: relative; z-index: 1; }
+  .layanan-card::before {
+    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 0.3s ease;
+    background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.55), transparent 62%);
+  }
+  .layanan-card:hover::before { opacity: 1; }
+  .layanan-card::after {
+    content: ""; position: absolute; top: 0; left: -70%; width: 50%; height: 100%; z-index: 2; pointer-events: none;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+    transform: skewX(-20deg); transition: left 0.8s ease;
+  }
+  .layanan-card:hover::after { left: 130%; }
+  .layanan-card:hover {
+    background: linear-gradient(145deg, #00508c, #003c69);
+    border-color: rgba(0, 181, 241, 0.8);
+    box-shadow: 0 22px 44px -16px rgba(0, 60, 105, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+  .layanan-icon {
+    background: radial-gradient(circle at 30% 25%, #8be6ff, #00b5f1 45%, #00508c);
+    box-shadow: 0 8px 18px rgba(0, 181, 241, 0.45), inset 0 2px 4px rgba(255, 255, 255, 0.75);
+  }
+  .layanan-card:hover .layanan-icon { background: radial-gradient(circle at 30% 25%, #ffffff, #7be0ff 45%, #00b5f1); color: #003c69; }
+
+  /* ---- Berita Terkini: kartu kaca ---- */
+  #berita-terkini {
+    position: relative;
+    background:
+      radial-gradient(600px 300px at 90% 0%, rgba(0, 181, 241, 0.12), transparent 60%),
+      linear-gradient(180deg, #ffffff, #eef7fd);
+  }
+  #berita-terkini a.group {
+    position: relative; display: block;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.96), rgba(228, 243, 252, 0.86));
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 14px 34px -16px rgba(0, 60, 105, 0.4), inset 0 1px 0 #ffffff;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+  }
+  #berita-terkini a.group > * { position: relative; z-index: 1; }
+  #berita-terkini a.group::before {
+    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 0.3s ease;
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(0, 181, 241, 0.18), transparent 62%);
+  }
+  #berita-terkini a.group:hover::before { opacity: 1; }
+  #berita-terkini a.group::after {
+    content: ""; position: absolute; top: 0; left: -70%; width: 50%; height: 100%; z-index: 2; pointer-events: none;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+    transform: skewX(-20deg); transition: left 0.9s ease;
+  }
+  #berita-terkini a.group:hover::after { left: 130%; }
+  #berita-terkini a.group:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 28px 48px -18px rgba(0, 60, 105, 0.5), 0 0 0 1px rgba(0, 181, 241, 0.5);
+  }
+
+  /* ---- Media Infrastruktur Digital ---- */
+  #infrastruktur { background: linear-gradient(180deg, #f4f9fd, #e6f2fb); }
+  .ig-post-card { border: 1px solid rgba(255, 255, 255, 0.9); box-shadow: 0 14px 34px -16px rgba(0, 60, 105, 0.35), inset 0 1px 0 #ffffff; }
+  .mySwiper .swiper-slide {
+    position: relative; overflow: hidden;
+    background-image: linear-gradient(160deg, #00508c, #003c69 70%);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 18px 40px -18px rgba(0, 40, 80, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    transition: translate 0.35s ease, box-shadow 0.35s ease;
+  }
+  .mySwiper .swiper-slide:hover { translate: 0 -6px; box-shadow: 0 28px 50px -18px rgba(0, 40, 80, 0.8), 0 0 0 1px rgba(0, 181, 241, 0.6); }
+  #infrastruktur .text-center a.inline-flex,
+  #infrastruktur .text-center a > button {
+    position: relative; overflow: hidden;
+    background: linear-gradient(180deg, #27c6fa, #00a3dd);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 10px 22px -8px rgba(0, 150, 210, 0.6);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+  }
+  #infrastruktur .text-center a.inline-flex:hover,
+  #infrastruktur .text-center a > button:hover { transform: translateY(-2px); background: linear-gradient(180deg, #00508c, #003c69); color: #ffffff; }
+
+  /* ---- Link Terkait & Publikasi: latar kaca biru + kilau ---- */
+  #link-terkait {
+    background:
+      radial-gradient(700px 400px at 92% 0%, rgba(0, 181, 241, 0.26), transparent 60%),
+      linear-gradient(160deg, #00508c, #003c69 60%, #002846);
+  }
+  #publikasi {
+    background:
+      radial-gradient(700px 400px at 6% 0%, rgba(255, 255, 255, 0.14), transparent 60%),
+      linear-gradient(160deg, #2577B4, #00508c 55%, #003c69);
+  }
+  #link-terkait .grid > div, #publikasi .group {
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  }
+  #link-terkait a, #publikasi a { position: relative; display: block; }
+  #link-terkait a::after, #publikasi a::after {
+    content: ""; position: absolute; top: 0; left: -70%; width: 50%; height: 100%; pointer-events: none;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+    transform: skewX(-20deg); transition: left 0.9s ease;
+  }
+  #link-terkait a:hover::after, #publikasi a:hover::after { left: 130%; }
+  #publikasi p {
+    background: linear-gradient(180deg, #27c6fa, #00a3dd);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 8px 18px -8px rgba(0, 20, 50, 0.6);
+  }
+
 </style>
 {% endblock style %} 
 
@@ -467,7 +775,25 @@
   <!-- Baris Pertama: Foto & Teks Sambutan -->
   <div class="flex flex-col lg:flex-row items-center gap-10">
     <div class="logo lg:w-1/3 w-full flex justify-center fade-in-left">
-      <div class="kabalmon-wrapper">
+      <div class="kabalmon-wrapper" id="kabalmonWrap">
+
+        <!-- Lapisan animasi frekuensi (di belakang foto) -->
+        <div class="freq-layer" aria-hidden="true">
+          <div class="freq-box">
+            <div class="freq-radar"></div>
+            <div class="freq-disc"></div>
+            <div class="freq-circle"></div>
+            <div class="freq-circle c2"></div>
+            <div class="freq-waves">
+              <svg viewBox="0 0 200 60" preserveAspectRatio="none"><path d="M0 30 Q25 0 50 30 T100 30 T150 30 T200 30" fill="none" stroke="#00d4ff" stroke-width="1.6"/></svg>
+              <svg class="w2" viewBox="0 0 200 60" preserveAspectRatio="none"><path d="M0 30 Q25 12 50 30 T100 30 T150 30 T200 30" fill="none" stroke="#ffffff" stroke-width="1.2"/></svg>
+            </div>
+            <div class="freq-bars" id="freqBars"></div>
+            <div class="freq-orbit"><i></i></div>
+            <div class="freq-orbit o2"><i></i></div>
+          </div>
+        </div>
+
         <img src="{% static 'img/kabalmon.png' %}" class="kabalmon-float w-full max-w-[280px] sm:max-w-[320px] md:max-w-[360px] lg:max-w-[400px] object-contain relative z-10 drop-shadow-2xl" alt="Kepala Balmon">
       </div>
     </div>
@@ -620,7 +946,7 @@
 
 
 <!-- ================= 4. LAYANAN CEPAT ================= -->
-<div class="bg-[#f0f7fc] py-10 md:py-14 px-4 md:px-6">
+<div id="layanan-cepat" class="bg-[#f0f7fc] py-10 md:py-14 px-4 md:px-6">
   <div class="max-w-6xl mx-auto">
     <div class="text-center mb-8">
       <h2 class="text-xl md:text-2xl font-bold text-[#003c69]">LAYANAN CEPAT</h2>
@@ -628,27 +954,27 @@
     </div>
 
     <div class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-6">
-      <a href="/layanan/izin-amatir-radio/" class="layanan-card">
+      <a href="{% url 'layanan-izin-amatir-radio' %}" class="layanan-card">
         <div class="layanan-icon"><i class="fa-solid fa-file-signature"></i></div>
         <p class="layanan-title leading-tight">Izin Amatir Radio & IKRAP</p>
       </a>
-      <a href="/layanan/izin-stasiun-radio/" class="layanan-card">
+      <a href="{% url 'layanan-izin-stasiun-radio' %}" class="layanan-card">
         <div class="layanan-icon"><i class="fa-solid fa-tower-broadcast"></i></div>
         <p class="layanan-title leading-tight">Izin Stasiun Radio</p>
       </a>
-      <a href="/layanan/ujian-negara-amatir/" class="layanan-card">
+      <a href="{% url 'layanan-ujian-negara-amatir' %}" class="layanan-card">
         <div class="layanan-icon"><i class="fa-solid fa-graduation-cap"></i></div>
         <p class="layanan-title leading-tight">Ujian Negara Amatir Radio</p>
       </a>
-      <a href="/layanan/layanan-pengaduan/" class="layanan-card">
+      <a href="{% url 'layanan-pengaduan' %}" class="layanan-card">
         <div class="layanan-icon"><i class="fa-solid fa-bullhorn"></i></div>
         <p class="layanan-title leading-tight">Layanan Pengaduan Masyarakat</p>
       </a>
-      <a href="/layanan/SERENA/" class="layanan-card">
+      <a href="{% url 'layanan-serena' %}" class="layanan-card">
         <div class="layanan-icon"><i class="fa-solid fa-ship"></i></div>
         <p class="layanan-title leading-tight">Sertifikasi Operator Radio (SERENA)</p>
       </a>
-      <a href="/layanan/SIRANI/" class="layanan-card">
+      <a href="{% url 'layanan-sirani' %}" class="layanan-card">
         <div class="layanan-icon"><i class="fa-solid fa-certificate"></i></div>
         <p class="layanan-title leading-tight">Sertifikasi Perangkat Telekomunikasi (SIRANI)</p>
       </a>
@@ -1144,6 +1470,99 @@
     } else {
       counters.forEach(runCount);
     }
+  });
+</script>
+
+<!-- ================= 6. SCRIPT ANIMASI FREKUENSI KABALMON + EFEK KACA ================= -->
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var fine   = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    /* ---------- A. Animasi frekuensi di belakang foto Kepala Balmon ---------- */
+    var wrap   = document.getElementById('kabalmonWrap');
+    var holder = document.getElementById('freqBars');
+    if (wrap && holder) {
+      var layer = wrap.querySelector('.freq-layer');
+      var box   = wrap.querySelector('.freq-box');
+
+      // batang equalizer melingkar
+      var total = window.innerWidth < 640 ? 48 : 72;
+      var frag = document.createDocumentFragment();
+      for (var i = 0; i < total; i++) {
+        var bar = document.createElement('span');
+        bar.className = 'freq-bar';
+        bar.style.setProperty('--a', (i * 360 / total) + 'deg');
+        bar.style.setProperty('--h', (2 + Math.random() * 5.5).toFixed(2));
+        bar.style.setProperty('--d', (0.7 + Math.random() * 1).toFixed(2) + 's');
+        bar.style.setProperty('--dl', '-' + (Math.random() * 2).toFixed(2) + 's');
+        frag.appendChild(bar);
+      }
+      holder.appendChild(frag);
+
+      // lapisan frekuensi bergeser tipis mengikuti kursor (desktop)
+      if (fine && !reduce) {
+        wrap.addEventListener('pointermove', function (e) {
+          var r = wrap.getBoundingClientRect();
+          var x = (e.clientX - r.left) / r.width - 0.5;
+          var y = (e.clientY - r.top) / r.height - 0.5;
+          layer.style.transform = 'translate(' + (x * -16).toFixed(1) + 'px,' + (y * -16).toFixed(1) + 'px)';
+        });
+        wrap.addEventListener('pointerleave', function () { layer.style.transform = ''; });
+      }
+
+      // klik foto = gelombang kejut
+      wrap.addEventListener('click', function () {
+        if (reduce) return;
+        var burst = document.createElement('span');
+        burst.className = 'freq-burst';
+        box.appendChild(burst);
+        setTimeout(function () { burst.remove(); }, 1200);
+      });
+    }
+
+    /* ---------- B. Sorotan cahaya mengikuti kursor pada kartu kaca ---------- */
+    document.querySelectorAll('.layanan-card, #berita-terkini a.group, .sambutan-text').forEach(function (el) {
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+
+    /* ---------- C. Efek muncul saat di-scroll ---------- */
+    if ('IntersectionObserver' in window && !reduce) {
+      var targets = document.querySelectorAll(
+        '#layanan-cepat .text-center, .layanan-card, #berita-terkini a.group, .infrastruktur-headline, ' +
+        '#link-terkait .grid > div, #publikasi .grid > .flex, #wilayah-kerja .wk-card'
+      );
+      var seen = new Map();
+      targets.forEach(function (el) {
+        var parent = el.parentElement;
+        var idx = seen.get(parent) || 0;
+        seen.set(parent, idx + 1);
+        el.style.setProperty('--rd', (Math.min(idx, 6) * 0.08).toFixed(2) + 's');
+        el.classList.add('reveal');
+      });
+      var ro = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.add('in'); ro.unobserve(en.target); }
+        });
+      }, { threshold: 0.12 });
+      targets.forEach(function (el) { ro.observe(el); });
+    }
+
+    /* ---------- D. Bilah progres scroll ---------- */
+    var bar2 = document.createElement('div');
+    bar2.id = 'scrollProgress';
+    document.body.appendChild(bar2);
+    function onScroll() {
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      bar2.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
   });
 </script>
 
