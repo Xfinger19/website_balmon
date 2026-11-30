@@ -814,103 +814,214 @@
   <!-- Baris Kedua: PETA WILAYAH KERJA INTERAKTIF -->
   <div class="mt-12 lg:mt-16 relative" id="wilayah-kerja">
 
-    <div class="text-center mb-8 px-2">
-      <span class="wk-eyebrow">Jangkauan Pengawasan</span>
-      <h4 class="wk-title">Wilayah Kerja Kami</h4>
-      <div class="wk-divider"><span></span><i class="fa-solid fa-diamond"></i><span></span></div>
-      <p class="wk-sub">Mencakup 10 Kabupaten/Kota di Pulau Lombok dan Sumbawa.</p>
-    </div>
+  <div class="text-center mb-8 px-2">
+    <span class="wk-eyebrow">Jangkauan Pengawasan</span>
+    <h4 class="wk-title">Wilayah Kerja Kami</h4>
+    <div class="wk-divider"><span></span><i class="fa-solid fa-diamond"></i><span></span></div>
+    <p class="wk-sub">Mencakup wilayah pengawasan di Pulau Lombok dan Sumbawa.</p>
+  </div>
 
-    <div class="wk-card">
-      <div class="wk-inner">
+  <div class="wk-card">
+    <div class="wk-inner">
 
-        <!-- Tab filter pulau -->
-        <div class="wk-tabs" role="tablist" aria-label="Filter pulau">
-          <button type="button" class="wk-tab active" data-filter="all" role="tab"><i class="fa-solid fa-map"></i> Semua Wilayah</button>
-          <button type="button" class="wk-tab" data-filter="lombok" role="tab"><i class="fa-solid fa-location-dot"></i> Pulau Lombok</button>
-          <button type="button" class="wk-tab" data-filter="sumbawa" role="tab"><i class="fa-solid fa-location-dot"></i> Pulau Sumbawa</button>
-        </div>
+      <!-- Tab filter pulau -->
+      <div class="wk-tabs" role="tablist" aria-label="Filter pulau">
+        <button type="button" class="wk-tab active" data-filter="all" role="tab"><i class="fa-solid fa-map"></i> Semua Wilayah</button>
+        <button type="button" class="wk-tab" data-filter="lombok" role="tab"><i class="fa-solid fa-location-dot"></i> Pulau Lombok</button>
+        <button type="button" class="wk-tab" data-filter="sumbawa" role="tab"><i class="fa-solid fa-location-dot"></i> Pulau Sumbawa</button>
+      </div>
 
-        <div class="wk-grid">
+      <div class="wk-grid">
 
-          <!-- PETA -->
-          <div class="wk-mapwrap" id="wkMapwrap" data-filter="all">
-            <div class="wk-stage">
-              <div class="wk-tilt" id="wkTilt">
-                <div class="wk-mapbox">
-                  <img src="{% static 'img/peta_wilayah2.png' %}" alt="Peta Wilayah Kerja Balmon SFR Kelas I Mataram" draggable="false">
-                  <div class="wk-spot"></div>
+        <!-- PETA -->
+        <div class="wk-mapwrap" id="wkMapwrap" data-filter="all">
+          <div class="wk-stage">
+            <div class="wk-tilt" id="wkTilt">
+              <div class="wk-mapbox">
+                <img src="{% static 'img/peta_wilayah2.png' %}" alt="Peta Wilayah Kerja Balmon SFR Kelas I Mataram" draggable="false">
+                <div class="wk-spot"></div>
 
-                  <!-- Titik wilayah (left/top dalam persen, boleh digeser bila kurang pas) -->
-                  <button type="button" class="wk-dot" style="left:19.5%; top:37%;" data-key="lombok-utara" data-name="Lombok Utara" data-type="Kabupaten" data-island="Lombok" aria-label="Kabupaten Lombok Utara"><span></span></button>
-                  <button type="button" class="wk-dot" style="left:24.5%; top:44%;" data-key="lombok-timur" data-name="Lombok Timur" data-type="Kabupaten" data-island="Lombok" aria-label="Kabupaten Lombok Timur"><span></span></button>
-                  <button type="button" class="wk-dot" style="left:19.3%; top:82%;" data-key="lombok-tengah" data-name="Lombok Tengah" data-type="Kabupaten" data-island="Lombok" aria-label="Kabupaten Lombok Tengah"><span></span></button>
-                  <button type="button" class="wk-dot" style="left:10.4%; top:77%;" data-key="lombok-barat" data-name="Lombok Barat" data-type="Kabupaten" data-island="Lombok" aria-label="Kabupaten Lombok Barat"><span></span></button>
-                  <button type="button" class="wk-dot" style="left:33.6%; top:85%;" data-key="sumbawa-barat" data-name="Sumbawa Barat" data-type="Kabupaten" data-island="Sumbawa" aria-label="Kabupaten Sumbawa Barat"><span></span></button>
-                  <button type="button" class="wk-dot" style="left:45.6%; top:79%;" data-key="sumbawa" data-name="Sumbawa" data-type="Kabupaten" data-island="Sumbawa" aria-label="Kabupaten Sumbawa"><span></span></button>
-                  <button type="button" class="wk-dot" style="left:71%; top:48%;" data-key="dompu" data-name="Dompu" data-type="Kabupaten" data-island="Sumbawa" aria-label="Kabupaten Dompu"><span></span></button>
-                  <button type="button" class="wk-dot" style="left:79.4%; top:75%;" data-key="bima" data-name="Bima" data-type="Kabupaten" data-island="Sumbawa" aria-label="Kabupaten Bima"><span></span></button>
-                  <button type="button" class="wk-dot" style="left:80.5%; top:51%;" data-key="kota-bima" data-name="Kota Bima" data-type="Kota" data-island="Sumbawa" aria-label="Kota Bima"><span></span></button>
+                <!-- TITIK WILAYAH PULAU LOMBOK -->
 
-                  <!-- PIN BALMON MATARAM (klik = buka lokasi kantor) -->
-                  <button type="button" class="wk-pin" style="left:14.1%; top:60.2%;" data-key="mataram" data-name="Mataram" data-type="Kota" data-island="Lombok" aria-label="Lihat lokasi kantor Balmon Mataram">
-                    <span class="ring"></span><span class="ring r2"></span>
-                    <span class="core"><i class="fa-solid fa-tower-broadcast"></i></span>
-                    <span class="tag">Balmon Mataram</span>
-                  </button>
-                </div>
+                <!-- Lombok Utara tidak ditampilkan -->
+
+                <!-- Lombok Timur tidak ditampilkan -->
+
+                <button type="button" class="wk-dot"
+                  style="left:19.3%; top:82%;"
+                  data-key="bukit-bakan"
+                  data-name="Bukit Bakan"
+                  data-type="Site Monitoring"
+                  data-island="Lombok">
+                  <span></span>
+                </button>
+
+                <button type="button" class="wk-dot"
+                  style="left:10.4%; top:77%;"
+                  data-key="lombok-barat"
+                  data-name="Lombok Barat"
+                  data-type="Kabupaten"
+                  data-island="Lombok">
+                  <span></span>
+                </button>
+
+                <button type="button" class="wk-dot"
+                  style="left:14.1%; top:60.2%;"
+                  data-key="narmada"
+                  data-name="Narmada"
+                  data-type="Kecamatan"
+                  data-island="Lombok">
+                  <span></span>
+                </button>
+
+                <button type="button" class="wk-dot"
+                  style="left:12%; top:69%;"
+                  data-key="batu-layar"
+                  data-name="Batu Layar"
+                  data-type="Site Monitoring"
+                  data-island="Lombok">
+                  <span></span>
+                </button>
+
+                <!-- PIN BALMON MATARAM -->
+                <button type="button" class="wk-pin"
+                  style="left:14.1%; top:60.2%;"
+                  data-key="mataram"
+                  data-name="Mataram"
+                  data-type="Kota"
+                  data-island="Lombok"
+                  aria-label="Lihat lokasi kantor Balmon Mataram">
+                  <span class="ring"></span>
+                  <span class="ring r2"></span>
+                  <span class="core"><i class="fa-solid fa-tower-broadcast"></i></span>
+                  <span class="tag">Balmon Mataram</span>
+                </button>
+
+                <!-- TITIK WILAYAH PULAU SUMBAWA -->
+
+                <button type="button" class="wk-dot"
+                  style="left:79.4%; top:75%;"
+                  data-key="bima"
+                  data-name="Bima"
+                  data-type="Kabupaten/Kota"
+                  data-island="Sumbawa">
+                  <span></span>
+                </button>
+
+                <button type="button" class="wk-dot"
+                  style="left:45.6%; top:79%;"
+                  data-key="sumbawa"
+                  data-name="Sumbawa"
+                  data-type="Kabupaten"
+                  data-island="Sumbawa">
+                  <span></span>
+                </button>
+
               </div>
             </div>
-            <p class="wk-hint"><i class="fa-solid fa-hand-pointer mr-1"></i> Klik titik wilayah, atau pin Balmon Mataram untuk melihat lokasi kantor</p>
           </div>
 
-          <!-- PANEL INFORMASI -->
-          <aside class="wk-side">
-            <div>
-              <div class="wk-side-label mb-2">Informasi Wilayah</div>
-              <div class="wk-info" id="wkInfo" aria-live="polite">
-                <span class="wk-info-tag" id="wkInfoTag"><i class="fa-solid fa-map-location-dot"></i> Nusa Tenggara Barat</span>
-                <h5 id="wkInfoName">Pilih Wilayah</h5>
-                <p id="wkInfoText">Klik titik pada peta atau pilih nama wilayah di bawah untuk melihat detailnya.</p>
-              </div>
-            </div>
-
-            <div>
-              <div class="wk-group-title"><i class="fa-solid fa-location-dot text-[#00b5f1]"></i> Pulau Lombok</div>
-              <div class="wk-chips">
-                <button type="button" class="wk-chip" data-key="mataram" data-name="Mataram" data-type="Kota" data-island="Lombok"><i class="fa-solid fa-tower-broadcast"></i> Mataram</button>
-                <button type="button" class="wk-chip" data-key="lombok-barat" data-name="Lombok Barat" data-type="Kabupaten" data-island="Lombok">Lombok Barat</button>
-                <button type="button" class="wk-chip" data-key="lombok-tengah" data-name="Lombok Tengah" data-type="Kabupaten" data-island="Lombok">Lombok Tengah</button>
-                <button type="button" class="wk-chip" data-key="lombok-timur" data-name="Lombok Timur" data-type="Kabupaten" data-island="Lombok">Lombok Timur</button>
-                <button type="button" class="wk-chip" data-key="lombok-utara" data-name="Lombok Utara" data-type="Kabupaten" data-island="Lombok">Lombok Utara</button>
-              </div>
-            </div>
-
-            <div>
-              <div class="wk-group-title"><i class="fa-solid fa-location-dot text-[#00b5f1]"></i> Pulau Sumbawa</div>
-              <div class="wk-chips">
-                <button type="button" class="wk-chip" data-key="sumbawa-barat" data-name="Sumbawa Barat" data-type="Kabupaten" data-island="Sumbawa">Sumbawa Barat</button>
-                <button type="button" class="wk-chip" data-key="sumbawa" data-name="Sumbawa" data-type="Kabupaten" data-island="Sumbawa">Sumbawa</button>
-                <button type="button" class="wk-chip" data-key="dompu" data-name="Dompu" data-type="Kabupaten" data-island="Sumbawa">Dompu</button>
-                <button type="button" class="wk-chip" data-key="bima" data-name="Bima" data-type="Kabupaten" data-island="Sumbawa">Bima</button>
-                <button type="button" class="wk-chip" data-key="kota-bima" data-name="Kota Bima" data-type="Kota" data-island="Sumbawa">Kota Bima</button>
-              </div>
-            </div>
-
-            <div class="wk-stats">
-              <div class="wk-stat"><b class="wk-count" data-to="10">0</b><small>KAB/KOTA</small></div>
-              <div class="wk-stat"><b class="wk-count" data-to="2">0</b><small>PULAU</small></div>
-              <div class="wk-stat"><b class="wk-count" data-to="1">0</b><small>PROVINSI</small></div>
-            </div>
-
-            <button type="button" class="wk-cta js-open-map"><i class="fa-solid fa-location-crosshairs"></i> Lihat Lokasi Kantor Balmon</button>
-          </aside>
-
+          <p class="wk-hint">
+            <i class="fa-solid fa-hand-pointer mr-1"></i>
+            Klik titik wilayah atau pin Balmon Mataram untuk melihat informasi lokasi
+          </p>
         </div>
+
+        <!-- PANEL INFORMASI -->
+        <aside class="wk-side">
+          <div>
+            <div class="wk-side-label mb-2">Informasi Wilayah</div>
+            <div class="wk-info" id="wkInfo" aria-live="polite">
+              <span class="wk-info-tag" id="wkInfoTag"><i class="fa-solid fa-map-location-dot"></i> Nusa Tenggara Barat</span>
+              <h5 id="wkInfoName">Pilih Wilayah</h5>
+              <p id="wkInfoText">Klik titik pada peta atau pilih nama wilayah di bawah untuk melihat detailnya.</p>
+            </div>
+          </div>
+
+          <!-- PULAU LOMBOK -->
+          <div>
+            <div class="wk-group-title"><i class="fa-solid fa-location-dot text-[#00b5f1]"></i> Pulau Lombok</div>
+            <div class="wk-chips">
+
+              <button type="button" class="wk-chip"
+                data-key="mataram" data-name="Mataram"
+                data-type="Kota" data-island="Lombok">
+                <i class="fa-solid fa-tower-broadcast"></i> Mataram
+              </button>
+
+              <button type="button" class="wk-chip"
+                data-key="lombok-barat" data-name="Lombok Barat"
+                data-type="Kabupaten" data-island="Lombok">
+                Lombok Barat
+              </button>
+
+              <button type="button" class="wk-chip"
+                data-key="narmada" data-name="Narmada"
+                data-type="Kecamatan" data-island="Lombok">
+                Narmada
+              </button>
+
+              <button type="button" class="wk-chip"
+                data-key="batu-layar" data-name="Batu Layar"
+                data-type="Site Monitoring" data-island="Lombok">
+                Batu Layar
+              </button>
+
+              <button type="button" class="wk-chip"
+                data-key="bukit-bakan" data-name="Bukit Bakan"
+                data-type="Site Monitoring" data-island="Lombok">
+                Bukit Bakan (Lombok Tengah)
+              </button>
+
+            </div>
+          </div>
+
+          <!-- PULAU SUMBAWA -->
+          <div>
+            <div class="wk-group-title"><i class="fa-solid fa-location-dot text-[#00b5f1]"></i> Pulau Sumbawa</div>
+            <div class="wk-chips">
+
+              <button type="button" class="wk-chip"
+                data-key="sumbawa" data-name="Sumbawa"
+                data-type="Kabupaten" data-island="Sumbawa">
+                Sumbawa
+              </button>
+
+              <button type="button" class="wk-chip"
+                data-key="bima" data-name="Bima"
+                data-type="Kabupaten/Kota" data-island="Sumbawa">
+                Bima
+              </button>
+
+            </div>
+          </div>
+
+          <!-- STATISTIK -->
+          <div class="wk-stats">
+            <div class="wk-stat">
+              <b class="wk-count" data-to="7">0</b>
+              <small>LOKASI</small>
+            </div>
+            <div class="wk-stat">
+              <b class="wk-count" data-to="2">0</b>
+              <small>PULAU</small>
+            </div>
+            <div class="wk-stat">
+              <b class="wk-count" data-to="1">0</b>
+              <small>PROVINSI</small>
+            </div>
+          </div>
+
+          <button type="button" class="wk-cta js-open-map">
+            <i class="fa-solid fa-location-crosshairs"></i>
+            Lihat Lokasi Kantor Balmon
+          </button>
+
+        </aside>
+
       </div>
     </div>
   </div>
-
 </div>
 
 
