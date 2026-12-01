@@ -13,15 +13,10 @@
         50% { transform: translateY(-10px); }
         100% { transform: translateY(0px); }
     }
-    .animate-float {
-        animation: float 4s ease-in-out infinite;
-    }
-    .animate-float-delayed {
-        animation: float 4s ease-in-out infinite;
-        animation-delay: 2s;
-    }
+    .animate-float { animation: float 4s ease-in-out infinite; }
+    .animate-float-delayed { animation: float 4s ease-in-out infinite; animation-delay: 2s; }
     
-    /* Efek Kaca (Glassmorphism) untuk Kartu */
+    /* Efek Kaca (Glassmorphism) untuk Kartu Bagan */
     .glass-card {
         background: rgba(255, 255, 255, 0.1);
         backdrop-filter: blur(10px);
@@ -35,7 +30,7 @@
         box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
     }
 
-    /* Styling Foto: Persegi Melengkung, Tanpa Border */
+    /* Styling Foto Profil Bulat di Bagan */
     .photo-container {
         width: 100%;
         aspect-ratio: 1 / 1;
@@ -52,24 +47,84 @@
         object-position: center bottom;
     }
 
-    /* ========================================= */
-    /* ANIMASI GARIS ORGANISASI (FREKUENSI)      */
-    /* ========================================= */
+    /* Animasi Garis Organisasi */
     @keyframes pulse-line {
         0% { opacity: 0.3; box-shadow: 0 0 0px rgba(0, 176, 236, 0); }
         50% { opacity: 1; box-shadow: 0 0 10px rgba(0, 176, 236, 0.8); }
         100% { opacity: 0.3; box-shadow: 0 0 0px rgba(0, 176, 236, 0); }
     }
-
     .connector-line {
         background-color: rgba(255, 255, 255, 0.5);
         animation: pulse-line 3s infinite ease-in-out;
     }
-    /* Delay agar tidak berdenyut bersamaan */
     .connector-delay-1 { animation-delay: 0.5s; }
     .connector-delay-2 { animation-delay: 1s; }
     .connector-delay-3 { animation-delay: 1.5s; }
 
+    /* ========================================= */
+    /* STYLING KARTU TIM FOTO PANORAMA (LEBAR)   */
+    /* ========================================= */
+    .team-card {
+        position: relative;
+        width: 100%;
+        /* Menggunakan rasio aspek panorama agar foto tidak terpotong */
+        aspect-ratio: 8 / 3; 
+        border-radius: 1.5rem;
+        overflow: hidden;
+        background: #003c69;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        cursor: pointer;
+    }
+
+    /* Di HP, foto panorama biasanya lebih baik agak tinggi */
+    @media (max-width: 768px) {
+        .team-card {
+            aspect-ratio: 4 / 3; 
+        }
+    }
+    
+    /* Efek Glossy & Menyala saat di-hover */
+    .team-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px -10px rgba(0, 176, 236, 0.4);
+        border-color: rgba(0, 176, 236, 0.6);
+    }
+
+    .team-card::before {
+        content: '';
+        position: absolute;
+        top: 0; left: -100%; width: 50%; height: 100%;
+        background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
+        transform: skewX(-25deg);
+        transition: 0.7s;
+        z-index: 10;
+        pointer-events: none;
+    }
+    .team-card:hover::before {
+        left: 125%;
+    }
+
+    /* Gambar membesar perlahan tanpa memotong wajah */
+    .team-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top; /* Fokus ke atas agar wajah tidak terpotong */
+        transition: transform 0.6s ease;
+    }
+    .team-card:hover .team-img {
+        transform: scale(1.05); /* Skala diperkecil agar wajah tidak terlalu terpotong saat hover */
+    }
+
+    /* Gradasi gelap di bawah agar teks terbaca */
+    .team-gradient {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(0, 40, 70, 1) 0%, rgba(0, 40, 70, 0.6) 30%, transparent 100%);
+        z-index: 1;
+    }
 </style>
 {% endblock style %} 
 
@@ -94,20 +149,15 @@
         <div class="w-24 h-1 bg-[#00b0ec] mx-auto mt-2 rounded-full"></div>
     </div>
 
-    <!-- Bagian Bagan Struktur Baru -->
+    <!-- Bagian Bagan Struktur (Atas) -->
     <div class="container mx-auto px-4 pb-20 max-w-5xl">
         
         <!-- 1. KEPALA BALAI (Atas) -->
         <div class="flex justify-center relative z-10">
             <div class="glass-card rounded-2xl p-6 text-center w-64 animate-float">
-                <!-- ============================================== -->
-                <!-- 👇 TEMPAT FOTO KEPALA BALAI (Hamzah) 👇 -->
                 <div class="photo-container mx-auto mb-4 w-40">
                     <img src="{% static 'img/kabalmon.png' %}" alt="Kepala Balai">
-                    <!-- Ganti 'default-image.png' dengan nama file foto Hamzah, misal: 'img/hamzah.png' -->
                 </div>
-                <!-- 👆 AKHIR TEMPAT FOTO KEPALA BALAI 👆 -->
-                <!-- ============================================== -->
                 <h3 class="text-xl font-bold text-white">Hamzah, S.H., M.H.</h3>
                 <p class="text-sm text-[#00b0ec] font-semibold mt-1">Kepala Balai Monitor SFR Kelas I</p>
             </div>
@@ -118,117 +168,123 @@
 
         <!-- Garis Horizontal Utama -->
         <div class="relative w-full h-1 connector-line">
-            <!-- Garis Vertikal ke Kanan (Kasubag) -->
             <div class="absolute right-0 top-0 w-1 h-8 bg-white/50 connector-line connector-delay-1 transform translate-x-1/2"></div>
-            <!-- Garis Vertikal ke Tengah (Tim Kerja) -->
             <div class="absolute left-1/2 top-0 w-1 h-8 bg-white/50 connector-line connector-delay-2 transform -translate-x-1/2"></div>
         </div>
 
         <!-- 2. KASUBAG UMUM (Kanan) -->
         <div class="flex justify-end pr-0 md:pr-10 lg:pr-20">
             <div class="glass-card rounded-2xl p-6 text-center w-64 animate-float-delayed mt-8">
-                <!-- ============================================== -->
-                <!-- 👇 TEMPAT FOTO KASUBAG UMUM (Rina Arlina) 👇 -->
                 <div class="photo-container mx-auto mb-4 w-36">
                     <img src="{% static 'img/kepalaumum.png' %}" alt="Kasubag Umum">
-                    <!-- Ganti 'default-image.png' dengan nama file foto Rina, misal: 'img/rina.png' -->
                 </div>
-                <!-- 👆 AKHIR TEMPAT FOTO KASUBAG UMUM 👆 -->
-                <!-- ============================================== -->
                 <h3 class="text-lg font-bold text-white">Rina Arlina., S.E., M.M.</h3>
                 <p class="text-sm text-[#00b0ec] font-semibold mt-1">Subbagian Umum</p>
             </div>
         </div>
 
-        <!-- 3. TIGA TIM KERJA (Bawah) -->
+        <!-- 3. TIGA TIM KERJA (Bawah Bagan) -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-4 justify-items-center mt-10 relative">
-            <!-- Garis Horizontal Penghubung Tim Kerja -->
             <div class="hidden md:block absolute top-0 left-[16%] right-[16%] h-1 connector-line connector-delay-3"></div>
 
-            <!-- Tim 1: Kualitas Layanan -->
+            <!-- Tim 1 -->
             <div class="flex flex-col items-center w-full relative">
                 <div class="hidden md:block w-1 h-8 connector-line"></div>
                 <div class="glass-card rounded-2xl p-6 text-center w-full max-w-xs animate-float z-10">
-                    <!-- ============================================== -->
-                    <!-- 👇 TEMPAT FOTO TIM KUALITAS (Anna Nuraeni) 👇 -->
                     <div class="photo-container mx-auto mb-4 w-36">
                         <img src="{% static 'img/kepalalayanan.png' %}" alt="Tim Kualitas">
-                        <!-- Ganti 'default-image.png' dengan nama file foto Anna, misal: 'img/anna.png' -->
                     </div>
-                    <!-- 👆 AKHIR TEMPAT FOTO TIM KUALITAS 👆 -->
-                    <!-- ============================================== -->
                     <h3 class="text-lg font-bold text-white">Anna Nuraeni</h3>
                     <p class="text-sm text-[#00b0ec] font-semibold mt-1 leading-tight">Tim Kerja Kualitas Layanan Infrastruktur Digital</p>
                 </div>
             </div>
 
-            <!-- Tim 2: Monitoring & Penertiban -->
+            <!-- Tim 2 -->
             <div class="flex flex-col items-center w-full relative">
                 <div class="hidden md:block w-1 h-8 connector-line connector-delay-1"></div>
                 <div class="glass-card rounded-2xl p-6 text-center w-full max-w-xs animate-float-delayed z-10">
-                    <!-- ============================================== -->
-                    <!-- 👇 TEMPAT FOTO TIM MONITORING (Abdy Budiman) 👇 -->
                     <div class="photo-container mx-auto mb-4 w-36">
                         <img src="{% static 'img/kepala2.png' %}" alt="Tim Monitoring">
-                        <!-- Ganti 'default-image.png' dengan nama file foto Abdy, misal: 'img/abdy.png' -->
                     </div>
-                    <!-- 👆 AKHIR TEMPAT FOTO TIM MONITORING 👆 -->
-                    <!-- ============================================== -->
                     <h3 class="text-lg font-bold text-white">Abdy Budiman Djara</h3>
                     <p class="text-sm text-[#00b0ec] font-semibold mt-1 leading-tight">Tim Kerja Monitoring dan Penertiban SFR dan APT</p>
                 </div>
             </div>
 
-            <!-- Tim 3: Sarana Prasarana -->
+            <!-- Tim 3 -->
             <div class="flex flex-col items-center w-full relative">
                 <div class="hidden md:block w-1 h-8 connector-line connector-delay-2"></div>
                 <div class="glass-card rounded-2xl p-6 text-center w-full max-w-xs animate-float z-10">
-                    <!-- ============================================== -->
-                    <!-- 👇 TEMPAT FOTO TIM SARANA (Herlin Kurnia) 👇 -->
                     <div class="photo-container mx-auto mb-4 w-36">
                         <img src="{% static 'img/kepalaqos.png' %}" alt="Tim Sarana">
-                        <!-- Ganti 'default-image.png' dengan nama file foto Herlin, misal: 'img/herlin.png' -->
                     </div>
-                    <!-- 👆 AKHIR TEMPAT FOTO TIM SARANA 👆 -->
-                    <!-- ============================================== -->
                     <h3 class="text-lg font-bold text-white">Herlin Kurnia Wulandari</h3>
                     <p class="text-sm text-[#00b0ec] font-semibold mt-1 leading-tight">Tim Kerja Sarana Prasarana Monitoring dan Layanan</p>
                 </div>
             </div>
-
         </div>
     </div>
 </div>
 
-<!-- Bagian Daftar Anggota (List Bawah) -->
-<div class="bg-gradient-to-br from-[#00508c] to-[#2577B4] pb-20 px-4 md:px-10 lg:px-30">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-      {% for nama, jabatan in anggota %}
-      <div class="bg-[#003c69]/80 backdrop-blur-sm flex rounded-xl overflow-hidden items-center shadow-lg border border-white/10 text-[#fff] hover:bg-[#003c69] transition duration-300">
-        <div class="w-1/3 h-full flex items-center justify-center p-2">
-            <!-- ============================================== -->
-            <!-- 👇 TEMPAT FOTO ANGGOTA LIST BAWAH 👇 -->
-            <div class="photo-container w-16 h-16">
-                <img src="{% static 'img/default-image.png' %}" alt="Foto">
+<!-- ============================================== -->
+<!-- BAGIAN FOTO TIM GRUP (DIPERBARUI JADI 1 KOLOM) -->
+<!-- ============================================== -->
+<div class="bg-gradient-to-br from-[#00508c] to-[#2577B4] pb-24 px-4 md:px-10 lg:px-20 pt-10">
+    
+    <div class="text-center text-white mb-10">
+        <h3 class="text-2xl font-bold">Tim Kerja</h3>
+        <div class="w-16 h-1 bg-[#00b0ec] mx-auto mt-2 rounded-full"></div>
+    </div>
+
+    <!-- Menggunakan Flex-col agar memanjang ke bawah, bukan menyamping -->
+    <div class="flex flex-col gap-10 max-w-6xl mx-auto">
+        
+        <!-- KARTU FOTO TIM 1 -->
+        <div class="team-card">
+            <img src="{% static 'img/kualitas_anggota.png' %}" alt="Tim Kualitas Layanan" class="team-img">
+            <div class="team-gradient"></div>
+            <div class="absolute bottom-0 left-0 w-full p-6 md:p-8 z-10">
+                <div class="w-16 h-1.5 bg-[#00b0ec] mb-4 rounded"></div>
+                <h4 class="text-white text-2xl md:text-3xl font-bold leading-tight mb-2">Tim Kerja Kualitas Layanan Infrastruktur Digital</h4>
+                <p class="text-gray-200 text-sm md:text-base flex items-center gap-2">
+                    <i class="fa-solid fa-users text-[#00b0ec]"></i> 9 Anggota
+                </p>
             </div>
-            <!-- Ganti 'default-image.png' dengan nama file foto anggota, misal: 'img/nama-anggota.png' -->
-            <!-- 👆 AKHIR TEMPAT FOTO ANGGOTA LIST BAWAH 👆 -->
-            <!-- ============================================== -->
         </div>
-        <div class="w-2/3 pr-3 py-3">
-          <h6 class="m-0 font-bold text-sm md:text-base leading-tight">{{nama}}</h6>
-          <div class="w-full h-px bg-white/20 my-1"></div>
-          <p class="text-[#00b0ec] m-0 text-xs leading-tight">{{jabatan}}</p>
+
+        <!-- KARTU FOTO TIM 2 -->
+        <div class="team-card">
+            <img src="{% static 'img/penertiban_anggota.png' %}" alt="Tim Monitoring" class="team-img">
+            <div class="team-gradient"></div>
+            <div class="absolute bottom-0 left-0 w-full p-6 md:p-8 z-10">
+                <div class="w-16 h-1.5 bg-[#00b0ec] mb-4 rounded"></div>
+                <h4 class="text-white text-2xl md:text-3xl font-bold leading-tight mb-2">Tim Kerja Monitoring dan Penertiban SFR dan APT</h4>
+                <p class="text-gray-200 text-sm md:text-base flex items-center gap-2">
+                    <i class="fa-solid fa-users text-[#00b0ec]"></i> 5 Anggota
+                </p>
+            </div>
         </div>
-      </div>
-      {% endfor %}
+
+        <!-- KARTU FOTO TIM 3 -->
+        <div class="team-card">
+            <img src="{% static 'img/layanan_anggota.png' %}" alt="Tim Sarana Prasarana" class="team-img">
+            <div class="team-gradient"></div>
+            <div class="absolute bottom-0 left-0 w-full p-6 md:p-8 z-10">
+                <div class="w-16 h-1.5 bg-[#00b0ec] mb-4 rounded"></div>
+                <h4 class="text-white text-2xl md:text-3xl font-bold leading-tight mb-2">Tim Kerja Sarana Prasarana Monitoring dan Layanan</h4>
+                <p class="text-gray-200 text-sm md:text-base flex items-center gap-2">
+                    <i class="fa-solid fa-users text-[#00b0ec]"></i> 5 Anggota
+                </p>
+            </div>
+        </div>
+
     </div>
 </div>
 
 {% endblock content %} 
 
 {% block script %}
-<!-- Script Navbar Mobile (Tetap dipertahankan) -->
+<!-- Script Navbar Mobile -->
 <script>
   const navLinks = document.querySelector(".nav-links");
   function onToggleMenu(e) {
