@@ -6,31 +6,67 @@
 <link rel="stylesheet" href="{% static 'css/profiles.css' %}"> 
 <link rel="stylesheet" href="{% static 'vendor/bootstrap.css' %}">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
 <style>
-    /* Animasi Melayang (Floating) */
+    /* ================= ANIMASI GELOMBANG FREKUENSI LATAR ================= */
+    @keyframes waveMove {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+    }
+    .bg-wave {
+        position: absolute;
+        bottom: 0; left: 0;
+        width: 200%; height: 250px;
+        animation: waveMove 20s linear infinite;
+        z-index: 0;
+        pointer-events: none;
+        opacity: 0.15;
+    }
+
+    /* ================= ANIMASI FLOATING & GLOW ================= */
     @keyframes float {
         0% { transform: translateY(0px); }
-        50% { transform: translateY(-10px); }
+        50% { transform: translateY(-12px); }
         100% { transform: translateY(0px); }
     }
     .animate-float { animation: float 4s ease-in-out infinite; }
     .animate-float-delayed { animation: float 4s ease-in-out infinite; animation-delay: 2s; }
     
-    /* Efek Kaca (Glassmorphism) untuk Kartu Bagan */
+    /* ================= GLASSMORPHISM + GLOSSY SWEEP ================= */
     .glass-card {
-        background: rgba(255, 255, 255, 0.1);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        transition: all 0.3s ease;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02));
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-top: 1px solid rgba(255, 255, 255, 0.4);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        transition: all 0.4s ease;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    /* Efek Kilau Menyilang (Sweep) */
+    .glass-card::before {
+        content: '';
+        position: absolute;
+        top: 0; left: -100%; width: 50%; height: 100%;
+        background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0) 100%);
+        transform: skewX(-25deg);
+        transition: 0.7s;
+        z-index: 1;
+        pointer-events: none;
+    }
+    .glass-card:hover::before {
+        left: 125%;
     }
     .glass-card:hover {
-        background: rgba(255, 255, 255, 0.2);
-        transform: translateY(-5px) scale(1.02);
-        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+        background: rgba(255, 255, 255, 0.15);
+        transform: translateY(-8px) scale(1.03);
+        border-color: rgba(0, 176, 236, 0.6);
+        box-shadow: 0 20px 40px -10px rgba(0, 176, 236, 0.4);
     }
 
-    /* Styling Foto Profil Bulat di Bagan */
+    /* ================= FOTO PROFIL BAGAN ================= */
     .photo-container {
         width: 100%;
         aspect-ratio: 1 / 1;
@@ -38,7 +74,12 @@
         overflow: hidden;
         background-color: transparent;
         position: relative;
-        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+        border: 2px solid rgba(0, 176, 236, 0.3);
+        transition: border 0.3s ease;
+    }
+    .glass-card:hover .photo-container {
+        border-color: rgba(0, 176, 236, 0.8);
     }
     .photo-container img {
         width: 100%;
@@ -47,82 +88,76 @@
         object-position: center bottom;
     }
 
-    /* Animasi Garis Organisasi */
-    @keyframes pulse-line {
+    /* ================= GARIS PENGHUBUNG FREKUENSI ================= */
+    @keyframes pulseLine {
         0% { opacity: 0.3; box-shadow: 0 0 0px rgba(0, 176, 236, 0); }
-        50% { opacity: 1; box-shadow: 0 0 10px rgba(0, 176, 236, 0.8); }
+        50% { opacity: 1; box-shadow: 0 0 15px rgba(0, 176, 236, 0.8); }
         100% { opacity: 0.3; box-shadow: 0 0 0px rgba(0, 176, 236, 0); }
     }
     .connector-line {
-        background-color: rgba(255, 255, 255, 0.5);
-        animation: pulse-line 3s infinite ease-in-out;
+        background: linear-gradient(to bottom, #00b0ec, #00508c);
+        animation: pulseLine 3s infinite ease-in-out;
+        border-radius: 4px;
     }
     .connector-delay-1 { animation-delay: 0.5s; }
     .connector-delay-2 { animation-delay: 1s; }
     .connector-delay-3 { animation-delay: 1.5s; }
 
-    /* ========================================= */
-    /* STYLING KARTU TIM FOTO PANORAMA (LEBAR)   */
-    /* ========================================= */
+    /* ================= KARTU FOTO TIM PANORAMA ================= */
     .team-card {
         position: relative;
         width: 100%;
-        /* Menggunakan rasio aspek panorama agar foto tidak terpotong */
         aspect-ratio: 8 / 3; 
         border-radius: 1.5rem;
         overflow: hidden;
-        background: #003c69;
+        background: #001c33;
         border: 1px solid rgba(255, 255, 255, 0.1);
         box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
         transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         cursor: pointer;
     }
 
-    /* Di HP, foto panorama biasanya lebih baik agak tinggi */
     @media (max-width: 768px) {
-        .team-card {
-            aspect-ratio: 4 / 3; 
-        }
+        .team-card { aspect-ratio: 4 / 3; }
     }
     
-    /* Efek Glossy & Menyala saat di-hover */
     .team-card:hover {
         transform: translateY(-10px);
-        box-shadow: 0 20px 40px -10px rgba(0, 176, 236, 0.4);
-        border-color: rgba(0, 176, 236, 0.6);
+        box-shadow: 0 20px 50px -10px rgba(0, 176, 236, 0.5);
+        border-color: rgba(0, 176, 236, 0.8);
     }
 
-    .team-card::before {
+    /* Efek Scanline Frekuensi di Atas Foto */
+    .team-card::after {
         content: '';
         position: absolute;
-        top: 0; left: -100%; width: 50%; height: 100%;
-        background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
-        transform: skewX(-25deg);
-        transition: 0.7s;
-        z-index: 10;
+        inset: 0;
+        background: linear-gradient(to bottom, transparent 50%, rgba(0, 176, 236, 0.1) 50%);
+        background-size: 100% 4px;
+        z-index: 2;
         pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.3s ease;
     }
-    .team-card:hover::before {
-        left: 125%;
+    .team-card:hover::after {
+        opacity: 1;
     }
 
-    /* Gambar membesar perlahan tanpa memotong wajah */
     .team-img {
         width: 100%;
         height: 100%;
         object-fit: cover;
-        object-position: center top; /* Fokus ke atas agar wajah tidak terpotong */
+        object-position: center top; 
         transition: transform 0.6s ease;
     }
     .team-card:hover .team-img {
-        transform: scale(1.05); /* Skala diperkecil agar wajah tidak terlalu terpotong saat hover */
+        transform: scale(1.05); 
     }
 
-    /* Gradasi gelap di bawah agar teks terbaca */
     .team-gradient {
         position: absolute;
         inset: 0;
-        background: linear-gradient(to top, rgba(0, 40, 70, 1) 0%, rgba(0, 40, 70, 0.6) 30%, transparent 100%);
+        background: linear-gradient(to top, rgba(0, 28, 51, 1) 0%, rgba(0, 28, 51, 0.8) 25%, transparent 60%);
         z-index: 1;
     }
 </style>
@@ -132,94 +167,102 @@
 {% include "snippets/header.html" %}
 
 <!-- Breadcrumb -->
-<div class="w-full h-[70px] bg-[#002846] flex items-center pl-5 md:pl-15">
-  <ul class="flex text-[#fff] m-0 gap-3 text-sm md:text-base">
-    <li>Home</li>
-    <li>/</li>
-    <li>Profiles</li>
-    <li>/</li>
-    <li>{{title.0}}</li>
+<div class="w-full h-[70px] bg-[#001524] flex items-center px-4 md:px-12 shadow-md relative z-20 border-b border-[#00b0ec]/30">
+  <ul class="flex text-[#fff] m-0 gap-3 text-sm md:text-base opacity-90">
+    <li><a href="/" class="hover:text-[#00b0ec] transition">Home</a></li>
+    <li class="opacity-50">/</li>
+    <li><a href="#" class="hover:text-[#00b0ec] transition">Profiles</a></li>
+    <li class="opacity-50">/</li>
+    <li class="text-[#00b0ec] font-semibold drop-shadow">{{title.0}}</li>
   </ul>
 </div>
 
-<!-- Bagian Header Judul Struktur -->
-<div class="bg-gradient-to-br from-[#00508c] to-[#2577B4] py-10 overflow-hidden">
-    <div class="text-center text-white mb-12">
-        <h2 class="text-2xl md:text-3xl font-bold">Struktur Organisasi</h2>
-        <div class="w-24 h-1 bg-[#00b0ec] mx-auto mt-2 rounded-full"></div>
+<!-- ================= BAGIAN STRUKTUR ORGANISASI ================= -->
+<div class="bg-gradient-to-br from-[#001c33] via-[#003c69] to-[#00508c] py-16 overflow-hidden relative">
+    
+    <!-- Gelombang Latar Belakang -->
+    <svg class="bg-wave" viewBox="0 0 1440 320" preserveAspectRatio="none">
+        <path fill="#00b0ec" fill-opacity="1" d="M0,160L48,170.7C96,181,192,203,288,213.3C384,224,480,224,576,208C672,192,768,160,864,154.7C960,149,1056,171,1152,186.7C1248,203,1344,213,1392,218.7L1440,224L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+    </svg>
+
+    <div class="text-center text-white mb-16 relative z-10">
+        <h2 class="text-3xl md:text-5xl font-extrabold tracking-wider drop-shadow-[0_0_15px_rgba(0,176,236,0.8)]">
+            Struktur Organisasi
+        </h2>
+        <div class="w-32 h-1.5 bg-[#00b0ec] mx-auto mt-4 rounded-full shadow-[0_0_15px_#00b0ec]"></div>
     </div>
 
-    <!-- Bagian Bagan Struktur (Atas) -->
-    <div class="container mx-auto px-4 pb-20 max-w-5xl">
+    <!-- Bagan Struktur -->
+    <div class="container mx-auto px-4 pb-20 max-w-5xl relative z-10">
         
-        <!-- 1. KEPALA BALAI (Atas) -->
+        <!-- 1. KEPALA BALAI -->
         <div class="flex justify-center relative z-10">
-            <div class="glass-card rounded-2xl p-6 text-center w-64 animate-float">
-                <div class="photo-container mx-auto mb-4 w-40">
+            <div class="glass-card rounded-2xl p-6 text-center w-72 animate-float">
+                <div class="photo-container mx-auto mb-5 w-44">
                     <img src="{% static 'img/kabalmon.png' %}" alt="Kepala Balai">
                 </div>
-                <h3 class="text-xl font-bold text-white">Hamzah, S.H., M.H.</h3>
-                <p class="text-sm text-[#00b0ec] font-semibold mt-1">Kepala Balai Monitor SFR Kelas I</p>
+                <h3 class="text-2xl font-bold text-white drop-shadow-md">Hamzah, S.H., M.H.</h3>
+                <p class="text-sm text-[#00b0ec] font-bold mt-2 tracking-wide uppercase">Kepala Balai Monitor SFR Kelas I</p>
             </div>
         </div>
 
-        <!-- Garis Penghubung Vertikal 1 -->
-        <div class="connector-line w-1 h-10 mx-auto"></div>
+        <!-- Garis Vertikal 1 -->
+        <div class="connector-line w-1.5 h-12 mx-auto"></div>
 
         <!-- Garis Horizontal Utama -->
-        <div class="relative w-full h-1 connector-line">
-            <div class="absolute right-0 top-0 w-1 h-8 bg-white/50 connector-line connector-delay-1 transform translate-x-1/2"></div>
-            <div class="absolute left-1/2 top-0 w-1 h-8 bg-white/50 connector-line connector-delay-2 transform -translate-x-1/2"></div>
+        <div class="relative w-full h-1.5 connector-line">
+            <div class="absolute right-0 top-0 w-1.5 h-8 bg-[#00b0ec] connector-line connector-delay-1 transform translate-x-1/2"></div>
+            <div class="absolute left-1/2 top-0 w-1.5 h-8 bg-[#00b0ec] connector-line connector-delay-2 transform -translate-x-1/2"></div>
         </div>
 
-        <!-- 2. KASUBAG UMUM (Kanan) -->
+        <!-- 2. KASUBAG UMUM -->
         <div class="flex justify-end pr-0 md:pr-10 lg:pr-20">
-            <div class="glass-card rounded-2xl p-6 text-center w-64 animate-float-delayed mt-8">
-                <div class="photo-container mx-auto mb-4 w-36">
+            <div class="glass-card rounded-2xl p-6 text-center w-72 animate-float-delayed mt-8">
+                <div class="photo-container mx-auto mb-5 w-40">
                     <img src="{% static 'img/kepalaumum.png' %}" alt="Kasubag Umum">
                 </div>
-                <h3 class="text-lg font-bold text-white">Rina Arlina., S.E., M.M.</h3>
-                <p class="text-sm text-[#00b0ec] font-semibold mt-1">Subbagian Umum</p>
+                <h3 class="text-xl font-bold text-white drop-shadow-md">Rina Arlina., S.E., M.M.</h3>
+                <p class="text-sm text-[#00b0ec] font-bold mt-2 tracking-wide uppercase">Subbagian Umum</p>
             </div>
         </div>
 
-        <!-- 3. TIGA TIM KERJA (Bawah Bagan) -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-4 justify-items-center mt-10 relative">
-            <div class="hidden md:block absolute top-0 left-[16%] right-[16%] h-1 connector-line connector-delay-3"></div>
+        <!-- 3. TIGA TIM KERJA -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-6 justify-items-center mt-12 relative">
+            <div class="hidden md:block absolute top-0 left-[16%] right-[16%] h-1.5 connector-line connector-delay-3"></div>
 
             <!-- Tim 1 -->
             <div class="flex flex-col items-center w-full relative">
-                <div class="hidden md:block w-1 h-8 connector-line"></div>
+                <div class="hidden md:block w-1.5 h-8 connector-line"></div>
                 <div class="glass-card rounded-2xl p-6 text-center w-full max-w-xs animate-float z-10">
-                    <div class="photo-container mx-auto mb-4 w-36">
+                    <div class="photo-container mx-auto mb-5 w-36">
                         <img src="{% static 'img/kepalalayanan.png' %}" alt="Tim Kualitas">
                     </div>
-                    <h3 class="text-lg font-bold text-white">Anna Nuraeni</h3>
-                    <p class="text-sm text-[#00b0ec] font-semibold mt-1 leading-tight">Tim Kerja Kualitas Layanan Infrastruktur Digital</p>
+                    <h3 class="text-lg font-bold text-white drop-shadow-md">Anna Nuraeni</h3>
+                    <p class="text-sm text-[#00b0ec] font-semibold mt-2 leading-tight uppercase">Tim Kerja Kualitas Layanan Infrastruktur Digital</p>
                 </div>
             </div>
 
             <!-- Tim 2 -->
             <div class="flex flex-col items-center w-full relative">
-                <div class="hidden md:block w-1 h-8 connector-line connector-delay-1"></div>
+                <div class="hidden md:block w-1.5 h-8 connector-line connector-delay-1"></div>
                 <div class="glass-card rounded-2xl p-6 text-center w-full max-w-xs animate-float-delayed z-10">
-                    <div class="photo-container mx-auto mb-4 w-36">
+                    <div class="photo-container mx-auto mb-5 w-36">
                         <img src="{% static 'img/kepala2.png' %}" alt="Tim Monitoring">
                     </div>
-                    <h3 class="text-lg font-bold text-white">Abdy Budiman Djara</h3>
-                    <p class="text-sm text-[#00b0ec] font-semibold mt-1 leading-tight">Tim Kerja Monitoring dan Penertiban SFR dan APT</p>
+                    <h3 class="text-lg font-bold text-white drop-shadow-md">Abdy Budiman Djara</h3>
+                    <p class="text-sm text-[#00b0ec] font-semibold mt-2 leading-tight uppercase">Tim Kerja Monitoring dan Penertiban SFR dan APT</p>
                 </div>
             </div>
 
             <!-- Tim 3 -->
             <div class="flex flex-col items-center w-full relative">
-                <div class="hidden md:block w-1 h-8 connector-line connector-delay-2"></div>
+                <div class="hidden md:block w-1.5 h-8 connector-line connector-delay-2"></div>
                 <div class="glass-card rounded-2xl p-6 text-center w-full max-w-xs animate-float z-10">
-                    <div class="photo-container mx-auto mb-4 w-36">
+                    <div class="photo-container mx-auto mb-5 w-36">
                         <img src="{% static 'img/kepalaqos.png' %}" alt="Tim Sarana">
                     </div>
-                    <h3 class="text-lg font-bold text-white">Herlin Kurnia Wulandari</h3>
-                    <p class="text-sm text-[#00b0ec] font-semibold mt-1 leading-tight">Tim Kerja Sarana Prasarana Monitoring dan Layanan</p>
+                    <h3 class="text-lg font-bold text-white drop-shadow-md">Herlin Kurnia Wulandari</h3>
+                    <p class="text-sm text-[#00b0ec] font-semibold mt-2 leading-tight uppercase">Tim Kerja Sarana Prasarana Monitoring dan Layanan</p>
                 </div>
             </div>
         </div>
@@ -227,27 +270,30 @@
 </div>
 
 <!-- ============================================== -->
-<!-- BAGIAN FOTO TIM GRUP (DIPERBARUI JADI 1 KOLOM) -->
+<!-- BAGIAN FOTO TIM GRUP (PREMIUM GLOSSY)          -->
 <!-- ============================================== -->
-<div class="bg-gradient-to-br from-[#00508c] to-[#2577B4] pb-24 px-4 md:px-10 lg:px-20 pt-10">
+<div class="bg-gradient-to-b from-[#00508c] to-[#001c33] pb-24 px-4 md:px-10 lg:px-20 pt-16 relative overflow-hidden">
     
-    <div class="text-center text-white mb-10">
-        <h3 class="text-2xl font-bold">Tim Kerja</h3>
-        <div class="w-16 h-1 bg-[#00b0ec] mx-auto mt-2 rounded-full"></div>
+    <div class="text-center text-white mb-12 relative z-10">
+        <h3 class="text-3xl md:text-4xl font-extrabold tracking-wider drop-shadow-[0_0_10px_rgba(0,176,236,0.5)]">
+            Tim Kerja
+        </h3>
+        <div class="w-24 h-1 bg-[#00b0ec] mx-auto mt-3 rounded-full shadow-[0_0_10px_#00b0ec]"></div>
     </div>
 
-    <!-- Menggunakan Flex-col agar memanjang ke bawah, bukan menyamping -->
-    <div class="flex flex-col gap-10 max-w-6xl mx-auto">
+    <div class="flex flex-col gap-12 max-w-6xl mx-auto relative z-10">
         
         <!-- KARTU FOTO TIM 1 -->
         <div class="team-card">
             <img src="{% static 'img/kualitas_anggota.png' %}" alt="Tim Kualitas Layanan" class="team-img">
             <div class="team-gradient"></div>
-            <div class="absolute bottom-0 left-0 w-full p-6 md:p-8 z-10">
-                <div class="w-16 h-1.5 bg-[#00b0ec] mb-4 rounded"></div>
-                <h4 class="text-white text-2xl md:text-3xl font-bold leading-tight mb-2">Tim Kerja Kualitas Layanan Infrastruktur Digital</h4>
-                <p class="text-gray-200 text-sm md:text-base flex items-center gap-2">
-                    <i class="fa-solid fa-users text-[#00b0ec]"></i> 9 Anggota
+            <div class="absolute bottom-0 left-0 w-full p-6 md:p-10 z-10">
+                <div class="w-20 h-1.5 bg-[#00b0ec] mb-4 rounded-full shadow-[0_0_10px_#00b0ec]"></div>
+                <h4 class="text-white text-2xl md:text-4xl font-extrabold leading-tight mb-3 drop-shadow-lg">
+                    Tim Kerja Kualitas Layanan Infrastruktur Digital
+                </h4>
+                <p class="text-[#00b0ec] text-sm md:text-lg font-semibold flex items-center gap-2 bg-[#001c33]/60 inline-flex px-4 py-1.5 rounded-full border border-[#00b0ec]/30 backdrop-blur-sm">
+                    <i class="fa-solid fa-users"></i> 9 Anggota
                 </p>
             </div>
         </div>
@@ -256,11 +302,13 @@
         <div class="team-card">
             <img src="{% static 'img/penertiban_anggota.png' %}" alt="Tim Monitoring" class="team-img">
             <div class="team-gradient"></div>
-            <div class="absolute bottom-0 left-0 w-full p-6 md:p-8 z-10">
-                <div class="w-16 h-1.5 bg-[#00b0ec] mb-4 rounded"></div>
-                <h4 class="text-white text-2xl md:text-3xl font-bold leading-tight mb-2">Tim Kerja Monitoring dan Penertiban SFR dan APT</h4>
-                <p class="text-gray-200 text-sm md:text-base flex items-center gap-2">
-                    <i class="fa-solid fa-users text-[#00b0ec]"></i> 5 Anggota
+            <div class="absolute bottom-0 left-0 w-full p-6 md:p-10 z-10">
+                <div class="w-20 h-1.5 bg-[#00b0ec] mb-4 rounded-full shadow-[0_0_10px_#00b0ec]"></div>
+                <h4 class="text-white text-2xl md:text-4xl font-extrabold leading-tight mb-3 drop-shadow-lg">
+                    Tim Kerja Monitoring dan Penertiban SFR dan APT
+                </h4>
+                <p class="text-[#00b0ec] text-sm md:text-lg font-semibold flex items-center gap-2 bg-[#001c33]/60 inline-flex px-4 py-1.5 rounded-full border border-[#00b0ec]/30 backdrop-blur-sm">
+                    <i class="fa-solid fa-users"></i> 5 Anggota
                 </p>
             </div>
         </div>
@@ -269,11 +317,13 @@
         <div class="team-card">
             <img src="{% static 'img/layanan_anggota.png' %}" alt="Tim Sarana Prasarana" class="team-img">
             <div class="team-gradient"></div>
-            <div class="absolute bottom-0 left-0 w-full p-6 md:p-8 z-10">
-                <div class="w-16 h-1.5 bg-[#00b0ec] mb-4 rounded"></div>
-                <h4 class="text-white text-2xl md:text-3xl font-bold leading-tight mb-2">Tim Kerja Sarana Prasarana Monitoring dan Layanan</h4>
-                <p class="text-gray-200 text-sm md:text-base flex items-center gap-2">
-                    <i class="fa-solid fa-users text-[#00b0ec]"></i> 5 Anggota
+            <div class="absolute bottom-0 left-0 w-full p-6 md:p-10 z-10">
+                <div class="w-20 h-1.5 bg-[#00b0ec] mb-4 rounded-full shadow-[0_0_10px_#00b0ec]"></div>
+                <h4 class="text-white text-2xl md:text-4xl font-extrabold leading-tight mb-3 drop-shadow-lg">
+                    Tim Kerja Sarana Prasarana Monitoring dan Layanan
+                </h4>
+                <p class="text-[#00b0ec] text-sm md:text-lg font-semibold flex items-center gap-2 bg-[#001c33]/60 inline-flex px-4 py-1.5 rounded-full border border-[#00b0ec]/30 backdrop-blur-sm">
+                    <i class="fa-solid fa-users"></i> 5 Anggota
                 </p>
             </div>
         </div>

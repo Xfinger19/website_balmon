@@ -4,171 +4,402 @@
 {% block style %}
 <link rel="stylesheet" href="{% static "css/pelayanan.css" %}">
 <link rel="stylesheet" href="{% static "vendor/bootstrap.css" %}">
-<link
-  rel="stylesheet"
-  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
 <link href="https://db.onlinewebfonts.com/c/85969c0f53ef6a4eddee59ec6ebaaabd?family=Rosella+W01+Solid" rel="stylesheet">
+
+<style>
+  /* ================= ANIMASI GELOMBANG FREKUENSI BACKGROUND ================= */
+  @keyframes waveAnim {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .bg-wave {
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 200%; height: 150px;
+    animation: waveAnim 15s linear infinite;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .bg-wave-top {
+    position: absolute;
+    top: 0; left: 0;
+    width: 200%; height: 100px;
+    animation: waveAnim 20s linear infinite reverse;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.3;
+  }
+
+  /* ================= VISUALIZER FREKUENSI DI HEADER ================= */
+  @keyframes bounceBar {
+    0%, 100% { height: 10%; }
+    50% { height: 100%; }
+  }
+  .freq-bar {
+    width: 6px;
+    background: #00b0ec;
+    border-radius: 3px;
+    animation: bounceBar 1s ease-in-out infinite;
+    box-shadow: 0 0 10px #00b0ec;
+  }
+  /* Delay animasi yang berbeda untuk setiap bar */
+  .freq-bar:nth-child(1) { animation-delay: 0.1s; }
+  .freq-bar:nth-child(2) { animation-delay: 0.3s; }
+  .freq-bar:nth-child(3) { animation-delay: 0.0s; }
+  .freq-bar:nth-child(4) { animation-delay: 0.4s; }
+  .freq-bar:nth-child(5) { animation-delay: 0.2s; }
+  .freq-bar:nth-child(6) { animation-delay: 0.5s; }
+  .freq-bar:nth-child(7) { animation-delay: 0.15s; }
+
+  /* ================= EFEK GLOSSY KACA (GLASSMORPHISM) ================= */
+  .glossy-card {
+    position: relative;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02));
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-top: 1px solid rgba(255, 255, 255, 0.4); /* Highlight kaca */
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3), inset 0 0 20px rgba(0, 176, 236, 0.05);
+    transition: all 0.4s ease;
+    overflow: hidden;
+    border-radius: 1rem;
+    z-index: 10;
+  }
+
+  /* Efek Kilau Menyilang (Sweep) */
+  .glossy-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%; width: 50%; height: 100%;
+    background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0) 100%);
+    transform: skewX(-25deg);
+    transition: 0.7s;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .glossy-card:hover::before {
+    left: 125%;
+  }
+  .glossy-card:hover {
+    border-color: rgba(0, 176, 236, 0.6);
+    box-shadow: 0 8px 32px 0 rgba(0, 176, 236, 0.2), inset 0 0 20px rgba(0, 176, 236, 0.1);
+    transform: translateY(-2px);
+  }
+
+  /* ================= CUSTOM ACCORDION (GLOSSY) ================= */
+  .custom-accordion details {
+    border-radius: 0.75rem;
+    background: linear-gradient(145deg, rgba(255,255,255,0.95), rgba(240,245,250,0.95));
+    margin-bottom: 1rem;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    border: 1px solid rgba(0,0,0,0.05);
+  }
+  
+  .custom-accordion details:hover {
+    box-shadow: 0 10px 20px rgba(0, 176, 236, 0.2);
+    transform: translateY(-2px);
+    border-color: rgba(0, 176, 236, 0.3);
+  }
+
+  .custom-accordion summary {
+    cursor: pointer;
+    list-style: none;
+    position: relative;
+    font-weight: 700;
+    color: #003c69;
+    padding: 1.2rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+    background: linear-gradient(to bottom, #ffffff, #f0f4f8);
+  }
+  
+  .custom-accordion summary::-webkit-details-marker { display: none; }
+
+  /* Ikon panah kustom (Frekuensi/Radio) */
+  .custom-accordion summary::after {
+    content: '\f012'; /* Icon signal/radio */
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    color: #00b0ec;
+    font-size: 1.2rem;
+    transition: transform 0.3s ease, color 0.3s;
+  }
+
+  /* Saat accordion terbuka */
+  .custom-accordion details[open] summary {
+    background: linear-gradient(135deg, #003c69, #00508c);
+    color: #fff;
+    border-radius: 0.75rem 0.75rem 0 0;
+    box-shadow: inset 0 -3px 0 #00b0ec;
+  }
+  
+  .custom-accordion details[open] summary::after {
+    transform: scale(1.2);
+    color: #00b0ec;
+    text-shadow: 0 0 10px #00b0ec;
+  }
+
+  .custom-accordion details[open] {
+    background: #fff;
+  }
+
+  .custom-accordion .content {
+    padding: 1.5rem;
+    background: #f8fafc;
+    color: #334155;
+    border-top: 1px solid #e2e8f0;
+    animation: slideDown 0.4s ease-out;
+  }
+
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .list-custom {
+    list-style-type: decimal;
+    padding-left: 1.5rem;
+    margin: 0;
+  }
+  .list-custom li {
+    margin-bottom: 0.6rem;
+    line-height: 1.6;
+  }
+</style>
 {% endblock style %}
+
 {% block content %}
-<div id="header" class="relative text-[#fff]">
-  <div class="w-full h-[300px] bg-[#2577B4] flex lg:items-center items-end justify-around ">
-    <img src="{% static "img/tower.png" %}" alt="" class="lg:h-full h-1/2 z-19">
-    <h2 class="z-19 lg:pb-0 pb-30">Izin Stasiun Radio</h2>
-    <img src="{% static "img/tower.png" %}" alt="" class="lg:h-full h-1/2 z-19">
+
+<!-- ================= HEADER HERO MODERN ================= -->
+<div id="header" class="relative text-[#fff] overflow-hidden bg-gradient-to-br from-[#001c33] via-[#003c69] to-[#00508c]">
+  
+  <!-- Animasi Gelombang Frekuensi Background -->
+  <svg class="bg-wave" viewBox="0 0 1440 320" preserveAspectRatio="none">
+    <path fill="#00b0ec" fill-opacity="0.2" d="M0,160L48,170.7C96,181,192,203,288,213.3C384,224,480,224,576,208C672,192,768,160,864,154.7C960,149,1056,171,1152,186.7C1248,203,1344,213,1392,218.7L1440,224L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+  </svg>
+  <svg class="bg-wave-top" viewBox="0 0 1440 320" preserveAspectRatio="none">
+    <path fill="#00b0ec" fill-opacity="0.2" d="M0,224L60,213.3C120,203,240,181,360,181.3C480,181,600,203,720,224C840,245,960,267,1080,261.3C1200,256,1320,224,1380,208L1440,192L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z"></path>
+  </svg>
+
+  <div class="container mx-auto px-4 h-[350px] flex flex-col items-center justify-center relative z-10">
+    <div class="text-center">
+      <h2 class="text-4xl md:text-6xl font-extrabold tracking-wide drop-shadow-[0_0_15px_rgba(0,176,236,0.8)] mb-4">Izin Stasiun Radio</h2>
+      
+      <!-- Visualizer Frekuensi -->
+      <div class="flex items-end justify-center gap-1.5 h-12 mt-6">
+        <div class="freq-bar"></div>
+        <div class="freq-bar"></div>
+        <div class="freq-bar"></div>
+        <div class="freq-bar"></div>
+        <div class="freq-bar"></div>
+        <div class="freq-bar"></div>
+        <div class="freq-bar"></div>
+      </div>
+
+    </div>
   </div>
-  <img src="{% static "img/gedung.png" %}" alt="" class="absolute h-[200px] bottom-0 left-10">
-  <img src="{% static "img/gelombang.png" %}" alt="" class="absolute h-[200px] top-15 left-110">
-  <img src="{% static "img/gedung2.png" %}" alt="" class="absolute h-[200px] bottom-0 left-205">
 </div>
-{% block title %}
-<div class="w-full h-[70px] bg-[#002846] flex items-center pl-15">
-  <ul class="flex text-[#fff] m-0 gap-3">
-    <li>Home</li>
-    <li>/</li>
-    <li>Profiles</li>
-    <li>/</li>
-    <li>{{title.1}}</li>
+
+<!-- Breadcrumb -->
+<div class="w-full h-[60px] bg-[#001524] flex items-center px-4 md:px-12 shadow-md relative z-20 border-b border-[#00b0ec]/30">
+  <ul class="flex text-[#fff] m-0 gap-3 text-sm md:text-base opacity-90">
+    <li><a href="/" class="hover:text-[#00b0ec] transition">Home</a></li>
+    <li class="opacity-50">/</li>
+    <li><a href="#" class="hover:text-[#00b0ec] transition">Profiles</a></li>
+    <li class="opacity-50">/</li>
+    <li class="text-[#00b0ec] font-semibold drop-shadow">{{title.1}}</li>
   </ul>
 </div>
-{% endblock title %}
 
-<div class="bg-[#003c69] text-[#fff]">
+<!-- ================= KONTEN UTAMA ================= -->
+<div class="bg-gradient-to-b from-[#003c69] to-[#001a2c] text-[#fff] py-12 min-h-screen relative overflow-hidden">
+  
+  <!-- Garis Frekuensi Abstrak di Background Konten -->
+  <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: repeating-linear-gradient(90deg, transparent, transparent 50px, #00b0ec 50px, #00b0ec 51px);"></div>
 
-  <div id="izinAmatir" class="pt-5">
-    <div class="lg:w-[60%] lg:mx-auto mx-10 bg-gradient-to-br from-[#00508c] to-[#2577B4] rounded-xl">
-      <div class="px-5 py-5 items-center text-justify">
-        <div class="">
-          <h1>Izin Stasiun Radio</h1>
-          <p class="m-0">Izin Stasiun Radio (ISR) adalah izin resmi dari pemerintah bagi individu atau instansi untuk menggunakan frekuensi radio pada perangkat pemancar tertentu. Dokumen ini berfungsi untuk menjamin legalitas penggunaan sinyal dan mencegah terjadinya gangguan frekuensi (interferensi) antar pengguna di suatu wilayah.</p>
+  <div class="container mx-auto px-4 md:px-6 max-w-5xl relative z-10">
+
+    <!-- 1. PENGANTAR ISR -->
+    <div class="glossy-card p-6 md:p-8 mb-8">
+      <div class="flex flex-col md:flex-row items-start gap-6">
+        <div class="w-16 h-16 rounded-full bg-gradient-to-br from-[#00b0ec] to-[#00508c] flex items-center justify-center shrink-0 shadow-[0_0_20px_rgba(0,176,236,0.6)]">
+          <i class="fa-solid fa-tower-cell text-white text-3xl"></i>
+        </div>
+        <div>
+          <h1 class="text-2xl font-bold text-white mb-3 flex items-center gap-2">
+            Apa itu Izin Stasiun Radio (ISR)? 
+            <i class="fa-solid fa-wave-square text-[#00b0ec] text-xl"></i>
+          </h1>
+          <p class="text-gray-200 text-justify leading-relaxed m-0 text-base md:text-lg">
+            Izin Stasiun Radio (ISR) adalah izin resmi dari pemerintah bagi individu atau instansi untuk menggunakan frekuensi radio pada perangkat pemancar tertentu. Dokumen ini berfungsi untuk menjamin legalitas penggunaan sinyal dan mencegah terjadinya gangguan frekuensi (interferensi) antar pengguna di suatu wilayah.
+          </p>
         </div>
       </div>
     </div>
-  </div>
-  <div id="izinKomunikasi" class="pb-4">
-    <div class="lg:w-[60%] lg:mx-auto mx-10 bg-gradient-to-br from-[#00508c] to-[#2577B4] rounded-xl mt-4">
-      <div class="flex px-5 py-4 items-center gap-4">
-        <img src="{% static "img/docs.png" %}" alt="" class="w-[150px] lg:flex hidden">
-        <div class="bg-[#003c69] rounded-xl p-4 h-full">
-          <p>Dokumen persyaratan Izin Stasiun Radio (ISR)</p>
-          <a href="https://drive.google.com/drive/folders/1ZJ8RW5oKTYWo463fIfjEY2r_OvRPunde">
-            <button class="bg-blue-500 hover:bg-blue-400 text-white font-bold py-2 px-4 border-b-4 border-blue-700 hover:border-blue-500 rounded">Lihat Disini</button>
-          </a>
-        </div>
-        <div class="bg-[#003c69] rounded-xl p-4 h-full">
-          <p>E-Licensing Izin Stasiun Radio</p>
-          <a href="https://isr.postel.go.id/">
-            <button class="bg-blue-500 hover:bg-blue-400 text-white font-bold py-2 px-4 border-b-4 border-blue-700 hover:border-blue-500 rounded">Lihat Disini</button>
-          </a>
-        </div>
+
+    <!-- 2. DOKUMEN & E-LICENSING -->
+    <div class="glossy-card p-6 md:p-8 mb-10">
+      <h3 class="text-xl font-bold text-white mb-6 border-b border-white/10 pb-3 flex items-center gap-3">
+        <i class="fa-solid fa-satellite-dish text-[#00b0ec]"></i> Akses Dokumen & Layanan
+      </h3>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        <!-- Tombol Drive -->
+        <a href="https://drive.google.com/drive/folders/1ZJ8RW5oKTYWo463fIfjEY2r_OvRPunde" target="_blank" class="group relative overflow-hidden bg-gradient-to-r from-[#002846] to-[#003c69] rounded-xl p-5 border border-white/10 hover:border-[#00b0ec] transition-all duration-300 flex items-center gap-4 shadow-lg hover:shadow-[0_10px_30px_rgba(0,176,236,0.3)]">
+          <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700"></div>
+          <div class="w-14 h-14 bg-[#00b0ec]/20 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform shadow-[inset_0_0_10px_rgba(0,176,236,0.5)]">
+            <i class="fa-solid fa-file-pdf text-2xl text-[#00b0ec]"></i>
+          </div>
+          <div>
+            <h4 class="text-white font-bold text-lg m-0 group-hover:text-[#00b0ec] transition-colors">Dokumen Persyaratan</h4>
+            <p class="text-gray-400 text-sm m-0">Unduh berkas persyaratan ISR</p>
+          </div>
+        </a>
+
+        <!-- Tombol E-Licensing -->
+        <a href="https://isr.postel.go.id/" target="_blank" class="group relative overflow-hidden bg-gradient-to-r from-[#002846] to-[#003c69] rounded-xl p-5 border border-white/10 hover:border-[#00b0ec] transition-all duration-300 flex items-center gap-4 shadow-lg hover:shadow-[0_10px_30px_rgba(0,176,236,0.3)]">
+          <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700"></div>
+          <div class="w-14 h-14 bg-[#00b0ec]/20 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform shadow-[inset_0_0_10px_rgba(0,176,236,0.5)]">
+            <i class="fa-solid fa-globe text-2xl text-[#00b0ec]"></i>
+          </div>
+          <div>
+            <h4 class="text-white font-bold text-lg m-0 group-hover:text-[#00b0ec] transition-colors">E-Licensing ISR</h4>
+            <p class="text-gray-400 text-sm m-0">Akses portal perizinan online</p>
+          </div>
+        </a>
+
       </div>
     </div>
-  </div>
-  <div class="flex flex-col gap-3 pb-5">
-      <div id="dropdownContent" class="lg:w-[60%] lg:mx-auto mx-10 bg-[#fff] text-[#000] rounded-lg ">
-          <details>
-              <summary class="p-2">Persyaratan Permohonan (ISR) Baru Dinas Tetap</summary>
-              <p class="m-0 pb-2 px-4 border-t-1 border-black bg-[#e2e8f0] rounded-b-lg">Surat permohonan ISR ditujukan kepada Dirjen Sumber Daya dan Perangkat Pos dan Informatika cq. Direktur Operasi Sumber Daya. </p>
-              <ul class="m-0  px-5 bg-[#e2e8f0] rounded-b-lg list-decimal">
-                <li>Surat pernyataan kesanggupan membayar BHP Frekuensi Radio.</li>
-                <li>Salinan Nomor Pokok Wajib Pajak (NPWP).</li>
-                <li>Salinan akta pendirian badan hukum perusahaan dan akta perubahan beserta pengesahannya.</li>
-                <li> Salinan izin prinsip dan/atau izin penyelenggaraan jaringan telekomunikasi bagi penyelenggara jaringan telekomunikasi atau izin prinsip dan/atau izin penyelenggaraan penyiaran bagi penyelenggara penyiaran (khusus untuk STL Televisi Siaran).</li>
-                <li><a href="https://www.postel.go.id/downloads/docs/20150121092135-Formulir_SR-DTBD.pdf">Isian Formulir ISR yang telah diisi dengan lengkap dan benar.</a></li>
-                <li>Gambar konfigurasi jaringan komunikasi radio dan peta lokasi.</li>
-                <li>Data spesifikasi teknis perangkat dan/atau brosur perangkat radio dan antenna. Perangkat yang akan digunakan telah memiliki sertifikat perangkat dari Ditjen Sumber Daya dan Perangkat Pos dan Informatika serta sesuai dengan perencanaan pengkanalan Microwave Link.</li>
-              </ul>
-          </details>
-      </div>
-      <div id="dropdownContent" class="lg:w-[60%] lg:mx-auto mx-10 bg-[#fff] text-[#000] rounded-lg ">
-          <details>
-              <summary class="p-2">Persyaratan Permohonan (ISR) Baru Dinas Bergerak Darat</summary>
-              <ul class="m-0 pt-2 px-5 bg-[#e2e8f0] rounded-b-lg list-decimal">
-                <li>Surat permohonan ISR ditujukan kepada Dirjen Sumber Daya dan Perangkat Pos dan Informatika cq. Direktur Operasi Sumber Daya.</li>
-                <li>Surat pernyataan kesanggupan membayar BHP Frekuensi Radio.</li>
-                <li>Salinan Nomor Pokok Wajib Pajak (NPWP).</li>
-                <li> Salinan akta pendirian badan hukum perusahaan dan akta perubahan beserta pengesahannya.</li>
-                <li>Salinan izin prinsip dan/atau izin penyelenggaraan penyiaran bagi penyelenggara penyiaran (khusus untuk STL Radio Siaran).</li>
-                <li><a href="https://www.postel.go.id/downloads/docs/20150121092135-Formulir_SR-DTBD.pdf">Isian Formulir ISR yang telah diisi dengan lengkap dan benar.</a></li>
-                <li>Gambar konfigurasi jaringan komunikasi radio dan peta lokasi.</li>
-              </ul>
-          </details>
-      </div>
-      <div id="dropdownContent" class="lg:w-[60%] lg:mx-auto mx-10 bg-[#fff] text-[#000] rounded-lg ">
-          <details>
-              <summary class="p-2">Persyaratan Persyaratan Permohonan (ISR) Baru Penyiaran</summary>
-              <p class="m-0 py-2 px-4 border-t-1 border-black bg-[#e2e8f0] rounded-b-lg">
-              1. Surat Permohonan (Asli);<br>
-              2. Surat Pernyataan Kesanggupan Membayar BHP Frekuensi Radio (Bermaterai); <br>
-              3. Izin Prinsip Penyelenggaraan Penyiaran (FC); <br>
-              4. Surat Kuasa (FC);<br>
-              5. ID Karyawan (FC);<br>
-              6. <a href="https://www.postel.go.id/downloads/docs/20150121093236-Form_ISR_NDTBD_Broadcast.pdf">Isian Formulir ISR yang telah diisi dengan lengkap dan benar.</a><br>
-              7. Isian Form A <br>
-              8. Isian Form B1 s.d. B5 <br>
-              9. Brosur (Spesifikasi Teknis) Perangkat Radio; <br>
-              10. Brosur (Spesifikasi Teknis) Perangkat Antena; <br>
-              11. Sertifikasi Perangkat; <br>
-              12. NPWP 
-              </p>
-          </details>
-      </div>
-      <div id="dropdownContent" class="lg:w-[60%] lg:mx-auto mx-10 bg-[#fff] text-[#000] rounded-lg ">
-          <details>
-              <summary class="p-2">Persyaratan Permohonan Perubahan data dan Penggudangan ISR</summary>
-              <ul class="m-0 pt-2 px-5 bg-[#e2e8f0] rounded-b-lg list-decimal">
-                <li>Surat permohonan ISR ditujukan kepada Dirjen Sumber Daya dan Perangkat Pos dan Informatika cq. Direktur Operasi Sumber Daya.</li>
-                <li>Salinan ISR</li>
-                <li>Permohonan ISR dinas bergerak darat tidak diperbolehkan menggunakan perangkat radio amatir atau perangkat radio maritim.</li>
-                <li>Salinan dokumen pendukung terkait permohonan perubahan data ISR</li>
-                <li>Permohonan ISR dinas bergerak darat tidak diperbolehkan menggunakan perangkat radio amatir atau perangkat radio maritim.</li>
-              </ul>
-          </details>
-      </div>
-      <div id="dropdownContent" class="lg:w-[60%] lg:mx-auto mx-10 bg-[#fff] text-[#000] rounded-lg ">
-          <details>
-              <summary class="p-2">Persyaratan Permohonan Perubahan data alamat Kantor dan Stasiun</summary>
-              <p class="m-0 py-2 px-4 border-t-1 border-black bg-[#e2e8f0] rounded-b-lg">
-              1. Surat Permohonan ke Kementerian Komunikasi;<br>
-              2. Surat Tembusan ke SDPPI.
-              </p>
-          </details>
-      </div>
-      <div id="dropdownContent" class="lg:w-[60%] lg:mx-auto mx-10 bg-[#fff] text-[#000] rounded-lg ">
-          <details>
-              <summary class="p-2">Alur Permohonan ISR serta Ketentuan Perizinan Frekuensi Radio Dinas Tetap</summary>
-              <ul class="m-0 pt-2 px-5 bg-[#e2e8f0] rounded-b-lg list-decimal">
-                <li>Permohonan ISR Dinas Tetap – Microwave Linkdapat diajukan melalui fasilitas perizinan online (elicensing), Pusat Pelayanan Terpadu Ditjen SDPPI atau melalui jasa perposan. Pengajuan permohonan ISR harus dilakukan oleh pengguna frekuensi radio atau perwakilan yang ditunjuk dengan surat kuasa dan tidak diperkenankan melalui pihak ketiga (Calo).</li>
-                <li>Surat Pemberitahun Pembayaran (SPP) Biaya Hak Penggunaan (BHP) Frekuensi Radio untuk permohonan ISR baru berlaku selama 60 (enam puluh) hari sejak diterbitkan. Apabila tidak dilakukan pembayaran BHP Frekuensi Radio, maka permohonan ISR dibatalkan.</li>
-                <li>SPP BHP Frekuensi Radio untuk perpanjangan tahunan diterbitkan 60 (enam puluh) hari sebelum jatuh tempo. Wajib bayar dapat meminta SPP BHP Frekuensi Radio tersebut, apabila belum menerimanya atau dapat mengunduh SPP BHP Frekuensi Radio melalui fasilitas elicensing.</li>
-                <li>Pembayaran BHP Frekuensi Radio dilakukan sebelum jatuh tempo setiap tahunnya. Keterlambatan pembayaran BHP Frekuensi Radio dikenakan sanksi administrasi berupa denda sebesar 2% (dua persen) per bulan sesuai peraturan perundang-undangan.</li>
-                <li>Pembayaran Biaya Hak Penggunaan (BHP) Frekuensi Radio dapat dilakukan melalui sistem host-to-host, ATM daninternet bankingBank Mandiri dengan Kode Instansi 50000 (Ditjen SDPPI) dan cukup mencantumkan Kode Pemohon (Client_ID) dan Nomor Invoice (SPP).</li>
-                <li>Penggunaan frekuensi radio harus sesuai dengan ISR. Perubahan data administrasi, perpindahan alamat lokasi dan data teknis stasiun radio terlebih dahulu harus mendapatkan persetujuan dengan mengajukan permohonan perubahan data ISR kepada Direktur Jenderal Sumber Daya dan Perangkat Pos dan Informatika cq. Direktur Operasi Sumber Daya.</li>
-                <li>Permohonan penghentian izin atau penggudangan ISR diajukan selambat-lambatnya 90 (sembilan puluh) hari sebelum jatuh tempo pembayaran BHP Frekuensi Radio tahunan.</li>
-                <li>Penggunaan spektrum frekuensi radio yang tidak memiliki ISR atau tidak sesuai peruntukannya dipidana dengan pidana penjara paling lama 4 (empat) tahun dan atau denda paling banyak Rp 400.000.000,- (empat ratus juta rupiah). Apabila menimbulkan kematian dipidana dengan pidana penjara paling lama 15 (lima belas) tahun.</li>
-                <li>Pelanggaraan terhadap ketentuan penggunaan frekuensi radio dapat dikenakan sanksi administrasi berupa pencabutan ISR.</li>
-              </ul>
-          </details>
-      </div>
-      <div id="dropdownContent" class="lg:w-[60%] lg:mx-auto mx-10 bg-[#fff] text-[#000] rounded-lg ">
-          <details>
-              <summary class="p-2">Persyaratan Permohonan Penggudangan dan Perubahan data Frekuensi dan Perangkat</summary>
-              <p class="m-0 py-2 px-4 border-t-1 border-black bg-[#e2e8f0] rounded-b-lg">
-              1. Surat Permohonan Perubahan Data Perangkat;<br>
-              2. Surat Kuasa (bermaterai); <br>
-              3. Gambar Diagram Sistem Pemancar; <br>
-              4. Isian Form A <br>
-              5. Isian Form F 
-              </p>
-          </details>
-      </div>
+
+    <!-- 3. PERSYARATAN & ALUR (ACCORDION GLOSSY) -->
+    <div class="custom-accordion">
+      
+      <!-- Item 1 -->
+      <details>
+        <summary>Persyaratan Permohonan (ISR) Baru Dinas Tetap</summary>
+        <div class="content">
+          <p class="font-semibold mb-3">Surat permohonan ISR ditujukan kepada Dirjen Sumber Daya dan Perangkat Pos dan Informatika cq. Direktur Operasi Sumber Daya.</p>
+          <ul class="list-custom">
+            <li>Surat pernyataan kesanggupan membayar BHP Frekuensi Radio.</li>
+            <li>Salinan Nomor Pokok Wajib Pajak (NPWP).</li>
+            <li>Salinan akta pendirian badan hukum perusahaan dan akta perubahan beserta pengesahannya.</li>
+            <li>Salinan izin prinsip dan/atau izin penyelenggaraan jaringan telekomunikasi bagi penyelenggara jaringan telekomunikasi atau izin prinsip dan/atau izin penyelenggaraan penyiaran bagi penyelenggara penyiaran (khusus untuk STL Televisi Siaran).</li>
+            <li><a href="https://www.postel.go.id/downloads/docs/20150121092135-Formulir_SR-DTBD.pdf" target="_blank" class="text-blue-600 hover:underline font-bold">Isian Formulir ISR yang telah diisi dengan lengkap dan benar.</a></li>
+            <li>Gambar konfigurasi jaringan komunikasi radio dan peta lokasi.</li>
+            <li>Data spesifikasi teknis perangkat dan/atau brosur perangkat radio dan antena. Perangkat yang akan digunakan telah memiliki sertifikat perangkat dari Ditjen Sumber Daya dan Perangkat Pos dan Informatika serta sesuai dengan perencanaan pengkanalan Microwave Link.</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- Item 2 -->
+      <details>
+        <summary>Persyaratan Permohonan (ISR) Baru Dinas Bergerak Darat</summary>
+        <div class="content">
+          <ul class="list-custom">
+            <li>Surat permohonan ISR ditujukan kepada Dirjen Sumber Daya dan Perangkat Pos dan Informatika cq. Direktur Operasi Sumber Daya.</li>
+            <li>Surat pernyataan kesanggupan membayar BHP Frekuensi Radio.</li>
+            <li>Salinan Nomor Pokok Wajib Pajak (NPWP).</li>
+            <li>Salinan akta pendirian badan hukum perusahaan dan akta perubahan beserta pengesahannya.</li>
+            <li>Salinan izin prinsip dan/atau izin penyelenggaraan penyiaran bagi penyelenggara penyiaran (khusus untuk STL Radio Siaran).</li>
+            <li><a href="https://www.postel.go.id/downloads/docs/20150121092135-Formulir_SR-DTBD.pdf" target="_blank" class="text-blue-600 hover:underline font-bold">Isian Formulir ISR yang telah diisi dengan lengkap dan benar.</a></li>
+            <li>Gambar konfigurasi jaringan komunikasi radio dan peta lokasi.</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- Item 3 -->
+      <details>
+        <summary>Persyaratan Permohonan (ISR) Baru Penyiaran</summary>
+        <div class="content">
+          <ul class="list-custom">
+            <li>Surat Permohonan (Asli);</li>
+            <li>Surat Pernyataan Kesanggupan Membayar BHP Frekuensi Radio (Bermaterai);</li>
+            <li>Izin Prinsip Penyelenggaraan Penyiaran (FC);</li>
+            <li>Surat Kuasa (FC);</li>
+            <li>ID Karyawan (FC);</li>
+            <li><a href="https://www.postel.go.id/downloads/docs/20150121093236-Form_ISR_NDTBD_Broadcast.pdf" target="_blank" class="text-blue-600 hover:underline font-bold">Isian Formulir ISR yang telah diisi dengan lengkap dan benar.</a></li>
+            <li>Isian Form A</li>
+            <li>Isian Form B1 s.d. B5</li>
+            <li>Brosur (Spesifikasi Teknis) Perangkat Radio;</li>
+            <li>Brosur (Spesifikasi Teknis) Perangkat Antena;</li>
+            <li>Sertifikasi Perangkat;</li>
+            <li>NPWP</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- Item 4 -->
+      <details>
+        <summary>Persyaratan Permohonan Perubahan Data dan Penggudangan ISR</summary>
+        <div class="content">
+          <ul class="list-custom">
+            <li>Surat permohonan ISR ditujukan kepada Dirjen Sumber Daya dan Perangkat Pos dan Informatika cq. Direktur Operasi Sumber Daya.</li>
+            <li>Salinan ISR.</li>
+            <li>Permohonan ISR dinas bergerak darat tidak diperbolehkan menggunakan perangkat radio amatir atau perangkat radio maritim.</li>
+            <li>Salinan dokumen pendukung terkait permohonan perubahan data ISR.</li>
+            <li>Permohonan ISR dinas bergerak darat tidak diperbolehkan menggunakan perangkat radio amatir atau perangkat radio maritim.</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- Item 5 -->
+      <details>
+        <summary>Persyaratan Permohonan Perubahan Data Alamat Kantor dan Stasiun</summary>
+        <div class="content">
+          <ul class="list-custom">
+            <li>Surat Permohonan ke Kementerian Komunikasi;</li>
+            <li>Surat Tembusan ke SDPPI.</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- Item 6 -->
+      <details>
+        <summary>Alur Permohonan ISR serta Ketentuan Perizinan Frekuensi Radio Dinas Tetap</summary>
+        <div class="content">
+          <ul class="list-custom">
+            <li>Permohonan ISR Dinas Tetap – Microwave Link dapat diajukan melalui fasilitas perizinan online (elicensing), Pusat Pelayanan Terpadu Ditjen SDPPI atau melalui jasa perposan. Pengajuan permohonan ISR harus dilakukan oleh pengguna frekuensi radio atau perwakilan yang ditunjuk dengan surat kuasa dan tidak diperkenankan melalui pihak ketiga (Calo).</li>
+            <li>Surat Pemberitahuan Pembayaran (SPP) Biaya Hak Penggunaan (BHP) Frekuensi Radio untuk permohonan ISR baru berlaku selama 60 (enam puluh) hari sejak diterbitkan. Apabila tidak dilakukan pembayaran BHP Frekuensi Radio, maka permohonan ISR dibatalkan.</li>
+            <li>SPP BHP Frekuensi Radio untuk perpanjangan tahunan diterbitkan 60 (enam puluh) hari sebelum jatuh tempo. Wajib bayar dapat meminta SPP BHP Frekuensi Radio tersebut, apabila belum menerimanya atau dapat mengunduh SPP BHP Frekuensi Radio melalui fasilitas elicensing.</li>
+            <li>Pembayaran BHP Frekuensi Radio dilakukan sebelum jatuh tempo setiap tahunnya. Keterlambatan pembayaran BHP Frekuensi Radio dikenakan sanksi administrasi berupa denda sebesar 2% (dua persen) per bulan sesuai peraturan perundang-undangan.</li>
+            <li>Pembayaran Biaya Hak Penggunaan (BHP) Frekuensi Radio dapat dilakukan melalui sistem host-to-host, ATM dan internet banking Bank Mandiri dengan Kode Instansi 50000 (Ditjen SDPPI) dan cukup mencantumkan Kode Pemohon (Client_ID) dan Nomor Invoice (SPP).</li>
+            <li>Penggunaan frekuensi radio harus sesuai dengan ISR. Perubahan data administrasi, perpindahan alamat lokasi dan data teknis stasiun radio terlebih dahulu harus mendapatkan persetujuan dengan mengajukan permohonan perubahan data ISR kepada Direktur Jenderal Sumber Daya dan Perangkat Pos dan Informatika cq. Direktur Operasi Sumber Daya.</li>
+            <li>Permohonan penghentian izin atau penggudangan ISR diajukan selambat-lambatnya 90 (sembilan puluh) hari sebelum jatuh tempo pembayaran BHP Frekuensi Radio tahunan.</li>
+            <li>Penggunaan spektrum frekuensi radio yang tidak memiliki ISR atau tidak sesuai peruntukannya dipidana dengan pidana penjara paling lama 4 (empat) tahun dan atau denda paling banyak Rp 400.000.000,- (empat ratus juta rupiah). Apabila menimbulkan kematian dipidana dengan pidana penjara paling lama 15 (lima belas) tahun.</li>
+            <li>Pelanggaran terhadap ketentuan penggunaan frekuensi radio dapat dikenakan sanksi administrasi berupa pencabutan ISR.</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- Item 7 -->
+      <details>
+        <summary>Persyaratan Permohonan Penggudangan dan Perubahan Data Frekuensi dan Perangkat</summary>
+        <div class="content">
+          <ul class="list-custom">
+            <li>Surat Permohonan Perubahan Data Perangkat;</li>
+            <li>Surat Kuasa (bermaterai);</li>
+            <li>Gambar Diagram Sistem Pemancar;</li>
+            <li>Isian Form A;</li>
+            <li>Isian Form F.</li>
+          </ul>
+        </div>
+      </details>
+
+    </div>
+
   </div>
 </div>
 
-
 {% endblock content %}
-{% block script %}
 
+{% block script %}
+<!-- Script Navbar Mobile & Dropdown -->
 <script>
   const navLinks = document.querySelector(".nav-links");
   function onToggleMenu(e) {
@@ -176,117 +407,26 @@
     navLinks.classList.toggle("invisible");
   }
 </script>
-
 <script>
   const navLinks2 = document.querySelector(".nav-links2");
-  function onToggleMenu2(e) {
-    e.name == "menu-outline2"
-    navLinks2.classList.toggle("hidden");
-  }
-</script>
-
-<script>
+  function onToggleMenu2(e) { navLinks2.classList.toggle("hidden"); }
   const navLinks3 = document.querySelector(".nav-links3");
-  function onToggleMenu3(e) {
-    e.name == "menu-outline3"
-    navLinks3.classList.toggle("hidden");
-  }
-</script>
-
-<script>
+  function onToggleMenu3(e) { navLinks3.classList.toggle("hidden"); }
   const navLinks4 = document.querySelector(".nav-links4");
-  function onToggleMenu4(e) {
-    e.name == "menu-outline4"
-    navLinks4.classList.toggle("hidden");
-  }
-</script>
-
-<script>
+  function onToggleMenu4(e) { navLinks4.classList.toggle("hidden"); }
   const navLinks5 = document.querySelector(".nav-links5");
-  function onToggleMenu5(e) {
-    e.name == "menu-outline5"
-    navLinks5.classList.toggle("hidden");
-  }
-</script>
-
-<script>
+  function onToggleMenu5(e) { navLinks5.classList.toggle("hidden"); }
   const navLinks6 = document.querySelector(".nav-links6");
-  function onToggleMenu6(e) {
-    e.name == "menu-outline6"
-    navLinks6.classList.toggle("hidden");
-  }
-</script>
-
-<script>
+  function onToggleMenu6(e) { navLinks6.classList.toggle("hidden"); }
   const navLinks7 = document.querySelector(".nav-links7");
-  function onToggleMenu7(e) {
-    e.name == "menu-outline7"
-    navLinks7.classList.toggle("hidden");
-  }
+  function onToggleMenu7(e) { navLinks7.classList.toggle("hidden"); }
 </script>
 
-<script>
-  document.addEventListener("DOMContentLoaded", function () {
-    // Elemen-elemen yang diperlukan
-    const thumbnail = document.getElementById("thumbnail-image");
-    const modal = document.getElementById("image-modal");
-    const modalImage = document.getElementById("modal-image");
-    const closeModal = document.getElementById("close-modal");
-
-    // Fungsi untuk membuka modal
-    function openModal() {
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-      document.body.style.overflow = "hidden"; // Mencegah scroll
-    }
-
-    // Fungsi untuk menutup modal
-    function closeModalFunc() {
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-      document.body.style.overflow = "auto"; // Mengembalikan scroll
-    }
-
-    // Event listener untuk thumbnail
-    thumbnail.addEventListener("click", openModal);
-
-    // Event listener untuk tombol close
-    closeModal.addEventListener("click", closeModalFunc);
-
-    // Tutup modal ketika klik di luar gambar
-    modal.addEventListener("click", function (event) {
-      if (event.target === modal) {
-        closeModalFunc();
-      }
-    });
-
-    // Tutup modal dengan tombol Escape
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && !modal.classList.contains("hidden")) {
-        closeModalFunc();
-      }
-    });
-  });
-</script>
+<!-- Script Eksternal -->
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-<script src="{% static "vendor/bootstrap.js" %}"></script>
-<script
-  src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
-  integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
-  crossorigin="anonymous"
-></script>
-<script
-  src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"
-  integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y"
-  crossorigin="anonymous"
-></script>
-<script
-  type="module"
-  src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"
-></script>
-<script
-  nomodule
-  src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"
-></script>
-
+<script src="{% static 'vendor/bootstrap.js' %}"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js" integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y" crossorigin="anonymous"></script>
+<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
 {% endblock script %}

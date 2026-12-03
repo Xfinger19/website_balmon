@@ -4,69 +4,280 @@
 {% block style %}
 <link rel="stylesheet" href="{% static "css/pelayanan.css" %}">
 <link rel="stylesheet" href="{% static "vendor/bootstrap.css" %}">
-<link
-  rel="stylesheet"
-  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
 <link href="https://db.onlinewebfonts.com/c/85969c0f53ef6a4eddee59ec6ebaaabd?family=Rosella+W01+Solid" rel="stylesheet">
+
+<style>
+  /* ================= ANIMASI GELOMBANG FREKUENSI ================= */
+  @keyframes waveAnim {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .bg-wave {
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 200%; height: 120px;
+    animation: waveAnim 15s linear infinite;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .bg-wave-top {
+    position: absolute;
+    top: 0; left: 0;
+    width: 200%; height: 80px;
+    animation: waveAnim 20s linear infinite reverse;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.3;
+  }
+
+  /* ================= VISUALIZER FREKUENSI (HEADER) ================= */
+  @keyframes bounceBar {
+    0%, 100% { height: 10%; }
+    50% { height: 100%; }
+  }
+  .freq-bar {
+    width: 5px;
+    background: #00b0ec;
+    border-radius: 3px;
+    animation: bounceBar 1s ease-in-out infinite;
+    box-shadow: 0 0 10px #00b0ec;
+  }
+  .freq-bar:nth-child(1) { animation-delay: 0.1s; }
+  .freq-bar:nth-child(2) { animation-delay: 0.3s; }
+  .freq-bar:nth-child(3) { animation-delay: 0.0s; }
+  .freq-bar:nth-child(4) { animation-delay: 0.4s; }
+  .freq-bar:nth-child(5) { animation-delay: 0.2s; }
+  .freq-bar:nth-child(6) { animation-delay: 0.5s; }
+  .freq-bar:nth-child(7) { animation-delay: 0.15s; }
+
+  /* ================= EFEK GLOSSY & INTERAKTIF ================= */
+  .glossy-card {
+    position: relative;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02));
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-top: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3), inset 0 0 20px rgba(0, 176, 236, 0.05);
+    transition: all 0.4s ease;
+    overflow: hidden;
+    border-radius: 1rem;
+  }
+
+  .glossy-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%; width: 50%; height: 100%;
+    background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0) 100%);
+    transform: skewX(-25deg);
+    transition: 0.7s;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .glossy-card:hover::before {
+    left: 125%;
+  }
+  .glossy-card:hover {
+    border-color: rgba(0, 176, 236, 0.6);
+    box-shadow: 0 8px 32px 0 rgba(0, 176, 236, 0.2), inset 0 0 20px rgba(0, 176, 236, 0.1);
+    transform: translateY(-3px);
+  }
+
+  /* Styling List Interaktif */
+  .custom-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    counter-reset: custom-counter;
+  }
+  .custom-list li {
+    position: relative;
+    padding: 1rem 1rem 1rem 3.5rem;
+    margin-bottom: 0.8rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 0.5rem;
+    border-left: 3px solid transparent;
+    transition: all 0.3s ease;
+    color: #e2e8f0;
+    text-align: justify;
+  }
+  .custom-list li::before {
+    counter-increment: custom-counter;
+    content: counter(custom-counter);
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 28px;
+    height: 28px;
+    background: #00b0ec;
+    color: #001c33;
+    font-weight: bold;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 10px rgba(0, 176, 236, 0.5);
+    transition: all 0.3s;
+  }
+  .custom-list li:hover {
+    background: rgba(0, 176, 236, 0.15);
+    border-left-color: #00b0ec;
+    transform: translateX(5px);
+  }
+  .custom-list li:hover::before {
+    background: #fff;
+    box-shadow: 0 0 15px #fff;
+  }
+
+  /* Styling Tautan */
+  .custom-link {
+    color: #00b0ec;
+    font-weight: bold;
+    text-decoration: none;
+    position: relative;
+    transition: all 0.3s;
+  }
+  .custom-link::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    bottom: -2px;
+    left: 0;
+    background-color: #00b0ec;
+    transform: scaleX(0);
+    transform-origin: bottom right;
+    transition: transform 0.3s ease-out;
+  }
+  .custom-link:hover {
+    color: #fff;
+    text-shadow: 0 0 8px #00b0ec;
+  }
+  .custom-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+  }
+</style>
 {% endblock style %}
+
 {% block content %}
-<div id="header" class="relative text-[#fff]">
-  <img src="{% static "img/bg-amatir.png" %}" alt="" class="w-full h-[300px]
-  object-cover">
-  <div class="absolute bg-[#2577B4] w-full h-[300px] top-0 opacity-50"></div>
-  <h1 class="absolute top-30 lg:left-95 left-15">Ujian Negara Amatir Radio</h1>
+
+<!-- ================= HEADER ================= -->
+<div id="header" class="relative text-[#fff] overflow-hidden bg-[#001c33]">
+  <!-- Gambar Latar -->
+  <img src="{% static 'img/bg-amatir.png' %}" alt="" class="w-full h-[350px] object-cover opacity-40">
+  
+  <!-- Overlay Gradasi -->
+  <div class="absolute inset-0 bg-gradient-to-br from-[#001c33]/90 via-[#003c69]/70 to-[#00508c]/80 mix-blend-multiply"></div>
+
+  <!-- Animasi Gelombang Frekuensi -->
+  <svg class="bg-wave-top" viewBox="0 0 1440 320" preserveAspectRatio="none">
+    <path fill="#00b0ec" fill-opacity="0.3" d="M0,224L60,213.3C120,203,240,181,360,181.3C480,181,600,203,720,224C840,245,960,267,1080,261.3C1200,256,1320,224,1380,208L1440,192L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z"></path>
+  </svg>
+
+  <!-- Teks & Visualizer -->
+  <div class="absolute inset-0 flex flex-col items-center justify-center z-10 mt-10">
+    <h1 class="text-3xl md:text-5xl font-extrabold tracking-wider text-center drop-shadow-[0_0_15px_rgba(0,176,236,0.8)] px-4">
+      Ujian Negara Amatir Radio
+    </h1>
+    
+    <!-- Batang Frekuensi -->
+    <div class="flex items-end justify-center gap-1.5 h-12 mt-6">
+      <div class="freq-bar"></div>
+      <div class="freq-bar"></div>
+      <div class="freq-bar"></div>
+      <div class="freq-bar"></div>
+      <div class="freq-bar"></div>
+      <div class="freq-bar"></div>
+      <div class="freq-bar"></div>
+    </div>
+  </div>
 </div>
+
 {% block title %}
-<div class="w-full h-[70px] bg-[#002846] flex items-center lg:pl-15 pl-8">
-  <ul class="flex text-[#fff] m-0 gap-3">
-    <li>Home</li>
-    <li>/</li>
-    <li>Profiles</li>
-    <li>/</li>
-    <li>{{title.2}}</li>
+<!-- Breadcrumb -->
+<div class="w-full h-[60px] bg-[#001524] flex items-center px-4 md:px-12 shadow-md relative z-20 border-b border-[#00b0ec]/30">
+  <ul class="flex text-[#fff] m-0 gap-3 text-sm md:text-base opacity-90">
+    <li><a href="/" class="hover:text-[#00b0ec] transition">Home</a></li>
+    <li class="opacity-50">/</li>
+    <li><a href="#" class="hover:text-[#00b0ec] transition">Profiles</a></li>
+    <li class="opacity-50">/</li>
+    <li class="text-[#00b0ec] font-semibold drop-shadow">{{title.2}}</li>
   </ul>
 </div>
 {% endblock title %}
 
-<div id="ujianAmatir" class="bg-[#9ac2e5]">
-  <div class=" text-[#fff] pb-4">
-    <h1 class="text-center pt-4">PERSYARATAN</h1>
-    <div class="w-[80%] bg-[#c3dbf0] mx-auto lg:flex py-4 lg:px-5 px-4 gap-5 text-[#000] rounded-lg">
-      <div class="">
-        <img src="{% static "img/ujian-amatir.png" %}" alt="" class="lg:w-[300px] w-[200px] mx-auto">
-      </div>
-      <div class="">
-        <ul class="m-0 list-decimal text-justify lg:text-start">
-          <li>Registrasi akun e-Licensing pada website <a href="https://iar-ikrap.postel.go.id">https://iar-ikrap.postel.go.id</a></li>
-          <li>Pas foto terbaru dengan latar belakang warna merah</li>
-          <li>Foto atau scan KTP</li>
-          <li>Surat rekomendasi organisasi yang ditandatangani oleh salah satu dari pengurus organisasi daerah khusus untuk peserta UNAR kenaikan tingkat</li>
-          <li>Surat pernyataan tidak keberatan dari orang tua/wali atau keterangan kepala sekolah bagi yang belum berusia 17 Tahun</li>
-          <li>IAR yang masih berlaku khusus untuk peserta ujian kenaikan tingkat</li>
-        </ul>
+<!-- ================= KONTEN UTAMA ================= -->
+<div id="ujianAmatir" class="bg-gradient-to-b from-[#003c69] to-[#001a2c] min-h-screen py-12 relative overflow-hidden">
+  
+  <!-- Garis Frekuensi Abstrak di Background -->
+  <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: repeating-linear-gradient(90deg, transparent, transparent 50px, #00b0ec 50px, #00b0ec 51px);"></div>
+
+  <div class="container mx-auto px-4 md:px-6 max-w-6xl relative z-10">
+    
+    <!-- 1. BAGIAN PERSYARATAN -->
+    <div class="text-center mb-10">
+      <h1 class="text-2xl md:text-3xl font-bold text-[#00b0ec] uppercase tracking-widest drop-shadow-md">
+        <i class="fa-solid fa-satellite-dish mr-2"></i> Persyaratan
+      </h1>
+      <div class="w-24 h-1 bg-[#00b0ec] mx-auto mt-2 rounded-full shadow-[0_0_10px_#00b0ec]"></div>
+    </div>
+
+    <div class="glossy-card p-6 md:p-10 mb-16">
+      <div class="flex flex-col lg:flex-row items-center lg:items-start gap-10">
+        
+        <!-- Gambar Ilustrasi -->
+        <div class="w-full lg:w-1/3 flex justify-center">
+          <div class="relative group">
+            <div class="absolute -inset-1 bg-gradient-to-r from-[#00b0ec] to-[#00508c] rounded-2xl blur opacity-30 group-hover:opacity-70 transition duration-500"></div>
+            <img src="{% static 'img/ujian-amatir.png' %}" alt="Ujian Amatir" class="relative w-[220px] lg:w-full rounded-2xl shadow-2xl transform group-hover:scale-105 transition duration-300">
+          </div>
+        </div>
+        
+        <!-- List Persyaratan -->
+        <div class="w-full lg:w-2/3">
+          <ol class="custom-list">
+            <li>Registrasi akun e-Licensing pada website <a href="https://iar-ikrap.postel.go.id" target="_blank" class="custom-link">https://iar-ikrap.postel.go.id</a></li>
+            <li>Pas foto terbaru dengan latar belakang warna merah.</li>
+            <li>Foto atau scan KTP.</li>
+            <li>Surat rekomendasi organisasi yang ditandatangani oleh salah satu dari pengurus organisasi daerah khusus untuk peserta UNAR kenaikan tingkat.</li>
+            <li>Surat pernyataan tidak keberatan dari orang tua/wali atau keterangan kepala sekolah bagi yang belum berusia 17 Tahun.</li>
+            <li>IAR yang masih berlaku khusus untuk peserta ujian kenaikan tingkat.</li>
+          </ol>
+        </div>
       </div>
     </div>
-  </div>
-  <div class="text-[#fff] pb-5">
-    <h1 class="text-center m-0 pb-[8px]">MEKANISME</h1>
-    <div class="bg-[#fff] w-[80%] mx-auto text-[#000] rounded-lg px-5 py-4 text-justify">
-      <ul class="m-0 list-decimal p-0">
-        <li>Alur prosedur UNAR sesuai dengan diagram alur pada link dokumen perizinan Balmon SFR Kelas II Mataram Persyaratan Permohonan Perubahan data alamat Kantor dan StasiunSOP</li>
-        <li>UNAR diperuntukkan bagi Pemohon Izin Amatir Radio (IAR) baru (tingkat siaga) dan Pemohon Izin Amatir Radio (IAR) kenaikan tingkat (Tingkat Penggalang dan Penegak)</li>
-        <li>Permohonan untuk mengikuti UNAR dimaksud pada nomor 2 diajukan melalui sistem perizinan daring (online) pada website <a href="https://iar-ikrap.postel.go.id/">Persyaratan Permohonan Perubahan data alamat Kantor dan Stasiun</a></li>
-        <li>UNAR dilaksanakan secara Computer Assisted Test (CAT). Pemohon dapat memilih jadwal dan lokasi pelaksanaan UNAR</li>
-        <li>Permohonan peserta UNAR dilakukan verifikasi oleh panitia UNAR</li>
-        <li>Peserta UNAR yang telah memenuhi verifikasi akan diterbitkan kartu peserta UNAR</li>
-        <li>Peserta UNAR mengikuti penyelenggaraan UNAR sesuai dengan jadwal dan lokasi yang telah ditetapkan dengan membawa kartu peserta UNAR dan identitas diri yang masih berlaku</li>
-        <li>Nilai hasil kelulusan UNAR dapat dilihat pada aplikasi CAT dan diumumkan pada website e-Licensing</li>
-      </ul>
+
+    <!-- 2. BAGIAN MEKANISME -->
+    <div class="text-center mb-10">
+      <h1 class="text-2xl md:text-3xl font-bold text-[#00b0ec] uppercase tracking-widest drop-shadow-md">
+        <i class="fa-solid fa-tower-broadcast mr-2"></i> Mekanisme
+      </h1>
+      <div class="w-24 h-1 bg-[#00b0ec] mx-auto mt-2 rounded-full shadow-[0_0_10px_#00b0ec]"></div>
     </div>
+
+    <div class="glossy-card p-6 md:p-10 mb-10">
+      <ol class="custom-list m-0">
+        <li>Alur prosedur UNAR sesuai dengan diagram alur pada link dokumen perizinan Balmon SFR Kelas II Mataram Persyaratan Permohonan Perubahan data alamat Kantor dan Stasiun SOP.</li>
+        <li>UNAR diperuntukkan bagi Pemohon Izin Amatir Radio (IAR) baru (tingkat siaga) dan Pemohon Izin Amatir Radio (IAR) kenaikan tingkat (Tingkat Penggalang dan Penegak).</li>
+        <li>Permohonan untuk mengikuti UNAR dimaksud pada nomor 2 diajukan melalui sistem perizinan daring (online) pada website <a href="https://iar-ikrap.postel.go.id/" target="_blank" class="custom-link">iar-ikrap.postel.go.id</a></li>
+        <li>UNAR dilaksanakan secara Computer Assisted Test (CAT). Pemohon dapat memilih jadwal dan lokasi pelaksanaan UNAR.</li>
+        <li>Permohonan peserta UNAR dilakukan verifikasi oleh panitia UNAR.</li>
+        <li>Peserta UNAR yang telah memenuhi verifikasi akan diterbitkan kartu peserta UNAR.</li>
+        <li>Peserta UNAR mengikuti penyelenggaraan UNAR sesuai dengan jadwal dan lokasi yang telah ditetapkan dengan membawa kartu peserta UNAR dan identitas diri yang masih berlaku.</li>
+        <li>Nilai hasil kelulusan UNAR dapat dilihat pada aplikasi CAT dan diumumkan pada website e-Licensing.</li>
+      </ol>
+    </div>
+
   </div>
 </div>
 
 {% endblock content %}
+
 {% block script %}
+<!-- Script Navbar Mobile & Dropdown -->
 <script>
   const navLinks = document.querySelector(".nav-links");
   function onToggleMenu(e) {
@@ -74,74 +285,26 @@
     navLinks.classList.toggle("invisible");
   }
 </script>
-
 <script>
   const navLinks2 = document.querySelector(".nav-links2");
-  function onToggleMenu2(e) {
-    e.name == "menu-outline2"
-    navLinks2.classList.toggle("hidden");
-  }
-</script>
-
-<script>
+  function onToggleMenu2(e) { navLinks2.classList.toggle("hidden"); }
   const navLinks3 = document.querySelector(".nav-links3");
-  function onToggleMenu3(e) {
-    e.name == "menu-outline3"
-    navLinks3.classList.toggle("hidden");
-  }
-</script>
-
-<script>
+  function onToggleMenu3(e) { navLinks3.classList.toggle("hidden"); }
   const navLinks4 = document.querySelector(".nav-links4");
-  function onToggleMenu4(e) {
-    e.name == "menu-outline4"
-    navLinks4.classList.toggle("hidden");
-  }
-</script>
-
-<script>
+  function onToggleMenu4(e) { navLinks4.classList.toggle("hidden"); }
   const navLinks5 = document.querySelector(".nav-links5");
-  function onToggleMenu5(e) {
-    e.name == "menu-outline5"
-    navLinks5.classList.toggle("hidden");
-  }
-</script>
-
-<script>
+  function onToggleMenu5(e) { navLinks5.classList.toggle("hidden"); }
   const navLinks6 = document.querySelector(".nav-links6");
-  function onToggleMenu6(e) {
-    e.name == "menu-outline6"
-    navLinks6.classList.toggle("hidden");
-  }
-</script>
-
-<script>
+  function onToggleMenu6(e) { navLinks6.classList.toggle("hidden"); }
   const navLinks7 = document.querySelector(".nav-links7");
-  function onToggleMenu7(e) {
-    e.name == "menu-outline7"
-    navLinks7.classList.toggle("hidden");
-  }
+  function onToggleMenu7(e) { navLinks7.classList.toggle("hidden"); }
 </script>
 
+<!-- Script Eksternal -->
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-<script src="{% static "vendor/bootstrap.js" %}"></script>
-<script
-  src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
-  integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
-  crossorigin="anonymous"
-></script>
-<script
-  src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"
-  integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y"
-  crossorigin="anonymous"
-></script>
-<script
-  type="module"
-  src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"
-></script>
-<script
-  nomodule
-  src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"
-></script>
-
+<script src="{% static 'vendor/bootstrap.js' %}"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js" integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y" crossorigin="anonymous"></script>
+<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
 {% endblock script %}

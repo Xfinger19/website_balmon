@@ -9,20 +9,309 @@
   href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
 />
 <link href="https://db.onlinewebfonts.com/c/85969c0f53ef6a4eddee59ec6ebaaabd?family=Rosella+W01+Solid" rel="stylesheet">
+
+<style>
+  /* ================================================================ */
+  /* HALAMAN IZIN AMATIR RADIO & IKRAP - TEMA FREKUENSI (PUTIH & BIRU) */
+  /* Semua kelas diawali "ia-" supaya tidak bentrok dengan CSS lain.   */
+  /* ================================================================ */
+  html { scroll-behavior: smooth; }
+  #izinAmatir, #izinKomunikasi { scroll-margin-top: 90px; }
+
+  /* ---------------- HERO ---------------- */
+  .ia-hero {
+    position: relative; overflow: hidden; color: #ffffff;
+    min-height: 340px;
+    background:
+      radial-gradient(900px 420px at 50% 0%, rgba(0, 181, 241, 0.35), transparent 65%),
+      linear-gradient(160deg, #00508c, #003c69 55%, #002846);
+  }
+  .ia-hero-bg { position: absolute; inset: 0; pointer-events: none; }
+  .ia-grid {
+    position: absolute; inset: 0;
+    background:
+      repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 38px),
+      repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 38px);
+    -webkit-mask: radial-gradient(circle at 50% 40%, #000, transparent 75%);
+    mask: radial-gradient(circle at 50% 40%, #000, transparent 75%);
+  }
+  .ia-glow { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(0, 181, 241, 0.30), transparent 65%); animation: iaDrift 16s ease-in-out infinite alternate; }
+  .ia-glow.g1 { width: 420px; height: 420px; top: -160px; right: -80px; }
+  .ia-glow.g2 { width: 360px; height: 360px; bottom: -160px; left: -100px; animation-delay: -7s; }
+  @keyframes iaDrift { from { transform: translate(0, 0) scale(1); } to { transform: translate(-36px, 26px) scale(1.14); } }
+
+  /* gambar dekoratif lama tetap dipakai */
+  .ia-gelombang { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(720px, 92%); opacity: 0.14; z-index: 1; pointer-events: none; }
+  .ia-skyline { position: absolute; bottom: 0; height: clamp(90px, 16vw, 190px); width: auto; opacity: 0.30; z-index: 1; pointer-events: none; }
+  .ia-skyline.l { left: 0; }
+  .ia-skyline.r { right: 0; }
+
+  /* cincin radar di belakang judul */
+  .ia-radar { position: absolute; left: 50%; top: 46%; width: min(520px, 90vw); aspect-ratio: 1 / 1; transform: translate(-50%, -50%); z-index: 1; pointer-events: none; }
+  .ia-radar span { position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.26); animation: iaRing 8s ease-out infinite; }
+  .ia-radar span:nth-child(2) { animation-delay: 2.7s; }
+  .ia-radar span:nth-child(3) { animation-delay: 5.4s; }
+  @keyframes iaRing { 0% { transform: scale(0.55); opacity: 0; } 15% { opacity: 0.9; } 100% { transform: scale(1.25); opacity: 0; } }
+
+  /* tiga lapis gelombang sinus di dasar hero (bergeser sangat pelan) */
+  .ia-wave { position: absolute; left: 0; bottom: 0; width: 200%; height: 100px; z-index: 1; pointer-events: none; animation: iaWave 28s linear infinite; }
+  .ia-wave path { fill: none; vector-effect: non-scaling-stroke; }
+  .ia-wave.w1 path { stroke: #00d4ff; stroke-width: 1.6; opacity: 0.55; }
+  .ia-wave.w2 { bottom: 14px; height: 80px; animation-duration: 44s; animation-direction: reverse; }
+  .ia-wave.w2 path { stroke: #ffffff; stroke-width: 1.2; opacity: 0.32; }
+  .ia-wave.w3 { bottom: -6px; height: 70px; animation-duration: 20s; }
+  .ia-wave.w3 path { stroke: #00b5f1; stroke-width: 1; opacity: 0.38; }
+  @keyframes iaWave { to { transform: translateX(-50%); } }
+
+  .ia-hero-inner {
+    position: relative; z-index: 2;
+    display: grid; grid-template-columns: minmax(60px, 1fr) minmax(0, 2.2fr) minmax(60px, 1fr);
+    align-items: end; gap: 8px;
+    max-width: 1200px; margin: 0 auto; padding: 36px 16px 0; min-height: 340px;
+  }
+  .ia-tower { position: relative; display: flex; align-items: flex-end; justify-content: center; --tip: 6%; }
+  .ia-tower img { position: relative; z-index: 2; height: clamp(120px, 26vw, 250px); width: auto; max-width: 100%; filter: drop-shadow(0 10px 24px rgba(0, 20, 50, 0.5)); }
+  .ia-ping {
+    position: absolute; left: 50%; top: var(--tip); width: 46px; aspect-ratio: 1 / 1; border-radius: 50%;
+    border: 1.5px solid rgba(0, 212, 255, 0.9); z-index: 1;
+    transform: translate(-50%, -50%) scale(0.2); opacity: 0;
+    animation: iaPing 4.8s ease-out infinite;
+  }
+  .ia-ping.p2 { animation-delay: 2.4s; }
+  @keyframes iaPing { 0% { transform: translate(-50%, -50%) scale(0.2); opacity: 0.85; } 100% { transform: translate(-50%, -50%) scale(3.2); opacity: 0; } }
+
+  .ia-hero-text { align-self: center; text-align: center; padding-bottom: 44px; }
+  .ia-eyebrow {
+    display: inline-flex; align-items: center; gap: 12px;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: #7fdcff;
+  }
+  .ia-eyebrow::before, .ia-eyebrow::after { content: ""; width: 34px; height: 1px; }
+  .ia-eyebrow::before { background: linear-gradient(90deg, transparent, #00b5f1); }
+  .ia-eyebrow::after { background: linear-gradient(270deg, transparent, #00b5f1); }
+  .ia-hero h2 {
+    margin: 10px 0 0; font-weight: 800; line-height: 1.15; letter-spacing: 0.01em;
+    font-size: clamp(1.55rem, 4.6vw, 3rem);
+    background: linear-gradient(180deg, #ffffff, #bfe9fb);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+    filter: drop-shadow(0 6px 24px rgba(0, 20, 50, 0.5));
+  }
+  .ia-divider { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 14px auto 0; color: #00b5f1; font-size: 9px; }
+  .ia-divider span { width: 70px; height: 1px; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7)); }
+  .ia-divider span:last-child { background: linear-gradient(270deg, transparent, rgba(255, 255, 255, 0.7)); }
+
+  /* spektrum mini di bawah judul */
+  .ia-spectrum { display: flex; align-items: flex-end; justify-content: center; gap: 4px; height: 34px; margin: 16px auto 0; }
+  .ia-spectrum i {
+    display: block; width: 4px; height: 100%; border-radius: 3px;
+    background: linear-gradient(180deg, #ffffff, #00b5f1);
+    transform-origin: bottom; transform: scaleY(var(--h)); opacity: 0.75;
+    animation: iaBar var(--d) ease-in-out infinite alternate;
+  }
+  @keyframes iaBar { from { transform: scaleY(0.25); } to { transform: scaleY(var(--h)); } }
+
+  .ia-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 18px; }
+  .ia-pill {
+    display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px;
+    font-size: 13px; font-weight: 700; color: #ffffff; text-decoration: none;
+    background: rgba(255, 255, 255, 0.10); border: 1px solid rgba(255, 255, 255, 0.30);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    transition: all 0.3s ease;
+  }
+  .ia-pill:hover { background: #ffffff; color: #003c69; transform: translateY(-2px); }
+
+  /* ---------------- BREADCRUMB ---------------- */
+  .ia-crumb {
+    position: relative; z-index: 3; width: 100%; min-height: 70px; display: flex; align-items: center;
+    padding: 0 clamp(20px, 5vw, 60px);
+    background: linear-gradient(90deg, #002846, #00406b);
+    border-top: 1px solid rgba(255, 255, 255, 0.10); border-bottom: 1px solid rgba(0, 181, 241, 0.25);
+  }
+  .ia-crumb ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14px; color: #cfe3f3; }
+  .ia-crumb li:nth-child(even) { opacity: 0.5; }
+  .ia-crumb li:last-child { color: #ffffff; font-weight: 700; }
+
+  /* ---------------- AREA UTAMA ---------------- */
+  .ia-main { position: relative; overflow: hidden; color: #ffffff; }
+  .ia-main-bg { position: absolute; inset: 0; background-size: cover; background-position: center; }
+  .ia-main-tint {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(800px 400px at 15% 0%, rgba(0, 181, 241, 0.30), transparent 60%),
+      radial-gradient(700px 400px at 100% 100%, rgba(37, 119, 180, 0.35), transparent 60%),
+      linear-gradient(180deg, rgba(0, 80, 140, 0.93), rgba(0, 60, 105, 0.96) 60%, rgba(0, 40, 70, 0.98));
+  }
+  .ia-main-grid {
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+      repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 42px),
+      repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 42px);
+  }
+  .ia-main-inner { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 56px 20px 72px; }
+
+  /* ---------------- KARTU LAYANAN (KACA) ---------------- */
+  .ia-card {
+    position: relative; overflow: hidden;
+    display: flex; flex-direction: column; gap: 22px; padding: 26px; border-radius: 28px;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05));
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow: 0 30px 70px -28px rgba(0, 10, 30, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+  .ia-card:hover { transform: translateY(-4px); box-shadow: 0 40px 80px -28px rgba(0, 10, 30, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.55); }
+  .ia-card > * { position: relative; z-index: 1; }
+  .ia-card::before {
+    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 0.35s ease;
+    background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.20), transparent 60%);
+  }
+  .ia-card:hover::before { opacity: 1; }
+  .ia-card::after {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; z-index: 2; pointer-events: none;
+    background: linear-gradient(90deg, transparent, #00b5f1, #ffffff, #00b5f1, transparent);
+    opacity: 0.8;
+  }
+  @media (min-width: 1024px) {
+    .ia-card { flex-direction: row; align-items: center; gap: 44px; padding: 40px 46px; }
+    .ia-card.rev { flex-direction: row-reverse; }
+  }
+
+  /* cakram kaca + gelombang di belakang gambar */
+  .ia-media { position: relative; flex: 0 0 auto; width: min(260px, 70vw); aspect-ratio: 1 / 1; margin: 0 auto; display: flex; align-items: center; justify-content: center; }
+  .ia-media .disc {
+    position: absolute; inset: 6%; border-radius: 50%;
+    background: radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.06) 55%, rgba(0, 181, 241, 0.14));
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: inset 0 3px 10px rgba(255, 255, 255, 0.4), 0 20px 50px rgba(0, 12, 30, 0.4);
+  }
+  .ia-media .ring { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid rgba(0, 212, 255, 0.8); box-shadow: 0 0 14px rgba(0, 212, 255, 0.5); animation: iaRing 7s ease-out infinite; }
+  .ia-media .ring.r2 { animation-delay: 3.5s; }
+  .ia-media .wv {
+    position: absolute; inset: 6%; border-radius: 50%; overflow: hidden;
+    -webkit-mask: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+    mask: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  }
+  .ia-media .wv svg { position: absolute; left: 0; top: 62%; width: 200%; height: 36%; transform: translate(0, -50%); animation: iaWaveDisc 16s linear infinite; }
+  .ia-media .wv svg.b { animation-duration: 24s; animation-direction: reverse; opacity: 0.65; }
+  .ia-media .wv path { fill: none; vector-effect: non-scaling-stroke; }
+  @keyframes iaWaveDisc { from { transform: translate(0, -50%); } to { transform: translate(-50%, -50%); } }
+  .ia-media img { position: relative; z-index: 2; width: 78%; height: auto; max-height: 78%; object-fit: contain; filter: drop-shadow(0 12px 22px rgba(0, 20, 50, 0.45)); }
+
+  /* isi kartu */
+  .ia-body { flex: 1; min-width: 0; }
+  .ia-num { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 800; letter-spacing: 0.3em; color: #7fdcff; }
+  .ia-num::after { content: ""; width: 44px; height: 1px; background: linear-gradient(90deg, #00b5f1, transparent); }
+  .ia-card h1 { margin: 8px 0 10px; font-size: clamp(1.4rem, 3vw, 2.1rem); font-weight: 800; line-height: 1.2; color: #ffffff; text-align: left; padding: 0; }
+  .ia-bars { display: flex; align-items: flex-end; gap: 3px; height: 18px; margin: 0 0 14px; }
+  .ia-bars i { display: block; width: 3px; height: 100%; border-radius: 2px; background: linear-gradient(180deg, #ffffff, #00b5f1); transform-origin: bottom; transform: scaleY(var(--h)); opacity: 0.8; animation: iaBar var(--d) ease-in-out infinite alternate; }
+  .ia-card p { margin: 0; font-size: 1rem; line-height: 1.75; color: #e4f2fb; text-align: left; }
+  .ia-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .ia-chip {
+    display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
+    font-size: 12px; font-weight: 700; color: #ffffff;
+    background: rgba(255, 255, 255, 0.10); border: 1px solid rgba(255, 255, 255, 0.25);
+  }
+  .ia-chip i { color: #00d4ff; }
+
+  .ia-btn {
+    position: relative; overflow: hidden;
+    display: inline-flex; align-items: center; gap: 10px; margin-top: 20px; padding: 12px 24px; border-radius: 14px;
+    font-size: 14px; font-weight: 800; color: #003c69; text-decoration: none;
+    background: linear-gradient(135deg, #ffffff, #dff2fc);
+    box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.5), inset 0 1px 0 #ffffff;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .ia-btn::after {
+    content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(0, 181, 241, 0.35), transparent);
+    transform: skewX(-20deg); transition: left 0.8s ease;
+  }
+  .ia-btn:hover { color: #003c69; transform: translateY(-2px); box-shadow: 0 20px 36px -10px rgba(0, 0, 0, 0.6), inset 0 1px 0 #ffffff; }
+  .ia-btn:hover::after { left: 130%; }
+  .ia-btn i { color: #00b5f1; transition: transform 0.3s ease; }
+  .ia-btn:hover i { transform: translateX(4px); }
+
+  /* pemisah gelombang antar kartu */
+  .ia-sep { display: flex; align-items: center; justify-content: center; margin: 34px 0; }
+  .ia-sep svg { width: min(280px, 70%); height: 30px; filter: drop-shadow(0 0 6px rgba(0, 181, 241, 0.7)); }
+  .ia-sep path { fill: none; stroke: #00d4ff; stroke-width: 1.6; vector-effect: non-scaling-stroke; opacity: 0.8; }
+
+  /* ---------------- EFEK MUNCUL (kelas ditambah oleh script) ---------------- */
+  .ia-reveal { opacity: 0; }
+  .ia-reveal.in { animation: iaUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  @keyframes iaUp { from { opacity: 0; translate: 0 28px; } to { opacity: 1; translate: 0 0; } }
+
+  @media (max-width: 640px) {
+    .ia-hero-text { padding-bottom: 34px; }
+    .ia-eyebrow { letter-spacing: 0.22em; font-size: 11px; }
+    .ia-card { padding: 22px 18px; border-radius: 22px; }
+    .ia-main-inner { padding: 40px 14px 56px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ia-glow, .ia-radar span, .ia-wave, .ia-ping, .ia-spectrum i, .ia-bars i,
+    .ia-media .ring, .ia-media .wv svg { animation: none; }
+    .ia-reveal { opacity: 1; }
+    .ia-reveal.in { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
 {% endblock style %}
 {% block content %}
-<div id="header" class="relative text-[#fff]">
-  <div class="w-full h-[300px] bg-[#2577B4] flex lg:items-center items-end justify-around ">
-    <img src="{% static "img/tower.png" %}" alt="" class="lg:h-full h-1/2 z-19">
-    <h2 class="z-19 lg:pb-0 pb-22 text-center">Izin Amatir Radio & IKRAP</h2>
-    <img src="{% static "img/tower.png" %}" alt="" class="lg:h-full h-1/2 z-19">
+
+<!-- ================= HERO ================= -->
+<div id="header" class="relative text-[#fff] ia-hero">
+
+  <!-- latar frekuensi (dekoratif) -->
+  <div class="ia-hero-bg" aria-hidden="true">
+    <div class="ia-grid"></div>
+    <div class="ia-glow g1"></div>
+    <div class="ia-glow g2"></div>
   </div>
-  <img src="{% static "img/gedung.png" %}" alt="" class="absolute h-[200px] bottom-0 left-10">
-  <img src="{% static "img/gelombang.png" %}" alt="" class="absolute h-[200px] lg:top-12 top-15 lg:left-110 left-18">
-  <img src="{% static "img/gedung2.png" %}" alt="" class="absolute h-[200px] bottom-0 left-205">
+  <img src="{% static 'img/gelombang.png' %}" alt="" class="ia-gelombang">
+  <img src="{% static 'img/gedung.png' %}" alt="" class="ia-skyline l">
+  <img src="{% static 'img/gedung2.png' %}" alt="" class="ia-skyline r">
+  <div class="ia-radar" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <!-- gelombang sinus di dasar hero -->
+  <svg class="ia-wave w1" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 Q75 20 150 60 T300 60 T450 60 T600 60 T750 60 T900 60 T1050 60 T1200 60"/></svg>
+  <svg class="ia-wave w2" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 Q150 10 300 60 T600 60 T900 60 T1200 60"/></svg>
+  <svg class="ia-wave w3" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 Q50 40 100 60 T200 60 T300 60 T400 60 T500 60 T600 60 T700 60 T800 60 T900 60 T1000 60 T1100 60 T1200 60"/></svg>
+
+  <div class="ia-hero-inner">
+    <div class="ia-tower">
+      <img src="{% static 'img/tower.png' %}" alt="">
+      <span class="ia-ping" aria-hidden="true"></span><span class="ia-ping p2" aria-hidden="true"></span>
+    </div>
+
+    <div class="ia-hero-text">
+      <span class="ia-eyebrow">Layanan Perizinan</span>
+      <h2>Izin Amatir Radio &amp; IKRAP</h2>
+      <div class="ia-divider" aria-hidden="true"><span></span><i class="fa-solid fa-diamond"></i><span></span></div>
+
+      <div class="ia-spectrum" aria-hidden="true">
+        <i style="--h:.5;--d:1.6s"></i><i style="--h:.8;--d:2.2s"></i><i style="--h:.35;--d:1.9s"></i><i style="--h:.9;--d:2.8s"></i>
+        <i style="--h:.6;--d:1.7s"></i><i style="--h:.45;--d:2.4s"></i><i style="--h:1;--d:3.1s"></i><i style="--h:.7;--d:2s"></i>
+        <i style="--h:.4;--d:1.8s"></i><i style="--h:.85;--d:2.6s"></i><i style="--h:.55;--d:2.1s"></i><i style="--h:.95;--d:3s"></i>
+        <i style="--h:.5;--d:1.9s"></i><i style="--h:.75;--d:2.3s"></i><i style="--h:.35;--d:1.7s"></i><i style="--h:.9;--d:2.9s"></i>
+        <i style="--h:.6;--d:2.2s"></i><i style="--h:.45;--d:1.8s"></i><i style="--h:.8;--d:2.7s"></i><i style="--h:.5;--d:2s"></i>
+        <i style="--h:.65;--d:2.5s"></i>
+      </div>
+
+      <div class="ia-pills">
+        <a href="#izinAmatir" class="ia-pill"><i class="fa-solid fa-walkie-talkie"></i> Izin Amatir Radio</a>
+        <a href="#izinKomunikasi" class="ia-pill"><i class="fa-solid fa-tower-broadcast"></i> IKRAP</a>
+      </div>
+    </div>
+
+    <div class="ia-tower">
+      <img src="{% static 'img/tower.png' %}" alt="">
+      <span class="ia-ping" aria-hidden="true"></span><span class="ia-ping p2" aria-hidden="true"></span>
+    </div>
+  </div>
 </div>
+
 {% block title %}
-<div class="w-full h-[70px] bg-[#002846] flex items-center pl-15">
+<div class="w-full h-[70px] bg-[#002846] flex items-center pl-15 ia-crumb">
   <ul class="flex text-[#fff] m-0 gap-3">
     <li>Home</li>
     <li>/</li>
@@ -33,37 +322,74 @@
 </div>
 {% endblock title %}
 
-<div class="relative bg-[rgba(37,119,180,0.75)]">
-  <div class="bg-[url({% static "img/bg-ht.png" %})] text-[#fff] w-full bg-cover bg-center">
+<!-- ================= ISI LAYANAN ================= -->
+<div class="relative bg-[rgba(37,119,180,0.75)] ia-main">
+  <div class="ia-main-bg" style="background-image:url('{% static 'img/bg-ht.png' %}')" aria-hidden="true"></div>
+  <div class="ia-main-tint" aria-hidden="true"></div>
+  <div class="ia-main-grid" aria-hidden="true"></div>
+
+  <div class="ia-main-inner text-[#fff]">
+
+    <!-- 01. IZIN AMATIR RADIO -->
     <div id="izinAmatir" class="">
-      <h1 class="text-center pt-4">Izin Amatir Radio</h1>
-      <div class="lg:w-[60%] lg:mx-auto mx-10 bg-gradient-to-br from-[#00508c] to-[#2577B4] rounded-xl">
-        <div class="lg:flex px-5 py-5 items-center text-justify">
-          <img src="{% static "img/gambar-amatir.png" %}" alt="" class="w-[200px]">
-          <div class="lg:pl-5 lg:pt-0 pt-4">
-            <p >Izin untuk mendirikan, memiliki, mengoperasikan stasiun amatir radio dan menggunakan frekuensi radio pada alokasi yang telah ditentukan untuk radio amatir di Indonesia.</p>
-            <a href="https://iar-ikrap.postel.go.id/">
-              <button class="bg-blue-500 hover:bg-blue-400 text-white font-bold py-2 px-4 border-b-4 border-blue-700 hover:border-blue-500 rounded">Akses Disini</button>
-            </a>
+      <div class="ia-card" data-ia-reveal>
+        <div class="ia-media" aria-hidden="true">
+          <div class="disc"></div>
+          <span class="ring"></span><span class="ring r2"></span>
+          <div class="wv">
+            <svg viewBox="0 0 200 60" preserveAspectRatio="none"><path d="M0 30 Q12.5 10 25 30 T50 30 T75 30 T100 30 T125 30 T150 30 T175 30 T200 30" stroke="#00d4ff" stroke-width="1.5"/></svg>
+            <svg class="b" viewBox="0 0 200 60" preserveAspectRatio="none"><path d="M0 30 Q25 6 50 30 T100 30 T150 30 T200 30" stroke="#ffffff" stroke-width="1.1"/></svg>
           </div>
+          <img src="{% static 'img/gambar-amatir.png' %}" alt="">
+        </div>
+
+        <div class="ia-body">
+          <span class="ia-num">01</span>
+          <h1>Izin Amatir Radio</h1>
+          <div class="ia-bars" aria-hidden="true">
+            <i style="--h:.5;--d:1.5s"></i><i style="--h:.9;--d:2.1s"></i><i style="--h:.4;--d:1.8s"></i><i style="--h:1;--d:2.6s"></i><i style="--h:.65;--d:1.9s"></i><i style="--h:.8;--d:2.3s"></i>
+          </div>
+          <p>Izin untuk mendirikan, memiliki, mengoperasikan stasiun amatir radio dan menggunakan frekuensi radio pada alokasi yang telah ditentukan untuk radio amatir di Indonesia.</p>
+          <div class="ia-chips">
+            <span class="ia-chip"><i class="fa-solid fa-globe"></i> Portal IAR &amp; IKRAP</span>
+          </div>
+          <a href="https://iar-ikrap.postel.go.id/" class="ia-btn">Akses Disini <i class="fa-solid fa-arrow-right"></i></a>
         </div>
       </div>
     </div>
+
+    <div class="ia-sep" aria-hidden="true">
+      <svg viewBox="0 0 280 30" preserveAspectRatio="none"><path d="M0 15 Q17.5 0 35 15 T70 15 T105 15 T140 15 T175 15 T210 15 T245 15 T280 15"/></svg>
+    </div>
+
+    <!-- 02. IKRAP -->
     <div id="izinKomunikasi" class="pb-5">
-      <h1 class="text-center pt-4">Izin Komunikasi Radio Antar Penduduk (IKRAP)</h1>
-      <div class="lg:w-[60%] lg:mx-auto mx-10 bg-gradient-to-br from-[#00508c] to-[#2577B4] rounded-xl">
-        <div class="lg:flex px-5 py-5 items-center text-justify">
-          <img src="{% static "img/izin-komunikasi.png" %}" alt="" class="w-[200px] lg:hidden flex">
-          <div class="pr-5">
-            <p class="lg:pt-0 pt-4">Izin untuk mendirikan, memiliki, mengoperasikan stasiun amatir radio dan menggunakan frekuensi radio pada alokasi yang telah ditentukan untuk radio amatir di Indonesia.</p>
-            <a href="https://iar-ikrap.postel.go.id/">
-              <button class="bg-blue-500 hover:bg-blue-400 text-white font-bold py-2 px-4 border-b-4 border-blue-700 hover:border-blue-500 rounded">Akses Disini</button>
-            </a>
+      <div class="ia-card rev" data-ia-reveal>
+        <div class="ia-media" aria-hidden="true">
+          <div class="disc"></div>
+          <span class="ring"></span><span class="ring r2"></span>
+          <div class="wv">
+            <svg viewBox="0 0 200 60" preserveAspectRatio="none"><path d="M0 30 Q12.5 10 25 30 T50 30 T75 30 T100 30 T125 30 T150 30 T175 30 T200 30" stroke="#00d4ff" stroke-width="1.5"/></svg>
+            <svg class="b" viewBox="0 0 200 60" preserveAspectRatio="none"><path d="M0 30 Q25 6 50 30 T100 30 T150 30 T200 30" stroke="#ffffff" stroke-width="1.1"/></svg>
           </div>
-          <img src="{% static "img/izin-komunikasi.png" %}" alt="" class="w-[200px] lg:flex hidden">
+          <img src="{% static 'img/izin-komunikasi.png' %}" alt="">
+        </div>
+
+        <div class="ia-body">
+          <span class="ia-num">02</span>
+          <h1>Izin Komunikasi Radio Antar Penduduk (IKRAP)</h1>
+          <div class="ia-bars" aria-hidden="true">
+            <i style="--h:.8;--d:2s"></i><i style="--h:.45;--d:1.6s"></i><i style="--h:1;--d:2.7s"></i><i style="--h:.6;--d:1.9s"></i><i style="--h:.9;--d:2.4s"></i><i style="--h:.5;--d:1.7s"></i>
+          </div>
+          <p>Izin untuk mendirikan, memiliki, mengoperasikan stasiun amatir radio dan menggunakan frekuensi radio pada alokasi yang telah ditentukan untuk radio amatir di Indonesia.</p>
+          <div class="ia-chips">
+            <span class="ia-chip"><i class="fa-solid fa-globe"></i> Portal IAR &amp; IKRAP</span>
+          </div>
+          <a href="https://iar-ikrap.postel.go.id/" class="ia-btn">Akses Disini <i class="fa-solid fa-arrow-right"></i></a>
         </div>
       </div>
     </div>
+
   </div>
 </div>
 
@@ -133,6 +459,9 @@
     const modalImage = document.getElementById("modal-image");
     const closeModal = document.getElementById("close-modal");
 
+    // Halaman ini tidak memakai modal gambar, jadi berhenti di sini agar tidak error di console
+    if (!thumbnail || !modal || !closeModal) return;
+
     // Fungsi untuk membuka modal
     function openModal() {
       modal.classList.remove("hidden");
@@ -168,6 +497,34 @@
     });
   });
 </script>
+
+<!-- Efek kartu: muncul saat di-scroll + sorotan cahaya mengikuti kursor -->
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // sorotan cahaya pada kartu
+    document.querySelectorAll('.ia-card').forEach(function (el) {
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+
+    // efek muncul saat di-scroll
+    var targets = document.querySelectorAll('[data-ia-reveal]');
+    if (!('IntersectionObserver' in window) || reduce) return;
+    targets.forEach(function (el) { el.classList.add('ia-reveal'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.15 });
+    targets.forEach(function (el) { io.observe(el); });
+  });
+</script>
+
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 <script src="{% static "vendor/bootstrap.js" %}"></script>
 <script
