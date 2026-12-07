@@ -1,0 +1,19 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python cache
+**/__pycache__/
+*.py[cod]
+
+# Django generated files
+/project/staticfiles/
+
+# Virtual environments
+/project/venv/
+/project/venv_balmon312/
+/project/.venv/
+
+# Log files
+*.log
