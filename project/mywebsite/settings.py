@@ -1,3 +1,4 @@
+
 """
 Django settings for mywebsite project.
 """
@@ -5,17 +6,25 @@ Django settings for mywebsite project.
 from pathlib import Path
 import os
 
-# Build paths inside the project like this: BASE_DIR / 'subdir'.
+# ==========================================================
+# BASE DIRECTORY
+# ==========================================================
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-esf@)hc&uxjmz3_9-+=eozvkqsz7$q!jv7!d&u&8(g@h)y0%31'
 
-# SECURITY WARNING: don't run with debug turned on in production!
-# Ubah ke False agar error tidak bocor ke klien
+# ==========================================================
+# SECURITY SETTINGS
+# ==========================================================
+
+# Gunakan environment variable untuk SECRET_KEY di production.
+SECRET_KEY = os.environ.get(
+    'DJANGO_SECRET_KEY',
+    'django-insecure-change-this-key-for-local-development'
+)
+
 DEBUG = False
 
-# Tambahkan domain Ngrok dan localhost
 ALLOWED_HOSTS = [
     'saputra.pythonanywhere.com',
     'localhost',
@@ -25,7 +34,11 @@ ALLOWED_HOSTS = [
     '.trycloudflare.com',
 ]
 
-# Application definition
+
+# ==========================================================
+# APPLICATIONS
+# ==========================================================
+
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -33,11 +46,18 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+
+    # Custom applications
     'blog',
     'pelayanan',
     'profiles',
     'regulasi',
 ]
+
+
+# ==========================================================
+# MIDDLEWARE
+# ==========================================================
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -49,15 +69,33 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
+
+# ==========================================================
+# URL CONFIGURATION
+# ==========================================================
+
 ROOT_URLCONF = 'mywebsite.urls'
+
+WSGI_APPLICATION = 'mywebsite.wsgi.application'
+
+
+# ==========================================================
+# TEMPLATES
+# ==========================================================
 
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [BASE_DIR / 'templates'],
+
+        'DIRS': [
+            BASE_DIR / 'templates',
+        ],
+
         'APP_DIRS': True,
+
         'OPTIONS': {
             'context_processors': [
+                'django.template.context_processors.debug',
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
@@ -66,9 +104,11 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = 'mywebsite.wsgi.application'
 
-# Database
+# ==========================================================
+# DATABASE
+# ==========================================================
+
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
@@ -76,7 +116,11 @@ DATABASES = {
     }
 }
 
-# Password validation
+
+# ==========================================================
+# PASSWORD VALIDATION
+# ==========================================================
+
 AUTH_PASSWORD_VALIDATORS = [
     {
         'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
@@ -92,19 +136,44 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
-# Internationalization
+
+# ==========================================================
+# INTERNATIONALIZATION
+# ==========================================================
+
 LANGUAGE_CODE = 'id-id'
+
 TIME_ZONE = 'Asia/Jakarta'
+
 USE_I18N = True
+
 USE_TZ = True
 
-# Static files (CSS, JavaScript, Images)
-STATIC_URL = '/static/'
-STATIC_ROOT = BASE_DIR / 'staticfiles'
 
-MEDIA_URL = '/media/'
-MEDIA_ROOT = BASE_DIR / 'media'
+# ==========================================================
+# STATIC FILES (CSS, JAVASCRIPT, IMAGES)
+# ==========================================================
+
+STATIC_URL = '/static/'
+
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 STATICFILES_DIRS = [
     BASE_DIR / 'static',
 ]
+
+
+# ==========================================================
+# MEDIA FILES
+# ==========================================================
+
+MEDIA_URL = '/media/'
+
+MEDIA_ROOT = BASE_DIR / 'media'
+
+
+# ==========================================================
+# DEFAULT PRIMARY KEY
+# ==========================================================
+
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
