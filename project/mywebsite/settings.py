@@ -6,21 +6,12 @@ Django settings for mywebsite project.
 from pathlib import Path
 import os
 
-# ==========================================================
-# BASE DIRECTORY
-# ==========================================================
-
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-
-# ==========================================================
-# SECURITY SETTINGS
-# ==========================================================
-
-# Gunakan environment variable untuk SECRET_KEY di production.
+# Security
 SECRET_KEY = os.environ.get(
     'DJANGO_SECRET_KEY',
-    'django-insecure-change-this-key-for-local-development'
+    'django-insecure-local-development-only-change-this'
 )
 
 DEBUG = False
@@ -34,11 +25,7 @@ ALLOWED_HOSTS = [
     '.trycloudflare.com',
 ]
 
-
-# ==========================================================
-# APPLICATIONS
-# ==========================================================
-
+# Applications
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -46,19 +33,13 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-
-    # Custom applications
     'blog',
     'pelayanan',
     'profiles',
     'regulasi',
 ]
 
-
-# ==========================================================
-# MIDDLEWARE
-# ==========================================================
-
+# Middleware
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
@@ -69,30 +50,14 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-
-# ==========================================================
-# URL CONFIGURATION
-# ==========================================================
-
 ROOT_URLCONF = 'mywebsite.urls'
 
-WSGI_APPLICATION = 'mywebsite.wsgi.application'
-
-
-# ==========================================================
-# TEMPLATES
-# ==========================================================
-
+# Templates
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-
-        'DIRS': [
-            BASE_DIR / 'templates',
-        ],
-
+        'DIRS': [BASE_DIR / 'templates'],
         'APP_DIRS': True,
-
         'OPTIONS': {
             'context_processors': [
                 'django.template.context_processors.debug',
@@ -104,11 +69,9 @@ TEMPLATES = [
     },
 ]
 
+WSGI_APPLICATION = 'mywebsite.wsgi.application'
 
-# ==========================================================
-# DATABASE
-# ==========================================================
-
+# Database
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
@@ -116,11 +79,7 @@ DATABASES = {
     }
 }
 
-
-# ==========================================================
-# PASSWORD VALIDATION
-# ==========================================================
-
+# Password validation
 AUTH_PASSWORD_VALIDATORS = [
     {
         'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
@@ -136,44 +95,22 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
-
-# ==========================================================
-# INTERNATIONALIZATION
-# ==========================================================
-
+# Internationalization
 LANGUAGE_CODE = 'id-id'
-
 TIME_ZONE = 'Asia/Jakarta'
-
 USE_I18N = True
-
 USE_TZ = True
 
-
-# ==========================================================
-# STATIC FILES (CSS, JAVASCRIPT, IMAGES)
-# ==========================================================
-
+# Static files
 STATIC_URL = '/static/'
-
 STATIC_ROOT = BASE_DIR / 'staticfiles'
-
 STATICFILES_DIRS = [
     BASE_DIR / 'static',
 ]
 
-
-# ==========================================================
-# MEDIA FILES
-# ==========================================================
-
+# Media files
 MEDIA_URL = '/media/'
-
 MEDIA_ROOT = BASE_DIR / 'media'
 
-
-# ==========================================================
-# DEFAULT PRIMARY KEY
-# ==========================================================
-
+# Default primary key
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
