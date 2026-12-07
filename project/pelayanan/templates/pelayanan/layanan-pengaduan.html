@@ -9,21 +9,406 @@
   href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
 />
 <link href="https://db.onlinewebfonts.com/c/85969c0f53ef6a4eddee59ec6ebaaabd?family=Rosella+W01+Solid" rel="stylesheet">
+
+<style>
+  /* ================================================================ */
+  /* HALAMAN LAYANAN PENGADUAN - TEMA FREKUENSI (PUTIH & BIRU)         */
+  /* Semua kelas diawali "pg-" supaya tidak bentrok dengan CSS lain.   */
+  /* ================================================================ */
+  html { scroll-behavior: smooth; }
+  #pg-persyaratan, #pg-builder, #pg-mekanisme, #pg-faq { scroll-margin-top: 100px; }
+
+  /* ---------------- HERO ---------------- */
+  .pg-hero {
+    position: relative; overflow: hidden; color: #ffffff; min-height: 360px;
+    background: linear-gradient(160deg, #00508c, #003c69 55%, #002846);
+  }
+  .pg-hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .pg-hero-tint {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(900px 420px at 50% 0%, rgba(0, 181, 241, 0.35), transparent 65%),
+      linear-gradient(160deg, rgba(0, 80, 140, 0.88), rgba(0, 60, 105, 0.92) 55%, rgba(0, 40, 70, 0.96));
+  }
+  .pg-hero-grid {
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+      repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 38px),
+      repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 38px);
+    -webkit-mask: radial-gradient(circle at 50% 40%, #000, transparent 75%);
+    mask: radial-gradient(circle at 50% 40%, #000, transparent 75%);
+  }
+  .pg-radar { position: absolute; left: 50%; top: 44%; width: min(560px, 92vw); aspect-ratio: 1 / 1; transform: translate(-50%, -50%); pointer-events: none; }
+  .pg-radar span { position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.24); animation: pgRing 8s ease-out infinite; }
+  .pg-radar span:nth-child(2) { animation-delay: 2.7s; }
+  .pg-radar span:nth-child(3) { animation-delay: 5.4s; }
+  @keyframes pgRing { 0% { transform: scale(0.55); opacity: 0; } 15% { opacity: 0.9; } 100% { transform: scale(1.25); opacity: 0; } }
+
+  /* sinyal normal (sinus bersih) dan gangguan (zig-zag yang muncul-hilang) */
+  .pg-wave { position: absolute; left: 0; width: 200%; pointer-events: none; animation: pgWave 30s linear infinite; }
+  .pg-wave path { fill: none; vector-effect: non-scaling-stroke; }
+  .pg-wave.clean { bottom: 6px; height: 96px; }
+  .pg-wave.clean path { stroke: #00d4ff; stroke-width: 1.8; opacity: 0.65; }
+  .pg-wave.noise { bottom: 6px; height: 96px; animation-duration: 36s; animation-direction: reverse; }
+  .pg-wave.noise path { stroke: #ffffff; stroke-width: 1.1; animation: pgNoise 9s ease-in-out infinite; }
+  @keyframes pgWave { to { transform: translateX(-50%); } }
+  @keyframes pgNoise { 0%, 100% { opacity: 0.05; } 45%, 60% { opacity: 0.6; } }
+
+  .pg-hero-inner { position: relative; z-index: 2; max-width: 1000px; margin: 0 auto; padding: 54px 20px 120px; text-align: center; }
+  .pg-eyebrow {
+    display: inline-flex; align-items: center; gap: 12px;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: #7fdcff;
+  }
+  .pg-eyebrow::before, .pg-eyebrow::after { content: ""; width: 34px; height: 1px; }
+  .pg-eyebrow::before { background: linear-gradient(90deg, transparent, #00b5f1); }
+  .pg-eyebrow::after { background: linear-gradient(270deg, transparent, #00b5f1); }
+  .pg-hero h3 {
+    margin: 12px 0 0; font-weight: 800; line-height: 1.2; letter-spacing: 0.01em;
+    font-size: clamp(1.5rem, 4.2vw, 2.7rem);
+    background: linear-gradient(180deg, #ffffff, #bfe9fb);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+    filter: drop-shadow(0 6px 24px rgba(0, 20, 50, 0.5));
+  }
+  .pg-org {
+    display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; padding: 9px 18px; border-radius: 999px;
+    font-size: 14px; font-weight: 700; color: #ffffff;
+    background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.32);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  }
+  .pg-org i { color: #00d4ff; }
+  .pg-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 24px; }
+  .pg-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin-top: 18px; font-size: 12px; font-weight: 600; color: #cfe3f3; }
+  .pg-legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .pg-legend svg { width: 34px; height: 12px; }
+  .pg-legend path { fill: none; stroke-width: 1.6; }
+
+  /* ---------------- TOMBOL ---------------- */
+  .pg-btn {
+    position: relative; overflow: hidden;
+    display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; padding: 11px 22px; border-radius: 14px;
+    font-size: 14px; font-weight: 800; text-decoration: none; cursor: pointer; border: 0;
+    color: #003c69; background: linear-gradient(135deg, #ffffff, #dff2fc);
+    box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.5), inset 0 1px 0 #ffffff;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
+  }
+  .pg-btn::after {
+    content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(0, 181, 241, 0.35), transparent);
+    transform: skewX(-20deg); transition: left 0.8s ease;
+  }
+  .pg-btn:hover { color: #003c69; transform: translateY(-2px); box-shadow: 0 20px 36px -10px rgba(0, 0, 0, 0.6), inset 0 1px 0 #ffffff; }
+  .pg-btn:hover::after { left: 130%; }
+  .pg-btn i { color: #00b5f1; }
+  .pg-btn.solid { color: #ffffff; background: linear-gradient(135deg, #00b5f1, #2577B4); box-shadow: 0 12px 26px -8px rgba(0, 120, 190, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.5); }
+  .pg-btn.solid:hover { color: #ffffff; background: linear-gradient(135deg, #00508c, #003c69); }
+  .pg-btn.solid i { color: #ffffff; }
+  .pg-btn.ghost { color: #ffffff; background: rgba(255, 255, 255, 0.10); border: 1px solid rgba(255, 255, 255, 0.4); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+  .pg-btn.ghost:hover { color: #003c69; background: #ffffff; }
+  .pg-btn.ghost i { color: #7fdcff; }
+  .pg-btn.line { color: #003c69; background: #ffffff; border: 1px solid rgba(0, 60, 105, 0.22); box-shadow: none; }
+  .pg-btn.line:hover { background: #003c69; color: #ffffff; }
+  .pg-btn.line:hover i { color: #7fdcff; }
+  .pg-btn.wa { color: #ffffff; background: linear-gradient(135deg, #25d366, #128c7e); box-shadow: 0 12px 26px -8px rgba(18, 140, 126, 0.6); }
+  .pg-btn.wa i { color: #ffffff; }
+  .pg-btn.wa:hover { color: #ffffff; filter: brightness(1.08); }
+  .pg-btn.sm { min-height: 40px; padding: 8px 16px; font-size: 13px; border-radius: 12px; }
+
+  /* ---------------- BREADCRUMB ---------------- */
+  .pg-crumb {
+    position: relative; z-index: 3; width: 100%; min-height: 70px; display: flex; align-items: center;
+    padding: 0 clamp(14px, 5vw, 60px);
+    background: linear-gradient(90deg, #002846, #00406b);
+    border-top: 1px solid rgba(255, 255, 255, 0.10); border-bottom: 1px solid rgba(0, 181, 241, 0.25);
+  }
+  .pg-crumb ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14px; color: #cfe3f3; }
+  .pg-crumb li:nth-child(even) { opacity: 0.5; }
+  .pg-crumb li:last-child { color: #ffffff; font-weight: 700; }
+  .pg-crumb a { color: #cfe3f3; text-decoration: none; }
+  .pg-crumb a:hover { color: #00d4ff; text-decoration: underline; }
+
+  /* ---------------- AREA UTAMA (terang) ---------------- */
+  .pg-main {
+    position: relative; overflow: hidden; color: #003c69;
+    background:
+      radial-gradient(800px 420px at 10% 0%, rgba(0, 181, 241, 0.18), transparent 60%),
+      radial-gradient(700px 420px at 100% 100%, rgba(0, 80, 140, 0.14), transparent 60%),
+      linear-gradient(180deg, #eaf5fc, #cfe4f5);
+  }
+  .pg-main::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      repeating-linear-gradient(0deg, rgba(0, 60, 105, 0.04) 0 1px, transparent 1px 40px),
+      repeating-linear-gradient(90deg, rgba(0, 60, 105, 0.04) 0 1px, transparent 1px 40px);
+  }
+  .pg-inner { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 36px 20px 80px; }
+
+  /* navigasi melekat */
+  .pg-quick {
+    --pg-sticky-top: 0px;  /* jika header situs "fixed", isi dengan tinggi header, mis. 70px */
+    position: sticky; top: var(--pg-sticky-top); z-index: 20;
+    display: flex; gap: 6px; width: fit-content; max-width: 100%; margin: 0 auto 36px; padding: 6px;
+    overflow-x: auto; scrollbar-width: none; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.82); border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 14px 34px -14px rgba(0, 60, 105, 0.5), inset 0 1px 0 #ffffff;
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  }
+  .pg-quick::-webkit-scrollbar { display: none; }
+  .pg-quick a {
+    flex-shrink: 0; display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 8px 16px; border-radius: 999px;
+    font-size: 13px; font-weight: 700; color: #003c69; text-decoration: none; white-space: nowrap; transition: background 0.25s ease, color 0.25s ease;
+  }
+  .pg-quick a:hover { background: rgba(0, 181, 241, 0.14); }
+  .pg-quick a.active { background: linear-gradient(135deg, #00b5f1, #2577B4); color: #ffffff; box-shadow: 0 6px 16px rgba(0, 181, 241, 0.4); }
+
+  /* judul bagian */
+  .pg-sec { margin-top: 64px; }
+  .pg-sec:first-of-type { margin-top: 0; }
+  .pg-head { text-align: center; margin-bottom: 28px; }
+  .pg-head .pg-eyebrow { color: #00508c; font-size: 11px; }
+  .pg-head .pg-eyebrow::before { background: linear-gradient(90deg, transparent, #00508c); }
+  .pg-head .pg-eyebrow::after { background: linear-gradient(270deg, transparent, #00508c); }
+  .pg-head h2 { margin: 8px 0 0; font-size: clamp(1.5rem, 3.4vw, 2.1rem); font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #003c69; }
+  .pg-head p { margin: 8px auto 0; max-width: 600px; font-size: 0.95rem; line-height: 1.6; color: #3b5a73; text-align: center; }
+
+  /* kartu putih kaca */
+  .pg-card {
+    position: relative; overflow: hidden; border-radius: 24px;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.97), rgba(240, 248, 254, 0.92));
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 22px 50px -24px rgba(0, 60, 105, 0.5), inset 0 1px 0 #ffffff;
+  }
+  .pg-card::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, #00b5f1, #00508c, #00b5f1, transparent); opacity: 0.85; pointer-events: none; }
+  .pg-card > * { position: relative; z-index: 1; }
+  .pg-card::before {
+    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 0.35s ease;
+    background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%), rgba(0, 181, 241, 0.14), transparent 60%);
+  }
+  .pg-card:hover::before { opacity: 1; }
+
+  /* ---------------- PERSYARATAN ---------------- */
+  .pg-req { display: grid; grid-template-columns: 1fr; gap: 18px; }
+  @media (min-width: 900px) { .pg-req { grid-template-columns: repeat(3, 1fr); } }
+  .pg-req .pg-card { padding: 54px 24px 26px; transition: transform 0.35s ease, box-shadow 0.35s ease; }
+  .pg-req .pg-card:hover { transform: translateY(-6px); box-shadow: 0 30px 60px -24px rgba(0, 60, 105, 0.6), inset 0 1px 0 #ffffff; }
+  .pg-badge {
+    position: absolute !important; top: -2px; left: 50%; width: 92px; height: 92px; transform: translate(-50%, -28%);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .pg-badge .disc {
+    position: absolute; inset: 0; border-radius: 50%;
+    background: radial-gradient(circle at 30% 22%, #ffffff, #dff2fc 60%, #bfe3f8);
+    border: 3px solid #ffffff; box-shadow: 0 14px 30px -8px rgba(0, 80, 140, 0.55), inset 0 -6px 14px rgba(0, 181, 241, 0.25);
+  }
+  .pg-badge .ring { position: absolute; inset: -6px; border-radius: 50%; border: 1.5px solid rgba(0, 181, 241, 0.7); animation: pgRingS 5s ease-out infinite; }
+  .pg-badge .ring.r2 { animation-delay: 2.5s; }
+  @keyframes pgRingS { 0% { transform: scale(0.85); opacity: 0.9; } 100% { transform: scale(1.5); opacity: 0; } }
+  .pg-badge img { position: relative; z-index: 2; width: 58%; height: 58%; object-fit: contain; }
+  .pg-num { display: block; text-align: center; margin-top: 30px; font-size: 11px; font-weight: 800; letter-spacing: 0.3em; color: #00508c; }
+  .pg-req p { margin: 8px 0 0; font-size: 15px; line-height: 1.7; color: #1d4566; text-align: left; }
+  .pg-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .pg-chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; color: #00508c; background: #e4f3fc; border: 1px solid rgba(0, 80, 140, 0.18); }
+  .pg-chip i { color: #00b5f1; font-size: 10px; }
+
+  /* ---------------- PEMBUAT LAPORAN ---------------- */
+  .pg-builder { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: start; }
+  @media (min-width: 980px) { .pg-builder { grid-template-columns: 1.1fr 0.9fr; } }
+  .pg-form { padding: 26px; display: grid; gap: 16px; }
+  .pg-field label, .pg-check { font-size: 13px; font-weight: 700; color: #003c69; }
+  .pg-field label { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+  .pg-field label em { font-style: normal; color: #e0245e; }
+  .pg-field input[type="text"], .pg-field input[type="tel"], .pg-field input[type="datetime-local"], .pg-field textarea {
+    width: 100%; min-height: 48px; padding: 11px 14px; border-radius: 14px; font-size: 16px; color: #0a2a45;
+    background: #f4f9fd; border: 1.5px solid rgba(0, 60, 105, 0.18); outline: none; font-family: inherit;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  }
+  .pg-field textarea { resize: vertical; min-height: 76px; line-height: 1.5; }
+  .pg-field input:focus, .pg-field textarea:focus { background: #ffffff; border-color: #00b5f1; box-shadow: 0 0 0 4px rgba(0, 181, 241, 0.2); }
+  .pg-field.ok input, .pg-field.ok textarea { border-color: rgba(18, 160, 100, 0.55); }
+  .pg-row2 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 640px) { .pg-row2 { grid-template-columns: 1fr 1fr; } }
+  .pg-check { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border-radius: 14px; cursor: pointer; background: #f4f9fd; border: 1.5px solid rgba(0, 60, 105, 0.14); transition: border-color 0.2s ease, background 0.2s ease; }
+  .pg-check:hover { border-color: #00b5f1; }
+  .pg-check input { width: 20px; height: 20px; margin-top: 1px; flex-shrink: 0; accent-color: #00a3dd; cursor: pointer; }
+  .pg-check small { display: block; margin-top: 2px; font-size: 12px; font-weight: 500; color: #587891; }
+  .pg-isr[hidden] { display: none; }
+
+  .pg-preview {
+    position: sticky; top: calc(var(--pg-sticky-top, 0px) + 78px);
+    padding: 24px; border-radius: 24px; color: #ffffff;
+    background: radial-gradient(circle at 100% 0%, rgba(0, 181, 241, 0.32), transparent 50%), linear-gradient(160deg, #00508c, #003c69 58%, #002846);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 30px 60px -26px rgba(0, 20, 50, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+  .pg-prog { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+  .pg-ring { position: relative; width: 84px; height: 84px; flex-shrink: 0; }
+  .pg-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .pg-ring circle { fill: none; stroke-width: 7; }
+  .pg-ring .bg { stroke: rgba(255, 255, 255, 0.18); }
+  .pg-ring .fg { stroke: #00d4ff; stroke-linecap: round; stroke-dasharray: 226.2; stroke-dashoffset: 226.2; transition: stroke-dashoffset 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), stroke 0.3s ease; filter: drop-shadow(0 0 6px rgba(0, 212, 255, 0.7)); }
+  .pg-ring.done .fg { stroke: #4ade80; filter: drop-shadow(0 0 6px rgba(74, 222, 128, 0.7)); }
+  .pg-ring b { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 800; }
+  .pg-prog h4 { margin: 0; font-size: 1rem; font-weight: 800; color: #ffffff; }
+  .pg-prog p { margin: 3px 0 0; font-size: 12.5px; line-height: 1.45; color: #cfe3f3; }
+
+  .pg-lines { display: grid; gap: 8px; margin: 0 0 18px; padding: 14px; border-radius: 16px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.18); }
+  .pg-lines h5 { margin: 0 0 4px; font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #7fdcff; }
+  .pg-line { display: grid; grid-template-columns: 118px 1fr; gap: 8px; font-size: 13px; line-height: 1.4; }
+  .pg-line b { color: #a9d6ee; font-weight: 700; }
+  .pg-line span { color: #ffffff; word-break: break-word; }
+  .pg-line span.empty { color: rgba(255, 255, 255, 0.35); }
+  @media (max-width: 420px) { .pg-line { grid-template-columns: 1fr; gap: 0; } }
+  .pg-actions { display: grid; gap: 10px; }
+  .pg-note { margin: 14px 0 0; font-size: 12px; line-height: 1.5; color: #a9d6ee; }
+  .pg-note i { margin-right: 5px; }
+
+  /* ---------------- MEKANISME ---------------- */
+  .pg-mech { display: grid; grid-template-columns: 1fr; gap: 22px; }
+  @media (min-width: 980px) { .pg-mech { grid-template-columns: 1fr 1fr; } }
+  .pg-mech .pg-card { padding: 28px; display: grid; grid-template-columns: 1fr; gap: 20px; align-items: center; }
+  @media (min-width: 620px) { .pg-mech .pg-card { grid-template-columns: 1fr 170px; } .pg-mech .pg-card.flip { grid-template-columns: 170px 1fr; } .pg-mech .pg-card.flip .pg-mm { order: -1; } }
+  .pg-mech h3 { margin: 0 0 4px; font-size: 1.25rem; font-weight: 800; color: #003c69; display: flex; align-items: center; gap: 10px; }
+  .pg-mech h3 i { color: #00b5f1; }
+  .pg-mech .sub { margin: 0 0 14px; font-size: 13.5px; color: #587891; }
+
+  /* gambar besar mengambang di sisi kartu */
+  .pg-mm { position: relative; width: 170px; max-width: 60%; aspect-ratio: 1 / 1; margin: 0 auto; display: flex; align-items: center; justify-content: center; }
+  .pg-mm .disc {
+    position: absolute; inset: 4%; border-radius: 50%;
+    background: radial-gradient(circle at 30% 22%, #ffffff, #dff2fc 58%, #b7dcf3);
+    border: 3px solid #ffffff; box-shadow: 0 20px 40px -12px rgba(0, 80, 140, 0.55), inset 0 -10px 20px rgba(0, 181, 241, 0.25);
+  }
+  .pg-mm .ring { position: absolute; inset: -2%; border-radius: 50%; border: 1.5px solid rgba(0, 181, 241, 0.65); animation: pgRingS 6s ease-out infinite; }
+  .pg-mm .ring.r2 { animation-delay: 3s; }
+  .pg-mm img { position: relative; z-index: 2; width: 82%; height: auto; max-height: 82%; object-fit: contain; animation: pgFloat 6s ease-in-out infinite; filter: drop-shadow(0 12px 18px rgba(0, 40, 80, 0.35)); }
+  @keyframes pgFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+  .pg-chan { display: flex; align-items: center; gap: 12px; padding: 12px; margin-top: 10px; border-radius: 16px; background: #f2f8fd; border: 1px solid rgba(0, 60, 105, 0.1); transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease; }
+  .pg-chan:hover { border-color: #00b5f1; background: #ffffff; transform: translateX(3px); }
+  .pg-chan > i { width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 15px; color: #ffffff; background: linear-gradient(135deg, #00b5f1, #2577B4); box-shadow: 0 6px 14px rgba(0, 120, 190, 0.3); }
+  .pg-chan .t { flex: 1; min-width: 0; }
+  .pg-chan .t b { display: block; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #00508c; }
+  .pg-chan .t span { display: block; font-size: 14px; line-height: 1.35; color: #0a2a45; word-break: break-word; }
+  .pg-chan .a { display: flex; gap: 6px; flex-shrink: 0; }
+  .pg-mini {
+    width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; cursor: pointer; text-decoration: none; font-size: 14px;
+    color: #003c69; background: #ffffff; border: 1px solid rgba(0, 60, 105, 0.2); transition: all 0.2s ease;
+  }
+  .pg-mini:hover { background: #003c69; color: #ffffff; }
+  .pg-mini.go { color: #ffffff; background: linear-gradient(135deg, #00b5f1, #2577B4); border-color: transparent; }
+  .pg-mini.go:hover { background: linear-gradient(135deg, #00508c, #003c69); }
+  .pg-steps { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+  .pg-steps li { display: flex; gap: 10px; font-size: 14px; line-height: 1.55; color: #1d4566; text-align: left; }
+  .pg-steps li i { color: #00b5f1; margin-top: 4px; font-size: 12px; }
+  .pg-mech a.txt { color: #00508c; font-weight: 700; text-decoration: underline; }
+  @media (max-width: 480px) { .pg-chan { flex-wrap: wrap; } .pg-chan .a { width: 100%; justify-content: flex-end; } }
+
+  /* ---------------- PERTANYAAN UMUM ---------------- */
+  .pg-faq { max-width: 840px; margin: 0 auto; display: grid; gap: 10px; }
+  .pg-q { border-radius: 18px; overflow: hidden; background: linear-gradient(145deg, rgba(255, 255, 255, 0.97), rgba(240, 248, 254, 0.9)); border: 1px solid rgba(255, 255, 255, 0.95); box-shadow: 0 12px 28px -16px rgba(0, 60, 105, 0.45), inset 0 1px 0 #ffffff; transition: box-shadow 0.3s ease, border-color 0.3s ease; }
+  .pg-q[open] { border-color: rgba(0, 181, 241, 0.6); box-shadow: 0 18px 36px -16px rgba(0, 60, 105, 0.55); }
+  .pg-q summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 56px; padding: 14px 20px; font-size: 15px; font-weight: 700; color: #003c69; }
+  .pg-q summary::-webkit-details-marker { display: none; }
+  .pg-q summary i { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; color: #ffffff; background: linear-gradient(135deg, #00b5f1, #2577B4); transition: transform 0.3s ease; }
+  .pg-q[open] summary i { transform: rotate(180deg); }
+  .pg-a { padding: 0 20px 18px; font-size: 14.5px; line-height: 1.7; color: #1d4566; text-align: left; }
+  .pg-a a { color: #00508c; font-weight: 700; text-decoration: underline; }
+
+  /* ---------------- LAYANAN LAINNYA ---------------- */
+  .pg-more { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 56px; }
+  @media (min-width: 768px) { .pg-more { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1024px) { .pg-more { grid-template-columns: repeat(5, 1fr); } }
+  .pg-more-title { margin-top: 64px; text-align: center; font-size: 12px; font-weight: 800; letter-spacing: 0.28em; text-transform: uppercase; color: #00508c; }
+  .pg-more-title + .pg-more { margin-top: 18px; }
+  .pg-svc {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-height: 124px; padding: 16px 10px; border-radius: 20px; text-align: center; text-decoration: none;
+    font-size: 13.5px; font-weight: 700; line-height: 1.3; color: #003c69;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.97), rgba(240, 248, 254, 0.9)); border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 12px 28px -16px rgba(0, 60, 105, 0.45), inset 0 1px 0 #ffffff;
+    transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .pg-svc .ico { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 17px; color: #ffffff; background: radial-gradient(circle at 30% 25%, #8be6ff, #00b5f1 45%, #00508c); box-shadow: 0 8px 18px rgba(0, 181, 241, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.7); }
+  .pg-svc:hover { color: #ffffff; transform: translateY(-5px); background: linear-gradient(145deg, #00508c, #003c69); box-shadow: 0 22px 40px -16px rgba(0, 40, 80, 0.7); }
+
+  /* ---------------- LAIN-LAIN ---------------- */
+  .pg-toast {
+    position: fixed; left: 50%; bottom: 26px; z-index: 10000; transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+    display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 999px; font-size: 14px; font-weight: 700; color: #ffffff;
+    background: linear-gradient(135deg, #003c69, #00508c); border: 1px solid rgba(255, 255, 255, 0.3); box-shadow: 0 16px 36px -10px rgba(0, 20, 50, 0.7);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+  .pg-toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .pg-toast i { color: #4ade80; }
+  .pg-top {
+    position: fixed; right: 18px; bottom: 18px; z-index: 9000; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.5);
+    display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 16px; color: #ffffff;
+    background: linear-gradient(135deg, #00b5f1, #00508c); box-shadow: 0 12px 26px -8px rgba(0, 30, 60, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+  }
+  .pg-top.show { opacity: 1; visibility: visible; transform: none; }
+  .pg-top:hover { background: #ffffff; color: #003c69; }
+
+  .pg-btn:focus-visible, .pg-quick a:focus-visible, .pg-mini:focus-visible, .pg-svc:focus-visible, .pg-q summary:focus-visible, .pg-top:focus-visible, .pg-crumb a:focus-visible, .pg-check:focus-within {
+    outline: 3px solid #00b5f1; outline-offset: 3px;
+  }
+
+  .pg-reveal { opacity: 0; }
+  .pg-reveal.in { animation: pgUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  @keyframes pgUp { from { opacity: 0; translate: 0 26px; } to { opacity: 1; translate: 0 0; } }
+
+  @media (max-width: 640px) {
+    .pg-hero-inner { padding: 40px 16px 110px; }
+    .pg-eyebrow { letter-spacing: 0.2em; font-size: 11px; }
+    .pg-inner { padding: 28px 14px 64px; }
+    .pg-sec { margin-top: 52px; }
+    .pg-form { padding: 20px 16px; }
+    .pg-mech .pg-card { padding: 22px 16px; }
+    .pg-req .pg-card { padding: 54px 18px 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pg-radar span, .pg-wave, .pg-wave.noise path, .pg-badge .ring, .pg-mm .ring, .pg-mm img { animation: none; }
+    .pg-reveal { opacity: 1; }
+    .pg-reveal.in { animation: none; }
+    .pg-ring .fg { transition: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
 {% endblock style %}
 {% block content %}
-<div class="relative text-[#fff] ">
-  <img src="{% static "img/bg-layanan.png" %}" alt="" class="w-full h-[300px]
-  object-cover">
-  <div class="absolute bg-[#2577B4] w-full h-[300px] top-0 opacity-40"></div>
-  <h3 class="absolute lg:top-30 top-20 lg:text-start text-center lg:left-50">Penanganan Gangguan Penggunaan Spektrum Frekuensi Radio</h3>
-  <div class="lg:w-[40%] absolute lg:top-45 top-40 lg:left-90 left-10 bg-[#2577B4] text-center">
-    <p class="m-0 px-2 py-2">Balai Monitor Spektrum Frekuensi Radio Kelas II Mataram</p>
+
+<!-- ================= HERO ================= -->
+<div class="relative text-[#fff] pg-hero">
+  <img src="{% static 'img/bg-layanan.png' %}" alt="" class="pg-hero-img">
+  <div class="pg-hero-tint" aria-hidden="true"></div>
+  <div class="pg-hero-grid" aria-hidden="true"></div>
+  <div class="pg-radar" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <!-- sinyal normal (sinus) dan gangguan (zig-zag) -->
+  <svg class="pg-wave clean" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 Q75 15 150 60 T300 60 T450 60 T600 60 T750 60 T900 60 T1050 60 T1200 60"/></svg>
+  <svg class="pg-wave noise" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 L10 60 L22 30 L30 85 L44 40 L52 78 L66 55 L78 90 L90 35 L104 70 L116 58 L130 82 L146 44 L160 66 L176 52 L190 74 L204 60 L218 38 L230 80 L246 56 L262 68 L280 60 L300 60 L310 60 L322 30 L330 85 L344 40 L352 78 L366 55 L378 90 L390 35 L404 70 L416 58 L430 82 L446 44 L460 66 L476 52 L490 74 L504 60 L518 38 L530 80 L546 56 L562 68 L580 60 L600 60 L610 60 L622 30 L630 85 L644 40 L652 78 L666 55 L678 90 L690 35 L704 70 L716 58 L730 82 L746 44 L760 66 L776 52 L790 74 L804 60 L818 38 L830 80 L846 56 L862 68 L880 60 L900 60 L910 60 L922 30 L930 85 L944 40 L952 78 L966 55 L978 90 L990 35 L1004 70 L1016 58 L1030 82 L1046 44 L1060 66 L1076 52 L1090 74 L1104 60 L1118 38 L1130 80 L1146 56 L1162 68 L1180 60 L1200 60"/></svg>
+
+  <div class="pg-hero-inner">
+    <span class="pg-eyebrow">Layanan Pengaduan Masyarakat</span>
+    <h3>Penanganan Gangguan Penggunaan Spektrum Frekuensi Radio</h3>
+    <div class="pg-org"><i class="fa-solid fa-tower-broadcast"></i> Balai Monitor Spektrum Frekuensi Radio Kelas II Mataram</div>
+
+    <div class="pg-cta">
+      <a href="https://laporgangguansfr.postel.go.id" class="pg-btn" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-globe"></i> Lapor Online</a>
+      <a href="https://wa.me/6282266516166" class="pg-btn wa" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+      <a href="#pg-builder" class="pg-btn ghost"><i class="fa-solid fa-pen-to-square"></i> Siapkan Laporan</a>
+    </div>
+
+    <div class="pg-legend" aria-hidden="true">
+      <span><svg viewBox="0 0 34 12"><path d="M0 6 Q4 0 8.5 6 T17 6 T25.5 6 T34 6" stroke="#00d4ff"/></svg> Sinyal normal</span>
+      <span><svg viewBox="0 0 34 12"><path d="M0 6 L4 6 L7 1 L10 11 L13 3 L16 9 L19 4 L22 10 L25 2 L29 8 L34 6" stroke="#ffffff"/></svg> Gangguan</span>
+    </div>
   </div>
 </div>
+
 {% block title %}
-<div class="w-full h-[70px] bg-[#002846] flex items-center lg:pl-15 pl-3">
+<div class="w-full h-[70px] bg-[#002846] flex items-center lg:pl-15 pl-3 pg-crumb">
   <ul class="flex text-[#fff] m-0 gap-3">
-    <li>Home</li>
+    <li><a href="/">Home</a></li>
     <li>/</li>
     <li>Profiles</li>
     <li>/</li>
@@ -32,51 +417,263 @@
 </div>
 {% endblock title %}
 
-<div id="layananPengaduan" class="bg-[#9ac2e5] py-5">
-  <div class="w-[80%] bg-[#fff] text-[#003c69] mx-auto pt-2 pb-4 rounded-lg">
-    <h1 class="m-0 pl-7 pb-3">PERSYARATAN</h1>
-    <div class="flex flex-col lg:gap-4 gap-3 text-justify pr-15">
-        <div class="flex lg:h-[50px] items-center gap-3 ">
-            <img src="{% static "img/aduan1.png" %}" alt="" class='lg:h-full h-[50px]'>
-            <p class="m-0">Surat/Laporan Pengaduan yang paling sedikit memuat: Nama pelapor, Nomor kontak pelapor, Alamat pelapor, Lokasi stasiun terganggu, Frekuensi terganggu, Sifat gangguan, Tanggal dan waktu terjadinya gangguan.</p>
+<!-- ================= ISI ================= -->
+<div id="layananPengaduan" class="pg-main">
+  <div class="pg-inner">
+
+    <!-- Navigasi halaman -->
+    <nav class="pg-quick" id="pgQuick" aria-label="Navigasi halaman">
+      <a href="#pg-persyaratan" data-target="pg-persyaratan"><i class="fa-solid fa-clipboard-check"></i> Persyaratan</a>
+      <a href="#pg-builder" data-target="pg-builder"><i class="fa-solid fa-pen-to-square"></i> Siapkan Laporan</a>
+      <a href="#pg-mekanisme" data-target="pg-mekanisme"><i class="fa-solid fa-route"></i> Mekanisme</a>
+      <a href="#pg-faq" data-target="pg-faq"><i class="fa-regular fa-circle-question"></i> Tanya Jawab</a>
+    </nav>
+
+    <!-- ================= PERSYARATAN ================= -->
+    <section id="pg-persyaratan" class="pg-sec" data-pg-reveal>
+      <div class="pg-head">
+        <span class="pg-eyebrow">Sebelum Melapor</span>
+        <h2>Persyaratan</h2>
+        <p>Siapkan tiga hal berikut agar laporan Anda dapat diproses.</p>
+      </div>
+
+      <div class="pg-req">
+        <div class="pg-card">
+          <div class="pg-badge" aria-hidden="true"><span class="disc"></span><span class="ring"></span><span class="ring r2"></span><img src="{% static 'img/aduan1.png' %}" alt=""></div>
+          <span class="pg-num">PERSYARATAN 1</span>
+          <p>Surat/Laporan Pengaduan yang paling sedikit memuat: Nama pelapor, Nomor kontak pelapor, Alamat pelapor, Lokasi stasiun terganggu, Frekuensi terganggu, Sifat gangguan, Tanggal dan waktu terjadinya gangguan.</p>
+          <div class="pg-chips" aria-label="Isi laporan">
+            <span class="pg-chip"><i class="fa-solid fa-check"></i> Nama pelapor</span>
+            <span class="pg-chip"><i class="fa-solid fa-check"></i> Nomor kontak</span>
+            <span class="pg-chip"><i class="fa-solid fa-check"></i> Alamat</span>
+            <span class="pg-chip"><i class="fa-solid fa-check"></i> Lokasi stasiun terganggu</span>
+            <span class="pg-chip"><i class="fa-solid fa-check"></i> Frekuensi terganggu</span>
+            <span class="pg-chip"><i class="fa-solid fa-check"></i> Sifat gangguan</span>
+            <span class="pg-chip"><i class="fa-solid fa-check"></i> Tanggal &amp; waktu</span>
+          </div>
         </div>
-        <div class="flex lg:h-[50px] items-center gap-3 ">
-            <img src="{% static "img/aduan2.png" %}" alt="" class='lg:h-full h-[50px]'>
-            <p class="m-0">Dalam hal laporan pengaduan disampaikan oleh pengguna spektrum frekuensi radio yang memiliki Izin Stasiun Radio (ISR), wajib mencantumkan nomor/salinan ISR dari stasiun yang terganggu</p>
+
+        <div class="pg-card">
+          <div class="pg-badge" aria-hidden="true"><span class="disc"></span><span class="ring"></span><span class="ring r2"></span><img src="{% static 'img/aduan2.png' %}" alt=""></div>
+          <span class="pg-num">PERSYARATAN 2</span>
+          <p>Dalam hal laporan pengaduan disampaikan oleh pengguna spektrum frekuensi radio yang memiliki Izin Stasiun Radio (ISR), wajib mencantumkan nomor/salinan ISR dari stasiun yang terganggu</p>
+          <div class="pg-chips">
+            <span class="pg-chip"><i class="fa-solid fa-id-card"></i> Nomor / salinan ISR</span>
+          </div>
         </div>
-        <div class="flex lg:h-[50px] items-center gap-3 ">
-            <img src="{% static "img/aduan3.png" %}" alt="" class='lg:h-full h-[50px]'>
-            <p class="m-0">Bukti dukung berupa foto, video dan/atau rekama suara atas gangguan atau dugaan sumber gangguan</p>
+
+        <div class="pg-card">
+          <div class="pg-badge" aria-hidden="true"><span class="disc"></span><span class="ring"></span><span class="ring r2"></span><img src="{% static 'img/aduan3.png' %}" alt=""></div>
+          <span class="pg-num">PERSYARATAN 3</span>
+          <p>Bukti dukung berupa foto, video dan/atau rekaman suara atas gangguan atau dugaan sumber gangguan</p>
+          <div class="pg-chips">
+            <span class="pg-chip"><i class="fa-solid fa-camera"></i> Foto</span>
+            <span class="pg-chip"><i class="fa-solid fa-video"></i> Video</span>
+            <span class="pg-chip"><i class="fa-solid fa-microphone"></i> Rekaman suara</span>
+          </div>
         </div>
-    </div>
-  </div>
-  <div class="w-[80%] text-[#003c69] mx-auto pt-2 pb-4">
-    <h1 class="m-0 text-center pb-3 pt-4">MEKANISME</h1>
-    <div class="lg:flex lg:flex-row flex flex-col text-[#000] gap-5">
-        <div class="bg-[#c3dbf0] flex p-4 rounded-xl gap-1 text-justify flex-1 ">
-            <img src="{% static "img/orang.png" %}" alt="" class="w-[150px]">
-            <div class="">
-                <p class="m-0">Secara luring (offline):</p>
-                <ul class="list-disc">
-                    <li>Surat yang ditujukan kepada Kepala Balmon SFR Kelas II Mataram;</li>
-                    <li>Lounge/Loket pelayanan Balmon SFR Kelas II Mataram di Jl. Singosari Nomor 4 Mataram.</li>
-                </ul>
+      </div>
+    </section>
+
+    <!-- ================= PEMBUAT LAPORAN ================= -->
+    <section id="pg-builder" class="pg-sec" data-pg-reveal>
+      <div class="pg-head">
+        <span class="pg-eyebrow">Alat Bantu</span>
+        <h2>Siapkan Laporan Anda</h2>
+        <p>Isi data di bawah, lalu salin atau kirim lewat WhatsApp. Data hanya diproses di perangkat Anda dan tidak disimpan.</p>
+      </div>
+
+      <div class="pg-builder">
+        <form class="pg-card pg-form" id="pgForm" autocomplete="off" novalidate>
+          <div class="pg-field">
+            <label for="f-nama">Nama pelapor <em>*</em></label>
+            <input type="text" id="f-nama" placeholder="Nama lengkap Anda">
+          </div>
+          <div class="pg-row2">
+            <div class="pg-field">
+              <label for="f-kontak">Nomor kontak <em>*</em></label>
+              <input type="tel" id="f-kontak" inputmode="tel" placeholder="Nomor telepon / WhatsApp">
             </div>
-        </div>
-        <div class="bg-[#c3dbf0] lg:flex p-4 rounded-xl gap-1 text-justify lg:flex-1">
-            <img src="{% static "img/daring.png" %}" alt="" class="w-[150px] lg:hidden flex lg:mx-0 mx-auto">
-            <div class="">
-                <p class="m-0">Secara daring (online):</p>
-                <ul class="list-disc">
-                    <li>Website <a href="https://laporgangguansfr.postel.go.id">https://laporgangguansfr.postel.go.id</a> </li>
-                    <li>Nomor telpon Balmon SFR Kelas II Mataram <a href="https://wa.me/+62370646411">(0370) 646411;</a></li>
-                    <li>WhatsApp <a href="https://wa.me/+6282266516166">(082266516166).</a></li>
-                </ul>
+            <div class="pg-field">
+              <label for="f-waktu">Tanggal &amp; waktu gangguan <em>*</em></label>
+              <input type="datetime-local" id="f-waktu">
             </div>
-            <img src="{% static "img/daring.png" %}" alt="" class="w-[150px] lg:flex hidden">
+          </div>
+          <div class="pg-field">
+            <label for="f-alamat">Alamat pelapor <em>*</em></label>
+            <textarea id="f-alamat" rows="2" placeholder="Alamat lengkap Anda"></textarea>
+          </div>
+          <div class="pg-row2">
+            <div class="pg-field">
+              <label for="f-lokasi">Lokasi stasiun terganggu <em>*</em></label>
+              <input type="text" id="f-lokasi" placeholder="Alamat / lokasi stasiun">
+            </div>
+            <div class="pg-field">
+              <label for="f-frek">Frekuensi terganggu <em>*</em></label>
+              <input type="text" id="f-frek" placeholder="Contoh: 98,5 MHz">
+            </div>
+          </div>
+          <div class="pg-field">
+            <label for="f-sifat">Sifat gangguan <em>*</em></label>
+            <textarea id="f-sifat" rows="3" placeholder="Jelaskan gangguan yang Anda alami"></textarea>
+          </div>
+
+          <label class="pg-check" for="f-isr-on">
+            <input type="checkbox" id="f-isr-on">
+            <span>Saya pemegang Izin Stasiun Radio (ISR)<small>Nomor/salinan ISR wajib dicantumkan.</small></span>
+          </label>
+          <div class="pg-field pg-isr" id="isrWrap" hidden>
+            <label for="f-isr">Nomor ISR stasiun yang terganggu <em>*</em></label>
+            <input type="text" id="f-isr" placeholder="Nomor ISR">
+          </div>
+
+          <label class="pg-check" for="f-bukti">
+            <input type="checkbox" id="f-bukti">
+            <span>Saya sudah menyiapkan bukti dukung<small>Foto, video, dan/atau rekaman suara. Lampirkan saat mengirim laporan.</small></span>
+          </label>
+        </form>
+
+        <aside class="pg-preview" aria-live="polite">
+          <div class="pg-prog">
+            <div class="pg-ring" id="pgRing">
+              <svg viewBox="0 0 84 84"><circle class="bg" cx="42" cy="42" r="36"/><circle class="fg" id="pgRingFg" cx="42" cy="42" r="36"/></svg>
+              <b id="pgPct">0%</b>
+            </div>
+            <div>
+              <h4 id="pgStatus">Mulai isi data laporan</h4>
+              <p id="pgHint">Lengkapi semua kolom bertanda * agar laporan siap dikirim.</p>
+            </div>
+          </div>
+
+          <div class="pg-lines" id="pgLines">
+            <h5>Pratinjau laporan</h5>
+          </div>
+
+          <div class="pg-actions">
+            <button type="button" class="pg-btn wa" id="pgWa"><i class="fa-brands fa-whatsapp"></i> Kirim lewat WhatsApp</button>
+            <button type="button" class="pg-btn" id="pgCopy"><i class="fa-regular fa-copy"></i> Salin teks laporan</button>
+            <button type="button" class="pg-btn ghost sm" id="pgReset"><i class="fa-solid fa-rotate-left"></i> Atur ulang</button>
+          </div>
+          <p class="pg-note"><i class="fa-solid fa-paperclip"></i>Setelah WhatsApp terbuka, jangan lupa melampirkan foto, video, atau rekaman suara sebagai bukti dukung.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= MEKANISME ================= -->
+    <section id="pg-mekanisme" class="pg-sec" data-pg-reveal>
+      <div class="pg-head">
+        <span class="pg-eyebrow">Cara Melapor</span>
+        <h2>Mekanisme</h2>
+        <p>Pilih cara yang paling mudah bagi Anda, secara daring maupun luring.</p>
+      </div>
+
+      <div class="pg-mech">
+        <!-- DARING -->
+        <div class="pg-card">
+          <div>
+            <h3><i class="fa-solid fa-wifi"></i> Secara daring (online)</h3>
+            <p class="sub">Laporkan dari mana saja lewat salah satu saluran berikut.</p>
+
+            <div class="pg-chan">
+              <i class="fa-solid fa-globe"></i>
+              <div class="t"><b>Website</b><span>laporgangguansfr.postel.go.id</span></div>
+              <div class="a">
+                <a class="pg-mini go" href="https://laporgangguansfr.postel.go.id" target="_blank" rel="noopener noreferrer" aria-label="Buka website"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                <button type="button" class="pg-mini" data-copy="https://laporgangguansfr.postel.go.id" aria-label="Salin alamat website"><i class="fa-regular fa-copy"></i></button>
+              </div>
+            </div>
+
+            <div class="pg-chan">
+              <i class="fa-solid fa-phone"></i>
+              <div class="t"><b>Nomor telepon Balmon SFR Kelas II Mataram</b><span>(0370) 646411</span></div>
+              <div class="a">
+                <a class="pg-mini go" href="tel:+62370646411" aria-label="Telepon"><i class="fa-solid fa-phone"></i></a>
+                <button type="button" class="pg-mini" data-copy="(0370) 646411" aria-label="Salin nomor telepon"><i class="fa-regular fa-copy"></i></button>
+              </div>
+            </div>
+
+            <div class="pg-chan">
+              <i class="fa-brands fa-whatsapp"></i>
+              <div class="t"><b>WhatsApp</b><span>082266516166</span></div>
+              <div class="a">
+                <a class="pg-mini go" href="https://wa.me/6282266516166" target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                <button type="button" class="pg-mini" data-copy="082266516166" aria-label="Salin nomor WhatsApp"><i class="fa-regular fa-copy"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="pg-mm" aria-hidden="true">
+            <span class="disc"></span><span class="ring"></span><span class="ring r2"></span>
+            <img src="{% static 'img/daring.png' %}" alt="">
+          </div>
         </div>
+
+        <!-- LURING -->
+        <div class="pg-card flip">
+          <div>
+            <h3><i class="fa-solid fa-building"></i> Secara luring (offline)</h3>
+            <p class="sub">Datang langsung atau kirim surat ke kantor kami.</p>
+
+            <ul class="pg-steps">
+              <li><i class="fa-solid fa-envelope"></i><span>Surat yang ditujukan kepada Kepala Balmon SFR Kelas II Mataram;</span></li>
+              <li><i class="fa-solid fa-location-dot"></i><span>Lounge/Loket pelayanan Balmon SFR Kelas II Mataram di Jl. Singosari Nomor 4 Mataram.</span></li>
+            </ul>
+
+            <div class="pg-chan">
+              <i class="fa-solid fa-map-location-dot"></i>
+              <div class="t"><b>Alamat loket pelayanan</b><span>Jl. Singosari Nomor 4, Mataram</span></div>
+              <div class="a">
+                <a class="pg-mini go" href="https://www.google.com/maps/search/?api=1&query=Jl.+Singosari+No.+4+Mataram" target="_blank" rel="noopener noreferrer" aria-label="Buka di Google Maps"><i class="fa-solid fa-diamond-turn-right"></i></a>
+                <button type="button" class="pg-mini" data-copy="Balmon SFR Kelas II Mataram, Jl. Singosari Nomor 4, Mataram" aria-label="Salin alamat"><i class="fa-regular fa-copy"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="pg-mm pg-mm-orang" aria-hidden="true">
+            <span class="disc"></span><span class="ring"></span><span class="ring r2"></span>
+            <img src="{% static 'img/orang.png' %}" alt="">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TANYA JAWAB ================= -->
+    <section id="pg-faq" class="pg-sec" data-pg-reveal>
+      <div class="pg-head">
+        <span class="pg-eyebrow">Panduan Singkat</span>
+        <h2>Tanya Jawab</h2>
+      </div>
+
+      <div class="pg-faq">
+        <details class="pg-q" open>
+          <summary>Apa saja yang harus ada di dalam laporan? <i class="fa-solid fa-chevron-down"></i></summary>
+          <div class="pg-a">Laporan paling sedikit memuat nama pelapor, nomor kontak pelapor, alamat pelapor, lokasi stasiun terganggu, frekuensi terganggu, sifat gangguan, serta tanggal dan waktu terjadinya gangguan. Gunakan alat <a href="#pg-builder">Siapkan Laporan</a> di atas agar tidak ada yang terlewat.</div>
+        </details>
+        <details class="pg-q">
+          <summary>Apakah saya wajib mencantumkan nomor ISR? <i class="fa-solid fa-chevron-down"></i></summary>
+          <div class="pg-a">Ya, jika laporan disampaikan oleh pengguna spektrum frekuensi radio yang memiliki Izin Stasiun Radio (ISR), Anda wajib mencantumkan nomor atau salinan ISR dari stasiun yang terganggu.</div>
+        </details>
+        <details class="pg-q">
+          <summary>Bukti apa yang perlu saya siapkan? <i class="fa-solid fa-chevron-down"></i></summary>
+          <div class="pg-a">Bukti dukung berupa foto, video, dan/atau rekaman suara atas gangguan atau dugaan sumber gangguan.</div>
+        </details>
+        <details class="pg-q">
+          <summary>Ke mana saya bisa menyampaikan laporan? <i class="fa-solid fa-chevron-down"></i></summary>
+          <div class="pg-a">Secara daring melalui website <a href="https://laporgangguansfr.postel.go.id" target="_blank" rel="noopener noreferrer">laporgangguansfr.postel.go.id</a>, telepon (0370) 646411, atau WhatsApp 082266516166. Secara luring melalui surat kepada Kepala Balmon SFR Kelas II Mataram atau datang ke loket pelayanan di Jl. Singosari Nomor 4 Mataram.</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ================= LAYANAN LAINNYA ================= -->
+    <div class="pg-more-title">Layanan Lainnya</div>
+    <div class="pg-more" data-pg-reveal>
+      <a href="{% url 'layanan-izin-amatir-radio' %}" class="pg-svc"><span class="ico"><i class="fa-solid fa-file-signature"></i></span>Izin Amatir Radio &amp; IKRAP</a>
+      <a href="{% url 'layanan-izin-stasiun-radio' %}" class="pg-svc"><span class="ico"><i class="fa-solid fa-tower-broadcast"></i></span>Izin Stasiun Radio</a>
+      <a href="{% url 'layanan-ujian-negara-amatir' %}" class="pg-svc"><span class="ico"><i class="fa-solid fa-graduation-cap"></i></span>Ujian Negara Amatir Radio</a>
+      <a href="{% url 'layanan-serena' %}" class="pg-svc"><span class="ico"><i class="fa-solid fa-ship"></i></span>Sertifikasi Operator Radio (SERENA)</a>
+      <a href="{% url 'layanan-sirani' %}" class="pg-svc"><span class="ico"><i class="fa-solid fa-certificate"></i></span>Sertifikasi Perangkat Telekomunikasi (SIRANI)</a>
     </div>
-    
+
   </div>
 </div>
 
@@ -136,6 +733,204 @@
     e.name == "menu-outline7"
     navLinks7.classList.toggle("hidden");
   }
+</script>
+
+<!-- Kemudahan penggunaan: pembuat laporan, salin, penanda bagian aktif, accordion, tombol ke atas -->
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var WA_NUMBER = '6282266516166';
+
+    /* ---------- notifikasi kecil ---------- */
+    var toast = document.createElement('div');
+    toast.className = 'pg-toast';
+    toast.setAttribute('role', 'status');
+    document.body.appendChild(toast);
+    var toastTimer = null;
+    function showToast(msg) {
+      toast.innerHTML = '<i class="fa-solid fa-circle-check"></i> ' + msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+    }
+
+    /* ---------- salin ke papan klip ---------- */
+    function copyText(text, done) {
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (err) {}
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
+      else fallback();
+    }
+    document.querySelectorAll('[data-copy]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        copyText(b.dataset.copy, function () { showToast('Tersalin'); });
+      });
+    });
+
+    /* ---------- pembuat laporan ---------- */
+    var el = function (id) { return document.getElementById(id); };
+    var F = {
+      nama: el('f-nama'), kontak: el('f-kontak'), alamat: el('f-alamat'), lokasi: el('f-lokasi'),
+      frek: el('f-frek'), sifat: el('f-sifat'), waktu: el('f-waktu'),
+      isrOn: el('f-isr-on'), isr: el('f-isr'), bukti: el('f-bukti')
+    };
+    var isrWrap = el('isrWrap');
+    var linesBox = el('pgLines');
+    var ring = el('pgRing'), ringFg = el('pgRingFg'), pct = el('pgPct');
+    var status = el('pgStatus'), hint = el('pgHint');
+    var CIRC = 226.2;
+
+    function fmtWaktu(v) {
+      if (!v) return '';
+      var d = new Date(v);
+      if (isNaN(d.getTime())) return v;
+      var p = function (n) { return (n < 10 ? '0' : '') + n; };
+      return p(d.getDate()) + '/' + p(d.getMonth() + 1) + '/' + d.getFullYear() + ' pukul ' + p(d.getHours()) + '.' + p(d.getMinutes());
+    }
+    function rows() {
+      var r = [
+        ['Nama pelapor', F.nama.value.trim()],
+        ['Nomor kontak', F.kontak.value.trim()],
+        ['Alamat pelapor', F.alamat.value.trim()],
+        ['Lokasi stasiun terganggu', F.lokasi.value.trim()],
+        ['Frekuensi terganggu', F.frek.value.trim()],
+        ['Sifat gangguan', F.sifat.value.trim()],
+        ['Tanggal & waktu gangguan', fmtWaktu(F.waktu.value)]
+      ];
+      if (F.isrOn.checked) r.push(['Nomor ISR', F.isr.value.trim()]);
+      r.push(['Bukti dukung', F.bukti.checked ? 'Akan dilampirkan (foto/video/rekaman suara)' : '']);
+      return r;
+    }
+    function buildText() {
+      var out = 'LAPORAN PENGADUAN GANGGUAN SPEKTRUM FREKUENSI RADIO\n' +
+                'Kepada Yth. Kepala Balmon SFR Kelas II Mataram\n\n';
+      rows().forEach(function (x) { out += x[0] + ' : ' + (x[1] || '........') + '\n'; });
+      out += '\nTerima kasih.';
+      return out;
+    }
+    function render() {
+      isrWrap.hidden = !F.isrOn.checked;
+
+      var data = rows();
+      var done = 0;
+      data.forEach(function (x) { if (x[1]) done++; });
+      var total = data.length;
+      var p = Math.round(done / total * 100);
+
+      // pratinjau
+      var html = '<h5>Pratinjau laporan</h5>';
+      data.forEach(function (x) {
+        var v = x[1] ? x[1].replace(/&/g, '&amp;').replace(/</g, '&lt;') : '<span class="empty">belum diisi</span>';
+        html += '<div class="pg-line"><b>' + x[0].replace(/&/g, '&amp;') + '</b>' + (x[1] ? '<span>' + v + '</span>' : v) + '</div>';
+      });
+      linesBox.innerHTML = html;
+
+      // cincin kemajuan
+      ringFg.style.strokeDashoffset = (CIRC * (1 - p / 100)).toFixed(1);
+      pct.textContent = p + '%';
+      ring.classList.toggle('done', p === 100);
+      if (p === 100) {
+        status.textContent = 'Laporan siap dikirim';
+        hint.textContent = 'Kirim lewat WhatsApp atau salin teksnya, lalu lampirkan bukti dukung.';
+      } else if (p === 0) {
+        status.textContent = 'Mulai isi data laporan';
+        hint.textContent = 'Lengkapi semua kolom bertanda * agar laporan siap dikirim.';
+      } else {
+        status.textContent = done + ' dari ' + total + ' data terisi';
+        hint.textContent = 'Tinggal ' + (total - done) + ' lagi. Anda tetap bisa mengirim laporan sebagian.';
+      }
+
+      // penanda kolom yang sudah terisi
+      Object.keys(F).forEach(function (k) {
+        var box = F[k].closest('.pg-field');
+        if (box) box.classList.toggle('ok', F[k].type !== 'checkbox' && F[k].value.trim() !== '');
+      });
+    }
+    Object.keys(F).forEach(function (k) {
+      F[k].addEventListener('input', render);
+      F[k].addEventListener('change', render);
+    });
+    document.getElementById('pgForm').addEventListener('submit', function (e) { e.preventDefault(); });
+
+    el('pgCopy').addEventListener('click', function () {
+      copyText(buildText(), function () { showToast('Teks laporan tersalin'); });
+    });
+    el('pgWa').addEventListener('click', function () {
+      var url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(buildText());
+      window.open(url, '_blank', 'noopener');
+    });
+    el('pgReset').addEventListener('click', function () {
+      document.getElementById('pgForm').reset();
+      render();
+      showToast('Formulir dikosongkan');
+    });
+    render();
+
+    /* ---------- sorotan cahaya pada kartu ---------- */
+    document.querySelectorAll('.pg-card').forEach(function (c) {
+      c.addEventListener('pointermove', function (e) {
+        var r = c.getBoundingClientRect();
+        c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+
+    /* ---------- penanda bagian yang sedang dibaca ---------- */
+    var quick = document.getElementById('pgQuick');
+    if (quick && 'IntersectionObserver' in window) {
+      var links = quick.querySelectorAll('a[data-target]');
+      var map = {};
+      links.forEach(function (a) { map[a.dataset.target] = a; });
+      var spy = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting && map[en.target.id]) {
+            links.forEach(function (a) { a.classList.remove('active'); });
+            var a = map[en.target.id];
+            a.classList.add('active');
+            var left = a.offsetLeft - (quick.clientWidth - a.clientWidth) / 2;
+            quick.scrollTo({ left: left, behavior: reduce ? 'auto' : 'smooth' });
+          }
+        });
+      }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+      Object.keys(map).forEach(function (id) { var s = document.getElementById(id); if (s) spy.observe(s); });
+    }
+
+    /* ---------- accordion: satu jawaban terbuka ---------- */
+    var qs = document.querySelectorAll('.pg-q');
+    qs.forEach(function (d) {
+      d.addEventListener('toggle', function () {
+        if (d.open) qs.forEach(function (o) { if (o !== d) o.open = false; });
+      });
+    });
+
+    /* ---------- tombol kembali ke atas ---------- */
+    var top = document.createElement('button');
+    top.type = 'button';
+    top.className = 'pg-top';
+    top.setAttribute('aria-label', 'Kembali ke atas');
+    top.innerHTML = '<i class="fa-solid fa-arrow-up"></i>';
+    document.body.appendChild(top);
+    top.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
+    function onScroll() { top.classList.toggle('show', window.scrollY > 600); }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    /* ---------- efek muncul saat di-scroll ---------- */
+    var targets = document.querySelectorAll('[data-pg-reveal]');
+    if (!('IntersectionObserver' in window) || reduce) return;
+    targets.forEach(function (t) { t.classList.add('pg-reveal'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.1 });
+    targets.forEach(function (t) { io.observe(t); });
+  });
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
