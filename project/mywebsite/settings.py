@@ -1,7 +1,11 @@
 
 """
 Django settings for mywebsite project.
-Secure configuration for local development and PythonAnywhere production.
+
+Environment:
+- Local development (VS Code)
+- Ngrok testing
+- PythonAnywhere production
 """
 
 from pathlib import Path
@@ -22,15 +26,25 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # ENVIRONMENT VARIABLES
 # ==========================================================
 
-# Membaca environment variables dari file .env
 load_dotenv(BASE_DIR / '.env')
+
+
+def get_env_bool(name, default='False'):
+    return os.getenv(name, default).strip().lower() == 'true'
+
+
+def get_env_list(name, default=''):
+    return [
+        item.strip()
+        for item in os.getenv(name, default).split(',')
+        if item.strip()
+    ]
 
 
 # ==========================================================
 # SECURITY SETTINGS
 # ==========================================================
 
-# SECRET_KEY wajib tersedia di file .env
 SECRET_KEY = os.getenv('DJANGO_SECRET_KEY')
 
 if not SECRET_KEY:
@@ -39,20 +53,73 @@ if not SECRET_KEY:
         'Silakan periksa file .env.'
     )
 
-# DEBUG aktif hanya jika DJANGO_DEBUG=True
-DEBUG = os.getenv('DJANGO_DEBUG', 'False').strip().lower() == 'true'
+DEBUG = get_env_bool('DJANGO_DEBUG', 'False')
 
-# Domain yang diizinkan mengakses website
-ALLOWED_HOSTS = [
-    'saputra.pythonanywhere.com',
-    'localhost',
-    '127.0.0.1',
-]
 
-# Aktifkan secure cookies melalui environment variable
-SECURE_COOKIES = (
-    os.getenv('DJANGO_SECURE_COOKIES', 'False').strip().lower() == 'true'
+# ==========================================================
+# ALLOWED HOSTS
+# ==========================================================
+
+ALLOWED_HOSTS = get_env_list(
+    'DJANGO_ALLOWED_HOSTS',
+    'saputra.pythonanywhere.com,localhost,127.0.0.1'
 )
+
+
+# ==========================================================
+# CSRF TRUSTED ORIGINS
+# ==========================================================
+
+CSRF_TRUSTED_ORIGINS = get_env_list(
+    'DJANGO_CSRF_TRUSTED_ORIGINS',
+    'https://saputra.pythonanywhere.com'
+)
+
+
+# ==========================================================
+# HTTPS AND COOKIE SECURITY
+# ==========================================================
+
+SECURE_COOKIES = get_env_bool(
+    'DJANGO_SECURE_COOKIES',
+    'False'
+)
+
+SECURE_SSL_REDIRECT = get_env_bool(
+    'DJANGO_SECURE_SSL_REDIRECT',
+    'True'
+)
+
+SESSION_COOKIE_SECURE = SECURE_COOKIES
+
+CSRF_COOKIE_SECURE = SECURE_COOKIES
+
+SESSION_COOKIE_HTTPONLY = True
+
+CSRF_COOKIE_HTTPONLY = False
+
+SESSION_COOKIE_SAMESITE = 'Lax'
+
+CSRF_COOKIE_SAMESITE = 'Lax'
+
+
+# ==========================================================
+# HTTP SECURITY HEADERS
+# ==========================================================
+
+SECURE_CONTENT_TYPE_NOSNIFF = True
+
+SECURE_REFERRER_POLICY = 'strict-origin-when-cross-origin'
+
+X_FRAME_OPTIONS = 'DENY'
+
+SECURE_HSTS_SECONDS = int(
+    os.getenv('DJANGO_HSTS_SECONDS', '31536000')
+)
+
+SECURE_HSTS_INCLUDE_SUBDOMAINS = False
+
+SECURE_HSTS_PRELOAD = False
 
 
 # ==========================================================
@@ -193,37 +260,7 @@ MEDIA_ROOT = BASE_DIR / 'media'
 
 
 # ==========================================================
-# COOKIE SECURITY
-# ==========================================================
-
-SESSION_COOKIE_SECURE = SECURE_COOKIES
-
-CSRF_COOKIE_SECURE = SECURE_COOKIES
-
-
-# ==========================================================
-# HTTP SECURITY HEADERS
-# ==========================================================
-
-SECURE_CONTENT_TYPE_NOSNIFF = True
-
-SECURE_REFERRER_POLICY = 'strict-origin-when-cross-origin'
-
-X_FRAME_OPTIONS = 'DENY'
-
-
-# ==========================================================
 # DEFAULT PRIMARY KEY
 # ==========================================================
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
-
-# HTTPS Security
-SECURE_SSL_REDIRECT = True
-
-SECURE_HSTS_SECONDS = 31536000
-SECURE_HSTS_INCLUDE_SUBDOMAINS = False
-SECURE_HSTS_PRELOAD = False
-
-SESSION_COOKIE_SECURE = True
-CSRF_COOKIE_SECURE = True
